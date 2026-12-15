@@ -1,4 +1,4 @@
-# Retail Customer and Conversion Intelligence
+# E-commerce Customer and Funnel Analysis
 
 **Status:** scaffold only. No analysis has been run yet.
 
