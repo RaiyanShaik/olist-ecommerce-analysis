@@ -1,6 +1,6 @@
 # Tableau (Study 1, Olist)
 
-`olist.twbx` holds four pages, built by `make workbook` from the files in `exports/`. The files hold counts only and carry the data's CC BY-NC-SA 4.0 license. **Not published yet.**
+`olist.twbx` holds four pages, built by `make workbook` from the files in `exports/`. The files hold counts only and carry the data's CC BY-NC-SA 4.0 license. **[Published on Tableau Public](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/Revenue).**
 
 | Page | Question | Files | Control |
 |---|---|---|---|
@@ -9,8 +9,6 @@
 | Delivery and Satisfaction | What goes wrong for buyers? | `complaints_by_group`, `delay_reviews` | Year (not the delay chart) |
 | Seller Channels | Which channels bring sellers who sell? | `channel_funnel` | None |
 
-## To publish
+## To update the published copy
 
-1. Open `olist.twbx` in Tableau Public and check each page.
-2. File > Save to Tableau Public, and sign in yourself.
-3. Send the link so it can be added to the README.
+Run `make export workbook`, open `olist.twbx`, choose File > Save to Tableau Public and sign in.

@@ -47,3 +47,4 @@
 - All four pages opened and checked in Tableau Public. Fixed: a load error from the row-order markup, row order, a cut-off legend, a hidden "(All)" option, and a seller filter that would have blanked the 2018 charts.
 - README and `docs/CASE_STUDY.md` written with every open limitation. 36 tests pass.
 - Open: owner review, merge approval, publishing to Tableau Public (owner signs in).
+- 2026-12-21: owner published the dashboards to Tableau Public; all four pages checked on the live site. Merge and push approved.

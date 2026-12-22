@@ -6,7 +6,7 @@
 
 **The answer:** Only **2 in 100 buyers** bought again (2,065 of 94,990), so the first order has to go right. Late orders get far more bad reviews, but **two in three bad reviews are on orders that arrived on time**. On orders with several items, the usual complaint is that **something is missing**.
 
-**[Read the case study](docs/CASE_STUDY.md)** · the dashboards are built and not yet published
+**[See the interactive dashboards](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/Revenue)** · **[Read the case study](docs/CASE_STUDY.md)**
 
 *A portfolio project by Raiyan Shaik, using public data, PostgreSQL, Python and Tableau. Olist was not a client.*
 
