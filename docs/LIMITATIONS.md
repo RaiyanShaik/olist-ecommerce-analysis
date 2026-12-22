@@ -39,6 +39,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 26 | A tenth of signed sellers bring 78.5% of their revenue | Don't compare channels by revenue | Open |
 | 27 | Funnel sellers bring 4.9% of delivered revenue in the orders data | Says little about Olist's sellers as a whole | Open |
 | 28 | Channel is how the lead was recorded, not proof of what persuaded them | No credit assigned across several touchpoints | Open |
+| 30 | `declared_monthly_revenue` is filled for 45 of 842 deals, and one entry is 80.9% of the total | It is not sales; never use it as revenue | Open |
 
 ## Study 2: GA4 website funnel (expected, to confirm on Day 8)
 

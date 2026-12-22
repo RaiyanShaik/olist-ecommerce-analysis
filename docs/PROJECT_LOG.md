@@ -26,3 +26,9 @@
 - Fresh clone into an empty database: 18 SQL checks and 17 tests passed; result files identical.
 - Stress tests (analysis 10): late-order review gap holds without the three worst months and with the first review instead of the latest.
 - Corrected: the several-sellers comparison was unfair (now against one-seller orders with 2+ items: 46.9% vs 21.0%, not 8.7%); the Rio gap shrinks without the peak months; the paid-vs-organic seller gap depends on the window.
+
+### Comparison with other projects, 2026-12-21
+- Read (README pages only, via a summary tool; code not checked): github.com/ak-rahul/olist-retention-analysis, github.com/KunalMaheshwarigithub/olist-ecommerce-analytics, github.com/Catherinedataa/Olist-Sales-Funnel-Analysis.
+- Agrees with ours: about 2% repeat; 62% vs 9% low reviews for late orders; most late reviews precede arrival; late first order shows no clear effect on return.
+- Ideas to use, with credit: test missing-item complaints as the explanation for the several-sellers gap; recommend asking for reviews after delivery.
+- Not copied: forecasting, lifetime value and repeat-purchase models.
