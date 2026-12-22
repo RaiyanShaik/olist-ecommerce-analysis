@@ -33,6 +33,7 @@ Rules: `python/features/complaint_themes.py`. `missing_part`, `not_received`, `w
 
 ## Known traps
 
+- `mart_customer_rfm` and the customer groups count delivered orders only: 2,015 repeat buyers, not the 2,065 of the headline (which counts every order not canceled or unavailable).
 - 547 review rows belong to orders that already have one; `fct_orders` keeps the latest answer.
 - 303 orders where payments differ from price plus freight by more than 1 cent. Both are kept.
 - An order with two categories counts once in each category.
