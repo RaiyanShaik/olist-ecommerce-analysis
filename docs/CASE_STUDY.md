@@ -1,0 +1,126 @@
+# Case study: what goes wrong on an Olist order?
+
+## In short
+
+Only 2.17% of buyers bought again. Late orders get far more low reviews, yet most low reviews are on orders that arrived on time. On multi-item orders, buyers most often report that something is missing. Check packing, tell buyers about separate parcels, ask for reviews after delivery, and test each change.
+
+## The business question
+
+Which customer and delivery problems should Olist focus on first to increase repeat purchases? A second question uses the seller leads: which channels bring sellers who actually sell?
+
+The data answers the first only in part. It shows where reviews go wrong, but not that fixing it would bring buyers back.
+
+## The data
+
+- **Orders:** 99,441 orders from 2016 to 2018, with items, payments, reviews, customers, sellers and products.
+- **Seller leads:** 8,000 leads and 842 signed deals.
+- Both are published by Olist on Kaggle under CC BY-NC-SA 4.0. The geolocation file is not used.
+
+## How the work was done
+
+1. **PostgreSQL:** raw files loaded unchanged, then cleaned, then organized into one row per order, item, customer and lead. 18 checks confirm counts and money match the source.
+2. **SQL and Python:** comparisons by year, interval estimates, a like-for-like test by number of items, and word rules for Portuguese comments.
+3. **Tableau:** four pages built from files that hold counts only.
+
+A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders.
+
+## What we found
+
+### 1. Few buyers come back
+
+2,065 of 94,990 (2.17%). Among buyers followed for a full year, 3.33%. The top tenth of buyers by spend bring 38% of revenue, and 93% of them bought on one day only.
+
+### 2. Late delivery hurts reviews
+
+Low reviews: 61.5% of late orders against 9.2% on time in 2017, and 62.9% against 9.3% in 2018. Most late surveys went out before arrival. Surveys sent after a 1-7 day late arrival still show about 25-28%.
+
+Late orders bunch: November 2017 and February-March 2018 hold 48% of them. Rio de Janeiro is late more often than São Paulo (12.1% against 4.5%), but without those three months the gap is 6.6% against 3.6%.
+
+### 3. Most low reviews are on on-time orders
+
+64-72% in 2017 and 2018. On time, 7.5% of one-item orders get a low review, 21.0% of orders with two or more items from one seller, and 46.9% of orders from several sellers.
+
+### 4. Buyers of several items report missing ones
+
+A missing part is mentioned in 61% of written low reviews on on-time multi-item orders, against 7% for one-item orders. Comparing orders with the same number of items, several sellers get 25.9 more low reviews per 100 than one seller, and 21.2 of those mention missing or unreceived items.
+
+One-item orders complain about different things: wrong or not as shown (22%) and damaged or poor quality (20%).
+
+#### How comments were sorted
+
+Comments were not translated. Word rules assign themes, and a comment can have several, so shares add to more than 100%.
+
+| Theme | Example phrase | In English | Share of written 1-2 star reviews |
+|---|---|---|---|
+| Not received | não recebi | I did not receive it | 25.3% |
+| Missing part | veio somente um | only one came | 17.9% |
+| Wrong or not as shown | produto errado | wrong product | 13.7% |
+| Damaged or poor quality | chegou quebrado | it arrived broken | 11.5% |
+| No help or refund | quero meu estorno | I want my refund | 10.0% |
+| Slow or late | muita demora | a long delay | 7.8% |
+| None of the six  | | | 28.3% |
+
+Shares are of 9,234 written low reviews. "None of the six" means the rules found no match, not that there was no complaint. On 100 hand-labelled comments the rules were right 80-100% of the time and caught 60-84% of mentions. More in [complaint_themes.md](complaint_themes.md).
+
+### 5. Search leads sign up most often
+
+In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, against 6.3% for social and 4.0% for email. The search and social gap holds in both quarters. Paid search sellers were also selling within 90 days more often than organic ones (54% against 39%), but there was no gap at 30 days, so this is only a lead to test. Of 842 signed sellers, 376 have a delivered order; late signers had little time to sell.
+
+## Recommendations
+
+| Priority | Action | How sure | How to test |
+|---|---|---|---|
+| 1 | Check that every unit is packed | The complaint is clear; the cause is not | Add the check for a random half of multi-item orders and compare missing-item complaints |
+| 2 | Tell buyers about separate parcels, and mark delivery only when all arrive | Same | Send the notice to a random half |
+| 3 | Ask for the review after delivery | Direct from the dates | No test needed to measure more fairly |
+| 4 | Test moving some seller-lead budget from social to paid search | Sign-up gap is solid; cost is unknown | Get spend per channel first, then shift a small share |
+
+**What is at stake:** at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on on-time multi-item orders with the missing-item complaint. A fix would not necessarily remove all of them.
+
+## What did not hold up
+
+- **Late first orders reduce return visits.** 1.60% against 2.03% within 180 days; the interval includes no difference.
+- **Target repeat buyers by first category.** All large categories return at 1-3%, and the order changes between years.
+- **One best moment to win buyers back.** Returns are spread across the year.
+- **Installments raise order size.** Large orders may simply lead people to pay in installments.
+- **Clustering customers (k-means).** It only separated repeat from one-time buyers, so simple rule-based groups are used.
+
+One idea remains open: Black Friday 2017 first-time buyers returned less within 270 days (1.56% against 2.65%), but not clearly at 90 or 180 days.
+
+## Limitations
+
+### Orders and buyers
+
+- No marketing contact, ad spend, cost or profit data. *No return on ad spend, acquisition cost or profit claims.*
+- No record of visits or product views. *No on-site conversion rate.*
+- Observed data only, no experiment. *Findings are associations, not causes.*
+- Data is from 2016 to August 2018, one Brazilian company. *May not hold today or elsewhere.*
+- Only one Black Friday (2017). *No yearly pattern for sales events.*
+- 7,992 review surveys sent before the parcel arrived. *Late-order scores partly rate the wait.*
+- One review and one delivery date per order, even with several sellers or items. *Can't tell which seller or parcel caused a low review.*
+- Only some reviews have written comments, in Portuguese. *Complaint themes won't represent every unhappy buyer.*
+- Geolocation file not loaded. *No distance analysis.*
+- Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders). *State and delay comparisons partly reflect those months; check with and without them.*
+- Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions. *Shares are undercounts.*
+- The hand-checked comments were labelled by one reader (the AI assistant), not by a second person. *Accuracy figures are not independently verified.*
+- An order marked delivered has one date, though parcels may arrive separately. *"Missing item" may mean still in transit.*
+
+### Seller leads
+
+- About sellers joining Olist, not shoppers. *Never combine with customer acquisition.*
+- A random sample of leads (June 2017 to May 2018). *Compare rates, not totals.*
+- No ad spend. *No cost per lead or per seller.*
+- First signed deal December 2017, though leads start June 2017. *2017 sign-up rates are not comparable.*
+- 1,159 leads have an unknown or blank channel. *Channel shares are incomplete.*
+- Sellers signed late had little time to sell. *Compare equal selling windows.*
+- Some channels have very few signed sellers. *Don't rank small groups.*
+- A tenth of signed sellers bring 78.5% of their revenue. *Don't compare channels by revenue.*
+- Funnel sellers bring 4.9% of delivered revenue in the orders data. *Says little about Olist's sellers as a whole.*
+- Channel is how the lead was recorded, not proof of what persuaded them. *No credit assigned across several touchpoints.*
+- `declared_monthly_revenue` is filled for 45 of 842 deals, and one entry is 80.9% of the total. *It is not sales; never use it as revenue.*
+
+## See the work
+
+[SQL](../sql) · [Python](../python) · [Results](results) · [Complaint themes](complaint_themes.md) · [Data dictionary](data_dictionary.md) · [Full limitations register](LIMITATIONS.md)
+
+*Data: Olist, via Kaggle: [Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and [Marketing Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist). CC BY-NC-SA 4.0.*

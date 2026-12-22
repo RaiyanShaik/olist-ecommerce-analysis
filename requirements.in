@@ -22,3 +22,4 @@ python-dotenv
 # Tests and notebooks
 pytest
 ipykernel
+tableauhyperapi

@@ -39,13 +39,15 @@ def test_rules_keep_their_checked_accuracy(engine):
 
 
 def test_exported_counts_match_the_database(engine):
-    exported = pd.read_csv(ROOT / "tableau/exports/order_groups.csv")
+    exported = pd.read_csv(ROOT / "tableau/exports/complaints_by_group.csv")
+    one_theme = exported[exported["theme"] == "Missing part"]  # counts repeat on each theme row
     expected = pd.read_sql(
         "SELECT COUNT(review_score) AS reviewed, "
         "COUNT(*) FILTER (WHERE review_score <= 2) AS low FROM analytics.fct_orders "
-        "WHERE is_delivered AND days_late IS NOT NULL", engine).iloc[0]
-    assert exported["reviewed_orders"].sum() == expected["reviewed"]
-    assert exported["low_reviews"].sum() == expected["low"]
+        "WHERE is_delivered AND days_late IS NOT NULL AND purchased_at >= DATE '2017-01-01'",
+        engine).iloc[0]
+    assert one_theme["reviewed_orders"].sum() == expected["reviewed"]
+    assert one_theme["low_reviews"].sum() == expected["low"]
 
 
 def test_documented_example_phrases_match_their_theme():

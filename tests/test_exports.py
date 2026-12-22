@@ -18,10 +18,8 @@ def engine():
 @pytest.mark.parametrize("name,column,sql", [
     ("monthly_revenue", "revenue", "SELECT SUM(order_value) FROM analytics.fct_orders "
      "WHERE is_delivered AND purchase_month >= DATE '2017-01-01'"),
-    ("category_performance", "revenue",
-     "SELECT SUM(order_value) FROM analytics.fct_orders WHERE is_delivered"),
-    ("delivery_reviews", "delivered_orders", "SELECT COUNT(*) FROM analytics.fct_orders "
-     "WHERE is_delivered AND delivered_at IS NOT NULL"),
+    ("repeat_summary", "repeat_customers",
+     "SELECT COUNT(*) FROM analytics.dim_customers WHERE purchase_days >= 2"),
     ("channel_funnel", "leads", "SELECT COUNT(*) FROM raw.marketing_leads"),
     ("channel_funnel", "signed", "SELECT COUNT(*) FROM raw.closed_deals"),
     ("customer_segments", "customers", "SELECT COUNT(*) FROM analytics.mart_customer_rfm"),
@@ -35,3 +33,10 @@ def test_exports_hold_no_identifiers():
     for path in EXPORTS.glob("*.csv"):
         columns = pd.read_csv(path, nrows=0).columns
         assert not [c for c in columns if c.endswith("_id") or "comment" in c], path.name
+
+
+def test_delay_file_counts_every_dated_review(engine):
+    frame = pd.read_csv(EXPORTS / "delay_reviews.csv")
+    expected = pd.read_sql("SELECT SUM(reviewed_orders) FROM analytics.mart_delivery_review",
+                           engine).iloc[0, 0]
+    assert frame.loc[frame["asked"] == "All reviews", "reviewed_orders"].sum() == expected

@@ -1,22 +1,108 @@
 # E-commerce Customer and Funnel Analysis
 
-**Status:** Study 1 data pipeline and SQL analyses are built. Python analyses are built; dashboards and case study are next. Study 2 has not started.
+**Few Olist buyers come back. So what goes wrong on the first order, and what should be fixed?**
 
-Two separate studies of two different companies. Their customers and results are never combined.
+**The situation:** [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) helps small Brazilian businesses sell on online marketplaces. The data covers 99,441 orders from 2016 to 2018, buyers' reviews, and [8,000 leads for new sellers](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist).
 
-| Study and question | Company (linked to data source) | Data |
+**The answer:** Only **2 in 100 buyers** bought again (2,065 of 94,990), so the first order has to go right. Late orders get far more bad reviews, but **two in three bad reviews are on orders that arrived on time**. On orders with several items, the usual complaint is that **something is missing**.
+
+**[Read the case study](docs/CASE_STUDY.md)** · the dashboards are built and not yet published
+
+*A portfolio project by Raiyan Shaik, using public data, PostgreSQL, Python and Tableau. Olist was not a client.*
+
+## The story
+
+A **low review** means 1 or 2 stars.
+
+![Delivery and Satisfaction dashboard](tableau/screenshots/delivery_and_satisfaction.jpg)
+
+### 1. Late delivery hurts, but it is not the whole problem
+
+About 62% of late orders got a low review, against 9% of on-time ones. Part of that is timing: most review requests for late orders went out before the parcel arrived. When asked after it arrived, about 25-28% of orders 1-7 days late still got a low review.
+
+### 2. On orders with several items, buyers say something is missing
+
+On on-time orders with two or more items, **61% of written complaints** mention a missing part, against 7% on one-item orders. One-item buyers complain about wrong or damaged products instead. Comments are in Portuguese and were sorted by [word rules](docs/complaint_themes.md), which miss some mentions.
+
+### 3. Fixing this may not bring buyers back
+
+Buyers whose first order was late returned slightly less (1.6% against 2.0% within 180 days), but the gap is too uncertain to rely on.
+
+One idea to test: first-time buyers from Black Friday 2017 returned less than other 2017 buyers (1.56% against 2.65% within 270 days). It was one event, and the gap was not clear at 90 or 180 days.
+
+### 4. Search brings the sellers who sign up
+
+![Share of 2018 seller leads that signed up, by channel](docs/results/figures/channel_signup.png)
+
+This is about sellers joining Olist, not shoppers. There is no spend data, so it does not show which channel is cheapest.
+
+## What to do
+
+| Action | What is at stake | What is not proven |
 |---|---|---|
-| **Study 1:** Which customers and delivery problems should the company focus on first to increase repeat purchases? | [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), which helps small Brazilian businesses sell on online marketplaces | 99,441 orders, 2016–2018, plus [8,000 seller leads](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist). Also asks: which channels bring sellers who actually sell? |
-| **Study 2:** Which step should the store fix first to turn more visitors into buyers, and does that answer hold up when the data is counted in other reasonable ways? | [Google Merchandise Store](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset), Google's public GA4 sample | November 2020 to January 2021 |
+| Check that every unit is packed | At least 1,411 low reviews (11.5% of all) are on on-time, multi-item orders reporting something missing | Whether packing is the cause |
+| Tell buyers when items ship separately, and mark an order delivered only when all have arrived | Part of the same 1,411 | Whether parcels were still on the way |
+| Ask for the review after the parcel arrives | Fairer scores | It does not improve delivery |
+| Test moving some seller-lead budget from social to paid search | 14.8% of paid search leads signed up in 2018, against 6.3% of social | Cost per seller: check spend first |
 
-## Run Study 1
+**Test before rolling out.** These are patterns in past data, not proof of cause.
+
+## Main limits
+
+- No ad spend, costs, profit or website visits.
+- One company, 2016 to August 2018.
+- Only some unhappy buyers write a comment.
+- Each order has one review and one delivery date, even with several parcels.
+
+<details>
+<summary>Every limit that still applies</summary>
+
+**Orders and buyers**
+
+- No marketing contact, ad spend, cost or profit data. *No return on ad spend, acquisition cost or profit claims.*
+- No record of visits or product views. *No on-site conversion rate.*
+- Observed data only, no experiment. *Findings are associations, not causes.*
+- Data is from 2016 to August 2018, one Brazilian company. *May not hold today or elsewhere.*
+- Only one Black Friday (2017). *No yearly pattern for sales events.*
+- 7,992 review surveys sent before the parcel arrived. *Late-order scores partly rate the wait.*
+- One review and one delivery date per order, even with several sellers or items. *Can't tell which seller or parcel caused a low review.*
+- Only some reviews have written comments, in Portuguese. *Complaint themes won't represent every unhappy buyer.*
+- Geolocation file not loaded. *No distance analysis.*
+- Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders). *State and delay comparisons partly reflect those months; check with and without them.*
+- Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions. *Shares are undercounts.*
+- The hand-checked comments were labelled by one reader (the AI assistant), not by a second person. *Accuracy figures are not independently verified.*
+- An order marked delivered has one date, though parcels may arrive separately. *"Missing item" may mean still in transit.*
+
+**Seller leads**
+
+- About sellers joining Olist, not shoppers. *Never combine with customer acquisition.*
+- A random sample of leads (June 2017 to May 2018). *Compare rates, not totals.*
+- No ad spend. *No cost per lead or per seller.*
+- First signed deal December 2017, though leads start June 2017. *2017 sign-up rates are not comparable.*
+- 1,159 leads have an unknown or blank channel. *Channel shares are incomplete.*
+- Sellers signed late had little time to sell. *Compare equal selling windows.*
+- Some channels have very few signed sellers. *Don't rank small groups.*
+- A tenth of signed sellers bring 78.5% of their revenue. *Don't compare channels by revenue.*
+- Funnel sellers bring 4.9% of delivered revenue in the orders data. *Says little about Olist's sellers as a whole.*
+- Channel is how the lead was recorded, not proof of what persuaded them. *No credit assigned across several touchpoints.*
+- `declared_monthly_revenue` is filled for 45 of 842 deals, and one entry is 80.9% of the total. *It is not sales; never use it as revenue.*
+
+</details>
+
+## Run it
+
+Download the data first ([data/README.md](data/README.md)), then:
 
 ```bash
 cp .env.example .env   # then set a local password
 make setup db-up
-make load transform validate analyze export test
+make load transform validate analyze export workbook test
 ```
 
-Download the data first: [data/README.md](data/README.md). Results land in [docs/results/](docs/results/).
+[SQL](sql) · [Python](python) · [Dashboard files](tableau) · [Results](docs/results) · [Data dictionary](docs/data_dictionary.md)
 
-See `DATA_LICENSE.md` for source and terms, and `data/README.md` for download steps.
+## Next
+
+A second, separate study will look at where visitors to the Google Merchandise Store drop out before buying (GA4 data). It has not started, and the two companies' results are never combined.
+
+*Data: Olist, via Kaggle, CC BY-NC-SA 4.0. See [DATA_LICENSE.md](DATA_LICENSE.md).*

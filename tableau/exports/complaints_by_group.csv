@@ -1,0 +1,49 @@
+year,order_group,reviewed_orders,low_reviews,written_low_reviews,theme,mentions
+2017,Late,2384,1467,1009,Damaged or poor quality,21
+2017,Late,2384,1467,1009,Missing part,64
+2017,Late,2384,1467,1009,No help or refund,124
+2017,Late,2384,1467,1009,Not received,587
+2017,Late,2384,1467,1009,Slow or late,143
+2017,Late,2384,1467,1009,Wrong or not as shown,21
+2017,"On time, 2+ items",3631,718,617,Damaged or poor quality,41
+2017,"On time, 2+ items",3631,718,617,Missing part,380
+2017,"On time, 2+ items",3631,718,617,No help or refund,47
+2017,"On time, 2+ items",3631,718,617,Not received,60
+2017,"On time, 2+ items",3631,718,617,Slow or late,11
+2017,"On time, 2+ items",3631,718,617,Wrong or not as shown,68
+2017,"On time, one item",36616,2831,2089,Damaged or poor quality,426
+2017,"On time, one item",36616,2831,2089,Missing part,155
+2017,"On time, one item",36616,2831,2089,No help or refund,193
+2017,"On time, one item",36616,2831,2089,Not received,263
+2017,"On time, one item",36616,2831,2089,Slow or late,117
+2017,"On time, one item",36616,2831,2089,Wrong or not as shown,413
+2017,"On time, several sellers",467,198,167,Damaged or poor quality,6
+2017,"On time, several sellers",467,198,167,Missing part,108
+2017,"On time, several sellers",467,198,167,No help or refund,8
+2017,"On time, several sellers",467,198,167,Not received,37
+2017,"On time, several sellers",467,198,167,Slow or late,1
+2017,"On time, several sellers",467,198,167,Wrong or not as shown,16
+2018,Late,3994,2514,1736,Damaged or poor quality,28
+2018,Late,3994,2514,1736,Missing part,90
+2018,Late,3994,2514,1736,No help or refund,217
+2018,Late,3994,2514,1736,Not received,965
+2018,Late,3994,2514,1736,Slow or late,291
+2018,Late,3994,2514,1736,Wrong or not as shown,40
+2018,"On time, 2+ items",4131,911,800,Damaged or poor quality,41
+2018,"On time, 2+ items",4131,911,800,Missing part,486
+2018,"On time, 2+ items",4131,911,800,No help or refund,72
+2018,"On time, 2+ items",4131,911,800,Not received,58
+2018,"On time, 2+ items",4131,911,800,Slow or late,19
+2018,"On time, 2+ items",4131,911,800,Wrong or not as shown,91
+2018,"On time, one item",43558,3203,2448,Damaged or poor quality,482
+2018,"On time, one item",43558,3203,2448,Missing part,169
+2018,"On time, one item",43558,3203,2448,No help or refund,236
+2018,"On time, one item",43558,3203,2448,Not received,279
+2018,"On time, one item",43558,3203,2448,Slow or late,130
+2018,"On time, one item",43558,3203,2448,Wrong or not as shown,589
+2018,"On time, several sellers",779,386,328,Damaged or poor quality,11
+2018,"On time, several sellers",779,386,328,Missing part,197
+2018,"On time, several sellers",779,386,328,No help or refund,21
+2018,"On time, several sellers",779,386,328,Not received,79
+2018,"On time, several sellers",779,386,328,Slow or late,3
+2018,"On time, several sellers",779,386,328,Wrong or not as shown,24

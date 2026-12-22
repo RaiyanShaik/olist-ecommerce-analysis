@@ -1,4 +1,4 @@
-.PHONY: setup db-up load validate transform analyze model export test all
+.PHONY: setup db-up load validate transform analyze model export workbook test all
 
 setup:
 	python3.12 -m venv .venv
@@ -36,9 +36,14 @@ test:
 # Counts for the Tableau dashboards.
 export:
 	$(PYTHON) python/analysis/export_tableau.py
+	$(PYTHON) python/analysis/story_figures.py
+
+# The Tableau workbook, built from those files.
+workbook:
+	$(PYTHON) python/analysis/build_workbook.py
 
 # No model in this project.
 model:
 	@echo "Study 1 has no predictive model (PRD section 9)"
 
-all: setup db-up load transform validate analyze export test
+all: setup db-up load transform validate analyze export workbook test

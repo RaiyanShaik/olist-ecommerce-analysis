@@ -40,3 +40,10 @@
 - **Left for later:** why one-item orders arrive wrong or damaged, by category and seller.
 - **Next, Day 7:** Olist workbook (4 pages), case study, README; owner publishes.
 - Added [complaint_themes.md](complaint_themes.md), a Portuguese-to-English table of the rules (owner request). Include it in the Day 7 case study.
+
+## 2026-12-21, Day 7: Olist dashboards, README, case study (branch `feat/olist-story`)
+- Story plan approved by the owner before writing.
+- Exports rebuilt for four pages; `make workbook` builds `tableau/olist.twbx` (17 charts). `tableauhyperapi` installed with owner approval.
+- All four pages opened and checked in Tableau Public. Fixed: a load error from the row-order markup, row order, a cut-off legend, a hidden "(All)" option, and a seller filter that would have blanked the 2018 charts.
+- README and `docs/CASE_STUDY.md` written with every open limitation. 36 tests pass.
+- Open: owner review, merge approval, publishing to Tableau Public (owner signs in).
