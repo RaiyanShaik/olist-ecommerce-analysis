@@ -23,6 +23,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 13 | 610 products have no category; two categories have no English name | Shown as `unknown` or in Portuguese | Handled |
 | 14 | A few people ordered from more than one state (39 IDs) | Latest state is used | Handled |
 | 15 | Geolocation file not loaded | No distance analysis | Open |
+| 29 | Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders) | State and delay comparisons partly reflect those months; check with and without them | Open |
 
 ## Seller marketing funnel (added to the study 2026-12-21)
 

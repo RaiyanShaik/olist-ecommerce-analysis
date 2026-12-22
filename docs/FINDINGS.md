@@ -8,8 +8,9 @@ All are observed associations, not proof of cause. Numbers: [results/sql_results
 2. **Spend is concentrated in large orders, not loyalty:** the top tenth by value brings 38.25% of revenue, and 8,660 of those 9,336 bought on one day only.
 3. **Late orders get far more low reviews** (2017: 61.5% vs 9.2%; 2018: 62.9% vs 9.3%). Part of this is timing: most late surveys went out before arrival. Surveys sent after a 1-7 day late arrival still show about 25-28%.
 4. **Most low reviews are on orders that arrived on time** (64-72% in 2017 and 2018).
-5. **On-time orders with several sellers get low reviews far more often:** 46.92% vs 8.73% for one seller (difference 38.2 points, 95% interval 35.4 to 41.0). Found by looking, so it is a lead to investigate. The data has one delivery date per order, so a missing second parcel cannot be seen.
-6. **Late rates differ by state:** Rio de Janeiro 12.1% vs São Paulo 4.5%, in both years.
+5. **On-time orders with several sellers get low reviews about twice as often** as one-seller orders with two or more items: 46.92% vs 21.01% (difference 25.9 points, 95% interval 23.0 to 28.8). Holds for 2, 3 and 4+ items. Found by looking, so it is a lead to investigate. The data has one delivery date per order, so a missing second parcel cannot be seen.
+6. **Late deliveries bunch in three months.** November 2017 and February and March 2018 hold 48.3% of late orders and 21.6% of all orders.
+7. **Rio de Janeiro is late more often than São Paulo** (12.1% vs 4.5%), but much of that gap comes from those three months: without them it is 6.6% vs 3.6%.
 
 ## Not supported
 
@@ -25,7 +26,7 @@ All are observed associations, not proof of cause. Numbers: [results/sql_results
 | Finding | Evidence | How far to trust it |
 |---|---|---|
 | Paid and organic search leads sign up far more than social or email leads | 2018: paid 13.6-15.8%, organic 14.6-14.8%, social 4.5-8.5%, email 3.5-4.4%; paid minus social +8.5 points (6.0 to 11.0) | Holds in both quarters |
-| Paid search sellers are more often selling within 90 days than organic ones | 54% of 145 vs 39% of 206; +15 points (4.6 to 25.3); gap in both signing quarters (21 and 9 points) | A lead to test: found by looking, small groups, and no gap for `industry` sellers |
+| Paid search sellers are more often selling within 90 days than organic ones | 54% of 145 vs 39% of 206; +15 points (4.6 to 25.3); gap in both signing quarters (21 and 9 points). No gap at 30 days (18% vs 17%); 10 points at 60, 12 at 120 | Weak lead to test: found by looking, small groups, depends on the window, and no gap for `industry` sellers |
 | Many signed sellers never sell | 376 of 842 have a delivered order | Partly timing: late signers had little time |
 
 **Not supported:** ranking channels by revenue (a tenth of sellers bring 78.5% of it) or by cost (no spend data).

@@ -295,3 +295,67 @@
                                  0
 (1 row)
 
+
+== 10 Stress checks
+== S1 several sellers vs ONE seller with several items (on time), a fairer comparison
+        g        | items |   n   | low_pct 
+-----------------+-------+-------+---------
+ one seller      |     1 | 80407 |     7.5
+ one seller      |     2 |  6000 |    19.7
+ several sellers |     2 |   935 |    45.3
+ one seller      |     3 |  1024 |    23.3
+ several sellers |     3 |   200 |    47.0
+ one seller      |     4 |   763 |    28.0
+ several sellers |     4 |   114 |    59.6
+(7 rows)
+
+== S2 late share by month (worst 6)
+ purchase_month |  n   | late_pct 
+----------------+------+----------
+ 2018-03-01     | 7003 |     19.0
+ 2018-02-01     | 6555 |     14.1
+ 2017-11-01     | 7288 |     12.4
+ 2017-12-01     | 5513 |      7.5
+ 2017-04-01     | 2303 |      6.6
+ 2018-05-01     | 6749 |      6.6
+(6 rows)
+
+== S3 RJ vs SP without Nov 2017, Feb and Mar 2018; late low-review gap without them
+ customer_state | late_pct 
+----------------+----------
+ SP             |      3.6
+ RJ             |      6.6
+(2 rows)
+
+ late | low_pct 
+------+---------
+ f    |     9.0
+ t    |    56.9
+(2 rows)
+
+== S4 keep the FIRST review instead of the latest
+ late | low_pct 
+------+---------
+ f    |     9.3
+ t    |    62.4
+(2 rows)
+
+== S5 paid vs organic sold within N days, sellers all having N days
+ window_days |    channel     | sellers | sold_pct 
+-------------+----------------+---------+----------
+          30 | organic_search |     237 |       17
+          30 | paid_search    |     169 |       18
+          60 | organic_search |     227 |       30
+          60 | paid_search    |     161 |       40
+          90 | organic_search |     206 |       39
+          90 | paid_search    |     145 |       54
+         120 | organic_search |     175 |       45
+         120 | paid_search    |     119 |       57
+(8 rows)
+
+== S6 share of all late orders that fall in Nov 2017, Feb 2018 and Mar 2018
+ late_orders | late_in_3_months_pct | orders_in_3_months_pct 
+-------------+----------------------+------------------------
+        6534 |                 48.3 |                   21.6
+(1 row)
+

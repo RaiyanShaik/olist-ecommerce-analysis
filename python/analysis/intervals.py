@@ -26,7 +26,7 @@ SELLERS_SQL = """
 SELECT COUNT(DISTINCT i.seller_id) > 1 AS flag, o.review_score <= 2 AS hit
 FROM analytics.fct_orders AS o
 JOIN analytics.fct_order_items AS i USING (order_id)
-WHERE o.is_delivered AND o.days_late <= 0 AND o.review_score IS NOT NULL
+WHERE o.is_delivered AND o.days_late <= 0 AND o.review_score IS NOT NULL AND o.item_count >= 2
 GROUP BY o.order_id, o.review_score
 """
 
@@ -60,7 +60,7 @@ def main() -> None:
         ("Bought again within 180 days: first delivery late vs on time", RETURN_SQL),
         ("2018 leads that signed: paid search vs social", SIGNED_SQL),
         ("Signed sellers selling within 90 days: paid vs organic search", SOLD_SQL),
-        ("1-2 star review, on-time orders: several sellers vs one", SELLERS_SQL),
+        ("1-2 star review, on-time orders with 2+ items: several sellers vs one", SELLERS_SQL),
     ]:
         r = compare(pd.read_sql(sql, engine))
         p_text = "< 0.001" if r["p"] < 0.001 else f"= {r['p']:.3f}"

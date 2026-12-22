@@ -21,3 +21,8 @@
 - PRD amended: seller funnel in section 9, a fourth Olist Tableau page, 10 pages in total.
 - Built: 2 raw and 2 staging tables, `fct_seller_leads`, `mart_channel_funnel`, analysis 09, two more intervals. `make load transform validate analyze test`: 18 SQL checks and 17 tests passed. This replaces the earlier "not loaded" note.
 - Insight review: see FINDINGS.md. No sales are dated before the deal was signed.
+
+### Day 5 recheck before merge (owner request)
+- Fresh clone into an empty database: 18 SQL checks and 17 tests passed; result files identical.
+- Stress tests (analysis 10): late-order review gap holds without the three worst months and with the first review instead of the latest.
+- Corrected: the several-sellers comparison was unfair (now against one-seller orders with 2+ items: 46.9% vs 21.0%, not 8.7%); the Rio gap shrinks without the peak months; the paid-vs-organic seller gap depends on the window.
