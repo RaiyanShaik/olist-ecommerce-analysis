@@ -18,7 +18,7 @@ def main() -> None:
     rate = (100 * total["signed"] / total["leads"]).sort_values()
     figure, axis = plt.subplots(figsize=(8, 4.2))
     bars = axis.barh(rate.index.str.capitalize(), rate, color="#2a78d6", height=0.65)
-    labels = [f"{value:.1f}%  of {total.loc[name, 'leads']:,} leads" for name, value in rate.items()]
+    labels = [f"{value:.1f}%  of {int(total.loc[name, 'leads']):,} leads" for name, value in rate.items()]
     axis.bar_label(bars, labels=labels, padding=4, fontsize=9)
     axis.set_title("Seller leads that signed up, 2018", loc="left")
     axis.set_xlim(0, rate.max() * 1.45)
