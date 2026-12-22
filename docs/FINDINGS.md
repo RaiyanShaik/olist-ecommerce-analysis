@@ -1,0 +1,29 @@
+# Study 1 findings so far (2026-12-21)
+
+All are observed associations, not proof of cause. Numbers: [results/sql_results.txt](results/sql_results.txt), [results/intervals.txt](results/intervals.txt).
+
+## Holds
+
+1. **Few customers buy again:** 2,065 of 94,990 (2.17%). Among customers followed a full year, 3.33%.
+2. **Spend is concentrated in large orders, not loyalty:** the top tenth by value brings 38.25% of revenue, and 8,660 of those 9,336 bought on one day only.
+3. **Late orders get far more low reviews** (2017: 61.5% vs 9.2%; 2018: 62.9% vs 9.3%). Part of this is timing: most late surveys went out before arrival. Surveys sent after a 1-7 day late arrival still show about 25-28%.
+4. **Most low reviews are on orders that arrived on time** (64-72% in 2017 and 2018).
+5. **On-time orders with several sellers get low reviews far more often:** 46.92% vs 8.73% for one seller (difference 38.2 points, 95% interval 35.4 to 41.0). Found by looking, so it is a lead to investigate. The data has one delivery date per order, so a missing second parcel cannot be seen.
+6. **Late rates differ by state:** Rio de Janeiro 12.1% vs São Paulo 4.5%, in both years.
+
+## Not supported
+
+| Idea | Result |
+|---|---|
+| Late first delivery reduces return purchases | 1.60% vs 2.03% within 180 days; interval -0.80 to +0.03 points. Inconclusive, and small even if real (about 16 of 3,819 late customers) |
+| Target repeat buyers by first category | All large categories return at 1-3%, and the order changes between years |
+| One best moment to win customers back | Returns are spread out: of those back within a year, 151 of 730 within 30 days, 296 within 90 |
+| Installments raise order size | Larger orders plausibly lead people to choose installments; cannot be separated |
+
+## What the data cannot answer
+
+Why customers do not return, marketing contact or cost, profit, and whether fixing delivery would change behaviour.
+
+## Left for later (not tested)
+
+Late orders by seller; whether the several-seller gap holds within categories; delivery and reviews by distance.

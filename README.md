@@ -1,12 +1,22 @@
 # E-commerce Customer and Funnel Analysis
 
-**Status:** setup and data checks complete. No analysis has been run yet.
+**Status:** Study 1 data pipeline and SQL analyses are built. Python analyses, dashboards and case study are next. Study 2 has not started.
 
 Two separate studies of two different companies. Their customers and results are never combined.
 
 | Study and question | Company (linked to data source) | Data |
 |---|---|---|
-| **Study 1:** Which customers generate the most value, how often do they return, and how does delivery experience relate to satisfaction and repeat behavior? | [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), which helps small Brazilian businesses sell on online marketplaces | 99,441 orders, 2016–2018 |
-| **Study 2:** Where do visitors drop off between viewing, adding to cart and purchasing, and which behaviors are associated with purchase? | [An online store](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset) (name not disclosed), published by Retailrocket | 2,756,101 web events over 4.5 months |
+| **Study 1:** Which customers and delivery problems should the company focus on first to increase repeat purchases? | [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), which helps small Brazilian businesses sell on online marketplaces | 99,441 orders, 2016–2018 |
+| **Study 2:** Which step should the store fix first to turn more visitors into buyers, and does that answer hold up when the data is counted in other reasonable ways? | [Google Merchandise Store](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset), Google's public GA4 sample | November 2020 to January 2021 |
+
+## Run Study 1
+
+```bash
+cp .env.example .env   # then set a local password
+make setup db-up
+make load transform validate analyze test
+```
+
+Download the data first: [data/README.md](data/README.md). Results land in [docs/results/](docs/results/).
 
 See `DATA_LICENSE.md` for source and terms, and `data/README.md` for download steps.

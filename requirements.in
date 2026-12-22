@@ -1,0 +1,24 @@
+# Libraries we chose. Exact versions are locked in requirements.txt.
+
+# Clean and summarize data
+pandas
+numpy
+
+# Statistics
+scipy
+statsmodels
+
+# Predictive models
+scikit-learn
+
+# Charts
+matplotlib
+
+# Connect to PostgreSQL
+psycopg[binary]
+SQLAlchemy
+python-dotenv
+
+# Tests and notebooks
+pytest
+ipykernel
