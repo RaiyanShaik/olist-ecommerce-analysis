@@ -22,6 +22,9 @@ def engine():
      "SELECT COUNT(*) FROM analytics.dim_customers WHERE purchase_days >= 2"),
     ("state_performance", "orders",
      "SELECT COUNT(*) FROM analytics.fct_orders WHERE is_delivered"),
+    ("late_handoff", "late_orders", "SELECT COUNT(*) FROM analytics.fct_orders AS o "
+     "JOIN staging.orders AS s USING (order_id) WHERE o.is_delivered AND o.days_late > 0 "
+     "AND s.carrier_at IS NOT NULL AND o.purchased_at >= DATE '2017-01-01'"),
     ("channel_funnel", "leads", "SELECT COUNT(*) FROM raw.marketing_leads"),
     ("channel_funnel", "signed", "SELECT COUNT(*) FROM raw.closed_deals"),
     ("customer_segments", "customers", "SELECT COUNT(*) FROM analytics.mart_customer_rfm"),
@@ -42,3 +45,8 @@ def test_delay_file_counts_every_dated_review(engine):
     expected = pd.read_sql("SELECT SUM(reviewed_orders) FROM analytics.mart_delivery_review",
                            engine).iloc[0, 0]
     assert frame.loc[frame["asked"] == "All reviews", "reviewed_orders"].sum() == expected
+
+
+def test_every_pass_mark_is_met():
+    verdict = (ROOT / "docs/results/deeper.txt").read_text().strip().splitlines()[-1]
+    assert verdict == "Verdict: A PASS, B PASS, C PASS, D PASS"

@@ -32,15 +32,23 @@ Buyers whose first order was late returned slightly less (1.6% against 2.0% with
 
 One idea to test: first-time buyers from Black Friday 2017 returned less than other 2017 buyers (1.56% against 2.65% within 270 days). It was one event, and the gap was not clear at 90 or 180 days.
 
+A bad first experience does go with less return buying. After leaving a 1-2 star review on a first order, 1.38% bought again within 180 days, against 1.79% after 3-5 stars. The gap is small in buyer numbers, and it is not proof of cause.
+
 ### 4. Search brings the sellers who sign up
 
 ![Share of 2018 seller leads that signed up, by channel](docs/results/figures/channel_signup.png)
+
+Landing pages matter too: pages that ranked top on January-February leads signed up 21.2% of leads in March-May, against 6.6% for other large pages.
 
 This is about sellers joining Olist, not shoppers. There is no spend data, so it does not show which channel is cheapest.
 
 ### 5. Distance costs buyers money and time
 
 Northeast buyers wait 19.9 days against 8.7 in São Paulo state, pay freight worth 22% of item price against 14%, and leave more low reviews (16.7% against 10.7%). On on-time orders the review gap nearly closes (9.9% against 8.7%), so late delivery accounts for much of it.
+
+### 6. Most late orders had left the seller on time
+
+Sellers had handed 72% of late orders to the carrier by their ship-by date, so delivery routes come first. The sellers who ship late do stay late: the worst tenth of 2017 missed 21% of ship-by dates in 2018, against 6% for others. They handle few orders.
 
 ## What to do
 
@@ -51,6 +59,9 @@ Northeast buyers wait 19.9 days against 8.7 in São Paulo state, pay freight wor
 | Ask for the review after the parcel arrives | Fairer scores | It does not improve delivery |
 | Test moving some seller-lead budget from social to paid search | 14.8% of paid search leads signed up in 2018, against 6.3% of social | Cost per seller: check spend first |
 | Show distant buyers realistic delivery dates, and test freight discounts or recruiting Northeast sellers before spending more on ads there | The Northeast is 9% of orders | Whether cheaper or faster shipping raises sales |
+| Contact buyers who leave 1-2 stars, and test a recovery offer | Buyers who come back less often | Whether an offer brings them back |
+| Test strong seller landing pages against weak ones | 6.6% against 21.2% sign-up | What makes a page work: pages are anonymous codes |
+| Fix late delivery routes, and keep a watch list of slow sellers | 72% of late orders left the seller on time | Which carrier or route: not in the data |
 
 **Test before rolling out.** These are patterns in past data, not proof of cause.
 

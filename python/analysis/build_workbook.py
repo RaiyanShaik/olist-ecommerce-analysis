@@ -38,12 +38,14 @@ SHARED_FILTERS = {("monthly_revenue", "customer_state"): 11, ("complaints_by_gro
 DIMENSIONS = {"customer_state", "category", "segment", "first_order_month", "months_since_first",
               "year", "order_group", "theme", "delivery_bucket", "asked", "channel",
               "contact_quarter", "contact_year", "purchase_month",
-              "state_name", "region", "country"}
+              "state_name", "region", "country",
+              "review", "pages", "scope", "sellers_with", "seller_group"}
 GEOGRAPHY = {"state_name": "[State].[Name]", "country": "[Country].[ISO3166_2]"}
 CONTINUOUS: set = set()
 CAPTIONS = {"customer_state": "Buyer's state", "year": "Year", "order_group": "Kind of order", "theme": "Complaint theme", "contact_quarter": "Lead contacted",
             "months_since_first": "Months after first order",
-            "first_order_month": "First order", "asked": "Which reviews", "state_name": "State"}
+            "first_order_month": "First order", "asked": "Which reviews", "state_name": "State",
+            "sellers_with": "Sellers with", "seller_group": "Seller group"}
 FORMATS = {**dict.fromkeys(["orders", "customers", "repeat_customers", "leads"], INTEGER),
            "revenue": MONEY}
 
@@ -74,6 +76,14 @@ CALCULATIONS["state_performance"] = {
     "days": ("Days to deliver", "SUM([delivery_days_total]) / SUM([dated_orders])", "n#,##0.0"),
     "freight_share": ("Freight as a share of item price", "SUM([freight_value]) / SUM([item_value])", "p0%"),
     "state_low": ("Orders with a 1-2 star review", "SUM([low_reviews]) / SUM([reviewed_orders])", RATE)}
+CALCULATIONS.update({
+    "repeat_after_review": {"back_rate": ("Bought again within 180 days",
+                                          "SUM([returned]) / SUM([buyers])", "p0.0%")},
+    "landing_pages": {"page_rate": ("Leads that signed up", "SUM([signed]) / SUM([leads])", RATE)},
+    "late_handoff": {"handoff_rate": ("Seller had shipped on time",
+                                      "SUM([seller_on_time]) / SUM([late_orders])", "p0%")},
+    "seller_watch": {"missed_rate": ("Ship-by dates missed in 2018",
+                                     "SUM([missed]) / SUM([orders])", RATE)}})
 COLORS = {"asked": {"All reviews": BLUE, "After arrival": ORANGE}}
 PREFIX = {"None": "none", "Sum": "sum", "Avg": "avg", "User": "usr", "Month-Trunc": "tmn"}
 
@@ -150,7 +160,8 @@ class Source:
 
 SOURCES = {name: Source(name) for name in (
     "monthly_revenue", "top_categories", "repeat_summary", "customer_segments", "cohorts",
-    "complaints_by_group", "delay_reviews", "state_performance", "channel_funnel")}
+    "complaints_by_group", "delay_reviews", "state_performance", "channel_funnel",
+    "repeat_after_review", "landing_pages", "late_handoff", "seller_watch")}
 
 
 def fixed_id(kind: str, name: str) -> str:
@@ -374,6 +385,18 @@ SHEETS = [
           color=("asked", "None"), label=("delay_low_rate", "User"),
           sort=(("delivery_bucket", "None"), ("bucket_order", "Avg"), "ASC"),
           axis=[(("delay_low_rate", "User"), "cols", "")]),
+    Sheet("Return after a review", "repeat_after_review", "Bought again within 180 days of reviewing",
+          rows=[("review", "None")], cols=[("back_rate", "User")], label=("back_rate", "User"),
+          all_labels=True, axis=[(("back_rate", "User"), "cols", "")]),
+    Sheet("Landing pages", "landing_pages", "Seller sign-ups, Mar-May 2018, pages ranked on Jan-Feb",
+          rows=[("scope", "None"), ("pages", "None")], cols=[("page_rate", "User")],
+          label=("page_rate", "User"), all_labels=True, axis=[(("page_rate", "User"), "cols", "")]),
+    Sheet("Late but shipped on time", "late_handoff", "Late orders the seller had shipped on time",
+          rows=[("region", "None")], cols=[("handoff_rate", "User")], label=("handoff_rate", "User"),
+          order=("region", REGIONS), all_labels=True, axis=[(("handoff_rate", "User"), "cols", "")]),
+    Sheet("Seller watch list", "seller_watch", "Ship-by dates missed in 2018",
+          rows=[("sellers_with", "None"), ("seller_group", "None")], cols=[("missed_rate", "User")],
+          label=("missed_rate", "User"), all_labels=True, axis=[(("missed_rate", "User"), "cols", "")]),
     MapSheet("Late share by state", "state_performance", "Share of orders delivered late, by buyer's state",
              color=("late_rate", "User")),
     region_bar("Days to deliver", "days"),
@@ -485,9 +508,11 @@ PAGES = [
     Page("Customers and Retention",
          "Only about 2 in 100 buyers come back",
          "A repeat buyer bought on two different days; canceled orders are excluded. Customer groups use "
-         "delivered orders only. Monthly groups under 500 buyers are left out.",
+         "delivered orders only. Monthly groups under 500 buyers are left out. The review chart counts first "
+         "orders only, from the day of the review; an association, not proof of cause.",
          [("Customers", 0, 7, 33, 13), ("Came back", 33, 7, 33, 13), ("Repeat rate", 66, 7, 34, 13),
-          ("Revenue by customer group", 0, 20, 40, 72), ("Monthly return", 40, 20, 60, 72)],
+          ("Revenue by customer group", 0, 20, 40, 45), ("Return after a review", 0, 65, 40, 27),
+          ("Monthly return", 40, 20, 60, 72)],
          []),
     Page("Delivery and Satisfaction",
          "Most low reviews are on orders that arrived on time",
@@ -520,15 +545,26 @@ PAGES = [
          "Search leads sign up far more often than social or email leads",
          "About sellers joining Olist, not shoppers. A random sample of leads; no ad spend, so no cost per "
          "seller. Sign-up rates use 2018 leads only, because the first deal was recorded in December 2017.",
-         [("Leads that signed up (2018)", 0, 7, 50, 55), ("Leads by channel (2018)", 50, 7, 50, 55),
-          ("Selling within 90 days", 0, 62, 52, 30)],
+         [("Leads that signed up (2018)", 0, 7, 50, 31), ("Leads by channel (2018)", 50, 7, 50, 31),
+          ("Selling within 90 days", 0, 38, 50, 28), ("Landing pages", 50, 38, 50, 28)],
          [],
          ("How to read this", [
              "Search (paid and organic) is the main source of sellers who sign up.",
              "Paid search sellers were selling within 90 days more often (54% against 39% for organic). "
              "A lead to test: there was no gap at 30 days.",
              "Small channels have few signed sellers, so do not rank them.",
-             "Unknown or blank is a tracking gap, not a channel."], 52, 62, 48, 30)),
+             "Landing pages that did well early kept doing well: test them against weak pages.",
+             "Unknown or blank is a tracking gap, not a channel."], 0, 66, 100, 26)),
+    Page("Shipping",
+         "Most late orders had left the seller on time",
+         "Delivered orders from 2017. On time means handed to the carrier by the seller's ship-by date. "
+         "The seller chart uses single-seller orders and ranks sellers on 2017 only.",
+         [("Late but shipped on time", 0, 7, 50, 60), ("Seller watch list", 50, 7, 50, 60)],
+         [],
+         ("What to do", [
+             "1. Fix delivery routes first: most late orders had already left the seller on time.",
+             "2. Keep a watch list of sellers who ship late. The same ones stay slow, though they handle few orders.",
+         ], 0, 69, 100, 23)),
 ]
 
 

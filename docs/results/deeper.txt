@@ -1,0 +1,27 @@
+A. Bought again within 180 days after leaving the review
+  2017: 1-2 star 1.37% of 5025, 3-5 star 1.82% of 36544
+  2018: 1-2 star 1.42% of 1123, 3-5 star 1.65% of 8100
+  on time: 1-2 star 1.48% of 4465, 3-5 star 1.78% of 43665
+  late: 1-2 star 1.13% of 1683, 3-5 star 1.94% of 979
+  all: 1-2 star 1.38% of 6148, 3-5 star 1.79% of 44644
+  adjusted odds ratio 0.76 (95% interval 0.60 to 0.97)
+B. Landing pages, 2018 seller leads
+  10 pages with 100+ leads, 3604 leads; ranked on Jan-Feb
+  Mar-May, all channels: top pages 21.2% of 1252, others 6.6% of 895; odds ratio 2.60 (1.77 to 3.82)
+  Mar-May, organic search: top pages 22.8% of 456, others 10.1% of 178; odds ratio 2.63 (1.54 to 4.48)
+C. Late orders that the seller handed to the carrier on time
+  all: 72.3% of 6530
+  without peak months: 67.3% of 3372
+  2017: 67.3% of 2452
+  2018: 75.2% of 4078
+  Centre-West: 74.4% of 367
+  North: 81.2% of 154
+  Northeast: 82.3% of 1150
+  Rest of Southeast: 75.9% of 2228
+  South: 75.1% of 815
+  São Paulo: 59.1% of 1816
+D. Sellers in the 2017 worst tenth for missed ship-by dates, seen again in 2018
+  20+ orders each year: 266 sellers, worst 27 missed 21.6% in 2018, others 6.3%, p = 0.0002
+  30+ orders each year: 172 sellers, worst 17 missed 21.3% in 2018, others 6.4%, p = 0.0002
+  50+ orders each year: 103 sellers, worst 10 missed 21.8% in 2018, others 6.4%, p = 0.0008
+Verdict: A PASS, B PASS, C PASS, D PASS

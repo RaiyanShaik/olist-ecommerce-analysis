@@ -20,7 +20,7 @@ The data answers the first only in part. It shows where reviews go wrong, but no
 
 1. **PostgreSQL:** raw files loaded unchanged, then cleaned, then organized into one row per order, item, customer and lead. 18 checks confirm counts and money match the source.
 2. **SQL and Python:** comparisons by year, interval estimates, a like-for-like test by number of items, and word rules for Portuguese comments.
-3. **Tableau:** five pages built from files that hold counts only.
+3. **Tableau:** six pages built from files that hold counts only.
 
 A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders.
 
@@ -93,6 +93,17 @@ In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, again
 - Northeast buyers bought again less often within 180 days: 1.54% against 2.24% for 2017 first purchases, and 1.34% against 2.14% for 2018. This does not show that distance or delivery causes it.
 - From January to August, orders grew 2.7 times in São Paulo from 2017 to 2018, and 2.1 times in the Northeast.
 
+### 7. Four further tests
+
+Each finding had a pass mark written into [deeper_tests.py](../python/analysis/deeper_tests.py) before the final run; all four passed ([output](results/deeper.txt)). The marks were set after a first exploration of the same data, so these are not blind tests.
+
+| Finding | Result | Main caution |
+|---|---|---|
+| Buyers who leave 1-2 stars come back less | 1.38% against 1.79% within 180 days of the review; adjusted odds ratio 0.76 (0.60 to 0.97) | The interval is close to 1, and 2018 alone is weaker |
+| Some seller landing pages sign up more | Ranked on Jan-Feb, then on Mar-May: 21.2% against 6.6%; in organic search 22.8% against 10.1% | Pages are anonymous; their audiences may differ |
+| Most late orders left the seller on time | 72.3% of late orders; more than half in each year and region | São Paulo is lowest at 59.1% |
+| Slow sellers stay slow | 2017 worst tenth missed 21.3% of ship-by dates in 2018, against 6.4% (30+ orders a year) | These sellers handle under 5% of orders |
+
 ## Recommendations
 
 | Priority | Action | How sure | How to test |
@@ -102,6 +113,9 @@ In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, again
 | 3 | Ask for the review after delivery | Direct from the dates | No test needed to measure more fairly |
 | 4 | Test moving some seller-lead budget from social to paid search | Sign-up gap is solid; cost is unknown | Get spend per channel first, then shift a small share |
 | 5 | Show distant buyers realistic delivery dates; test freight discounts or recruiting Northeast sellers before spending more on ads there | The delivery gap is clear; the effect on sales is unknown | Offer the discount to a random half of Northeast buyers |
+| 6 | Contact 1-2 star buyers and test a recovery offer | A small, adjusted association | Offer it to a random half |
+| 7 | Test strong landing pages against weak ones | Held on later months | Split new traffic at random |
+| 8 | Fix delivery routes; keep a seller watch list | Strong pattern; route causes unknown | Trial the list for one quarter |
 
 **What is at stake:** at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on on-time multi-item orders with the missing-item complaint. A fix would not necessarily remove all of them.
 

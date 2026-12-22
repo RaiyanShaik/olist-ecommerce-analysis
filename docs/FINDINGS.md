@@ -33,6 +33,15 @@ Numbers: query S12 in [results/sql_results.txt](results/sql_results.txt).
 15. **Buyers far from São Paulo pay more and wait longer.** Northeast against São Paulo: 19.9 vs 8.7 days, freight 21.7% vs 13.9% of item price, late 12.7% vs 4.5%, low reviews 16.7% vs 10.7%. On on-time orders the review gap nearly closes (9.9% vs 8.7%).
 16. **Northeast buyers buy again less often:** within 180 days 1.49% vs 2.21%, in both 2017 and 2018. An association only.
 
+## Further tests (2026-12-21)
+
+Numbers and pass marks: [results/deeper.txt](results/deeper.txt). Pass marks were set after a first exploration, so these are not blind tests.
+
+17. **1-2 star first orders are followed by less return buying:** 1.38% vs 1.79% within 180 days of the review; adjusted odds ratio 0.76 (0.60 to 0.97).
+18. **Some seller landing pages keep signing up more:** ranked on Jan-Feb 2018, then 21.2% vs 6.6% in Mar-May.
+19. **Sellers had shipped 72.3% of late orders on time.**
+20. **Slow sellers stay slow:** 2017 worst tenth 21.3% vs 6.4% missed ship-by dates in 2018 (30+ orders a year).
+
 ## Not supported
 
 | Idea | Result |

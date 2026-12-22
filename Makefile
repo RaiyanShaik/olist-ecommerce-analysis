@@ -36,6 +36,7 @@ test:
 # Counts for the Tableau dashboards.
 export:
 	$(PYTHON) python/analysis/export_tableau.py
+	$(PYTHON) python/analysis/deeper_tests.py
 	$(PYTHON) python/analysis/story_figures.py
 
 # The Tableau workbook, built from those files.
