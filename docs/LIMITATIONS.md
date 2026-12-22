@@ -22,11 +22,12 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 12 | Payments differ from price plus freight on 303 orders | Revenue uses price plus freight; not Olist's own income | Handled |
 | 13 | 610 products have no category; two categories have no English name | Shown as `unknown` or in Portuguese | Handled |
 | 14 | A few people ordered from more than one state (39 IDs) | Latest state is used | Handled |
-| 15 | Geolocation file not loaded | No distance analysis | Open |
+| 15 | Geolocation file not loaded | No distance analysis; location is compared by state and region only | Open |
 | 29 | Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders) | State and delay comparisons partly reflect those months; check with and without them | Open |
 | 31 | Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions | Shares are undercounts | Open |
 | 32 | The hand-checked comments were labelled by one reader (the AI assistant), not by a second person | Accuracy figures are not independently verified | Open |
 | 33 | An order marked delivered has one date, though parcels may arrive separately | "Missing item" may mean still in transit | Open |
+| 34 | No population figures | Places can't be compared on purchases per person | Open |
 
 ## Seller marketing funnel (added to the study 2026-12-21)
 

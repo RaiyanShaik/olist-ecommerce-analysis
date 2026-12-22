@@ -81,3 +81,47 @@ SELECT CASE WHEN days_late <= -8 THEN 1 WHEN days_late <= 0 THEN 2 WHEN days_lat
 FROM analytics.fct_orders
 WHERE is_delivered AND delivered_at IS NOT NULL
 GROUP BY 1, 2, 3;
+
+-- One row per buyer state (delivered orders). Totals are kept, not rates, so they can be added.
+CREATE TABLE analytics.mart_state_performance AS
+WITH states (customer_state, state_name, region) AS (VALUES
+    ('AC', 'Acre', 'North'),
+    ('AL', 'Alagoas', 'Northeast'),
+    ('AM', 'Amazonas', 'North'),
+    ('AP', 'Amapá', 'North'),
+    ('BA', 'Bahia', 'Northeast'),
+    ('CE', 'Ceará', 'Northeast'),
+    ('DF', 'Distrito Federal', 'Centre-West'),
+    ('ES', 'Espírito Santo', 'Rest of Southeast'),
+    ('GO', 'Goiás', 'Centre-West'),
+    ('MA', 'Maranhão', 'Northeast'),
+    ('MG', 'Minas Gerais', 'Rest of Southeast'),
+    ('MS', 'Mato Grosso do Sul', 'Centre-West'),
+    ('MT', 'Mato Grosso', 'Centre-West'),
+    ('PA', 'Pará', 'North'),
+    ('PB', 'Paraíba', 'Northeast'),
+    ('PE', 'Pernambuco', 'Northeast'),
+    ('PI', 'Piauí', 'Northeast'),
+    ('PR', 'Paraná', 'South'),
+    ('RJ', 'Rio de Janeiro', 'Rest of Southeast'),
+    ('RN', 'Rio Grande do Norte', 'Northeast'),
+    ('RO', 'Rondônia', 'North'),
+    ('RR', 'Roraima', 'North'),
+    ('RS', 'Rio Grande do Sul', 'South'),
+    ('SC', 'Santa Catarina', 'South'),
+    ('SE', 'Sergipe', 'Northeast'),
+    ('SP', 'São Paulo', 'São Paulo'),
+    ('TO', 'Tocantins', 'North')
+)
+SELECT s.customer_state, s.state_name, s.region, 'Brazil' AS country,
+       COUNT(*) AS orders, SUM(o.order_value) AS revenue,
+       SUM(o.item_value) AS item_value, SUM(o.freight_value) AS freight_value,
+       COUNT(o.delivery_days) AS dated_orders, SUM(o.delivery_days) AS delivery_days_total,
+       COUNT(*) FILTER (WHERE o.days_late > 0) AS late_orders,
+       COUNT(o.review_score) AS reviewed_orders,
+       COUNT(*) FILTER (WHERE o.review_score <= 2) AS low_reviews
+FROM analytics.fct_orders AS o
+JOIN states AS s USING (customer_state)
+WHERE o.is_delivered
+GROUP BY s.customer_state, s.state_name, s.region;
+ALTER TABLE analytics.mart_state_performance ADD PRIMARY KEY (customer_state);

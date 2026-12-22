@@ -37,11 +37,13 @@ SHARED_FILTERS = {("monthly_revenue", "customer_state"): 11, ("complaints_by_gro
 
 DIMENSIONS = {"customer_state", "category", "segment", "first_order_month", "months_since_first",
               "year", "order_group", "theme", "delivery_bucket", "asked", "channel",
-              "contact_quarter", "contact_year", "purchase_month"}
+              "contact_quarter", "contact_year", "purchase_month",
+              "state_name", "region", "country"}
+GEOGRAPHY = {"state_name": "[State].[Name]", "country": "[Country].[ISO3166_2]"}
 CONTINUOUS: set = set()
 CAPTIONS = {"customer_state": "Buyer's state", "year": "Year", "order_group": "Kind of order", "theme": "Complaint theme", "contact_quarter": "Lead contacted",
             "months_since_first": "Months after first order",
-            "first_order_month": "First order", "asked": "Which reviews"}
+            "first_order_month": "First order", "asked": "Which reviews", "state_name": "State"}
 FORMATS = {**dict.fromkeys(["orders", "customers", "repeat_customers", "leads"], INTEGER),
            "revenue": MONEY}
 
@@ -67,6 +69,11 @@ CALCULATIONS = {
         "sold_rate": ("Sellers selling within 90 days",
                       "SUM([sold_within_90d]) / SUM([signed_with_90d])", "p0%")},
 }
+CALCULATIONS["state_performance"] = {
+    "late_rate": ("Orders delivered late", "SUM([late_orders]) / SUM([dated_orders])", RATE),
+    "days": ("Days to deliver", "SUM([delivery_days_total]) / SUM([dated_orders])", "n#,##0.0"),
+    "freight_share": ("Freight as a share of item price", "SUM([freight_value]) / SUM([item_value])", "p0%"),
+    "state_low": ("Orders with a 1-2 star review", "SUM([low_reviews]) / SUM([reviewed_orders])", RATE)}
 COLORS = {"asked": {"All reviews": BLUE, "After arrival": ORANGE}}
 PREFIX = {"None": "none", "Sum": "sum", "Avg": "avg", "User": "usr", "Month-Trunc": "tmn"}
 
@@ -102,6 +109,8 @@ class Source:
                  else "nominal" if kind == "string" else "ordinal")
         caption = CAPTIONS.get(name, name.replace("_", " ").capitalize())
         number = f" default-format={q(FORMATS[name])}" if name in FORMATS else ""
+        if name in GEOGRAPHY:
+            number += f" semantic-role={q(GEOGRAPHY[name])}"
         return (f"<column caption={q(caption)} datatype='{kind}'{number} name='[{name}]' "
                 f"role='{'dimension' if dimension else 'measure'}' type='{scale}' />")
 
@@ -141,7 +150,7 @@ class Source:
 
 SOURCES = {name: Source(name) for name in (
     "monthly_revenue", "top_categories", "repeat_summary", "customer_segments", "cohorts",
-    "complaints_by_group", "delay_reviews", "channel_funnel")}
+    "complaints_by_group", "delay_reviews", "state_performance", "channel_funnel")}
 
 
 def fixed_id(kind: str, name: str) -> str:
@@ -155,7 +164,7 @@ class Sheet:
     def __init__(self, name, source, title="", rows=(), cols=(), mark="Bar", color=None,
                  label=None, lod=(), tooltip=(), filters=None, shared=(), sort=None, line_at=None,
                  paint=BLUE, big=False, ranges=None, template=None, axis=None,
-                 wide=None, markers=False, order=None):
+                 wide=None, markers=False, order=None, all_labels=False):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.data = SOURCES[source]
         self.filters = filters or {}
@@ -231,6 +240,8 @@ class Sheet:
         paint = "" if self.color else f"<format attr='mark-color' value='{self.paint}' />"
         labels = ("<format attr='mark-labels-show' value='true' />"
                   "<format attr='mark-labels-cull' value='true' />") if self.label or self.template else ""
+        if self.all_labels:  # never hide a label to avoid overlap
+            labels = labels.replace("attr='mark-labels-cull' value='true'", "attr='mark-labels-cull' value='false'")
         if self.markers:
             labels += "<format attr='mark-markers-mode' value='all' />"
         ranges = "".join(
@@ -274,6 +285,42 @@ MONTH = ("purchase_month", "Month-Trunc")
 def revenue_kpi(name: str, field: tuple[str, str]) -> Sheet:
     return Sheet(name, "monthly_revenue", name, mark="Text", label=field,
                  shared=("customer_state",), big=True)
+
+
+class MapSheet(Sheet):
+    """A filled map of Brazil's states, shaded by one calculated field."""
+
+    def xml(self) -> str:
+        data, shade = self.data, self.color
+        places = [("country", "None"), ("state_name", "None")]
+        columns = ["state_name", "country", "late_orders", "dated_orders", "orders", shade[0]]
+        dependencies = "".join(data.column(c) for c in columns) + "".join(
+            data.instance(*f)[1] for f in [*places, shade, ("orders", "Sum")])
+        source = f"[{data.id}]"
+        lods = "".join(f"<lod column='{self.ref(f)}' />" for f in places)
+        return (
+            f"<worksheet name={q(self.name)}><layout-options><title><formatted-text>"
+            f"<run bold='true' fontcolor='{INK}' fontsize='11'>{self.title}</run>"
+            "</formatted-text></title></layout-options><table><view><datasources>"
+            f"<datasource caption={q(data.name.replace('_', ' '))} name='{data.id}' /></datasources>"
+            "<mapsources><mapsource name='Tableau' /></mapsources>"
+            f"<datasource-dependencies datasource='{data.id}'>{dependencies}</datasource-dependencies>"
+            "<aggregation value='true' /></view><style /><panes><pane><view><breakdown value='auto' /></view>"
+            "<mark class='Multipolygon' /><encodings>"
+            f"<color column='{self.ref(shade)}' />{lods}"
+            f"<tooltip column='{self.ref(('orders', 'Sum'))}' />"
+            f"<geometry column='{source}.[Geometry (generated)]' />"
+            "</encodings></pane></panes>"
+            f"<rows>{source}.[Latitude (generated)]</rows><cols>{source}.[Longitude (generated)]</cols></table>"
+            f"<simple-id uuid='{fixed_id('sheet', self.name)}' /></worksheet>")
+
+
+REGIONS = ["São Paulo", "Rest of Southeast", "South", "Centre-West", "Northeast", "North"]
+
+
+def region_bar(name: str, field: str) -> Sheet:
+    return Sheet(name, "state_performance", name, rows=[("region", "None")], cols=[(field, "User")],
+                 label=(field, "User"), order=("region", REGIONS), all_labels=True, axis=[((field, "User"), "cols", "")])
 
 
 def channels_by_sign_up_rate() -> list[str]:
@@ -327,6 +374,12 @@ SHEETS = [
           color=("asked", "None"), label=("delay_low_rate", "User"),
           sort=(("delivery_bucket", "None"), ("bucket_order", "Avg"), "ASC"),
           axis=[(("delay_low_rate", "User"), "cols", "")]),
+    MapSheet("Late share by state", "state_performance", "Share of orders delivered late, by buyer's state",
+             color=("late_rate", "User")),
+    region_bar("Days to deliver", "days"),
+    region_bar("Freight as a share of item price", "freight_share"),
+    region_bar("Late orders by region", "late_rate"),
+    region_bar("Low reviews by region", "state_low"),
     seller_bar("Leads that signed up (2018)", ("sign_rate", "User"), BLUE),
     seller_bar("Leads by channel (2018)", ("leads", "Sum"), GRAY),
     Sheet("Selling within 90 days", "channel_funnel", "Signed sellers selling within 90 days (all leads)",
@@ -335,6 +388,11 @@ SHEETS = [
           axis=[(("sold_rate", "User"), "cols", "")]),
 ]
 BY_NAME = {sheet.name: sheet for sheet in SHEETS}
+
+
+def how(data, column: str) -> str:
+    """A legend for a calculated field refers to it as calculated, not as a raw column."""
+    return "User" if column in data.calculations else "None"
 
 
 class Page:
@@ -374,7 +432,7 @@ class Page:
             sheet = BY_NAME[name]
             hide = " show-all='false'" if mode == "radiolist" else ""  # other lists keep "(All)"
             mode = f" mode='{mode}'{hide}" if mode else ""
-            place(x, *self.below_buttons(y, h, w), f"name={q(name)} param='{sheet.ref((column, 'None'))}' type='{kind}'{mode}")
+            place(x, *self.below_buttons(y, h, w), f"name={q(name)} param='{sheet.ref((column, how(sheet.data, column)))}' type='{kind}'{mode}")
         if self.notes:
             heading, lines, *box = self.notes
             x, y, w, h = box
@@ -393,7 +451,7 @@ class Page:
                 dependencies += (
                     f"<datasource-dependencies datasource='{data.id}'>"
                     + "".join(data.column(c) for c in columns)
-                    + "".join(data.instance(c, "None")[1] for c in columns)
+                    + "".join(data.instance(c, how(data, c))[1] for c in columns)
                     + "</datasource-dependencies>")
         return (f"<dashboard name={q(self.name)}><style /><size maxheight='800' maxwidth='1200' "
                 f"minheight='800' minwidth='1200' /><datasources>{sources}</datasources>"
@@ -445,6 +503,19 @@ PAGES = [
              "2. Ask for the review after the parcel arrives.",
              "3. Test both first: the data does not show which change would help.",
              "At stake: at least 1,411 low reviews (11.5% of all)."], 62, 63, 38, 29)),
+    Page("Regions",
+         "Buyers far from São Paulo pay more for freight and wait longer",
+         "Delivered orders, all years. 71% of items are sold by sellers in São Paulo state. The data has no "
+         "population figures, so this does not show which places buy more per person. Associations, not "
+         "proof of cause.",
+         [("Late share by state", 0, 7, 56, 62), ("Days to deliver", 56, 7, 44, 21),
+          ("Freight as a share of item price", 56, 28, 44, 21), ("Late orders by region", 56, 49, 44, 21),
+          ("Low reviews by region", 56, 70, 44, 22)],
+         [("color", "Late share by state", "late_rate", "", 40, 9, 15, 10)],
+         ("What to do", [
+             "1. Show distant buyers realistic delivery dates.",
+             "2. Test freight discounts, or recruiting sellers in the Northeast, before spending more on ads there.",
+             "Northeast buyers also bought again less often (1.5% against 2.2% within 180 days)."], 0, 69, 56, 23)),
     Page("Seller Channels",
          "Search leads sign up far more often than social or email leads",
          "About sellers joining Olist, not shoppers. A random sample of leads; no ad spend, so no cost per "
@@ -480,6 +551,7 @@ def workbook() -> str:
         "<SheetIdentifierTracking /><WindowsPersistSimpleIdentifiers />"
         "</document-format-change-manifest><preferences />"
         f"<datasources>{''.join(s.xml() for s in SOURCES.values())}</datasources>"
+        "<mapsources><mapsource name='Tableau' /></mapsources>"
         f"<worksheets>{''.join(s.xml() for s in SHEETS)}</worksheets>"
         f"<dashboards>{''.join(p.xml() for p in PAGES)}</dashboards>"
         f"<windows>{''.join(p.window(i == 0) for i, p in enumerate(PAGES))}"

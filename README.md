@@ -38,6 +38,10 @@ One idea to test: first-time buyers from Black Friday 2017 returned less than ot
 
 This is about sellers joining Olist, not shoppers. There is no spend data, so it does not show which channel is cheapest.
 
+### 5. Distance costs buyers money and time
+
+Northeast buyers wait 19.9 days against 8.7 in São Paulo state, pay freight worth 22% of item price against 14%, and leave more low reviews (16.7% against 10.7%). On on-time orders the review gap nearly closes (9.9% against 8.7%), so late delivery accounts for much of it.
+
 ## What to do
 
 | Action | What is at stake | What is not proven |
@@ -46,6 +50,7 @@ This is about sellers joining Olist, not shoppers. There is no spend data, so it
 | Tell buyers when items ship separately, and mark an order delivered only when all have arrived | Part of the same 1,411 | Whether parcels were still on the way |
 | Ask for the review after the parcel arrives | Fairer scores | It does not improve delivery |
 | Test moving some seller-lead budget from social to paid search | 14.8% of paid search leads signed up in 2018, against 6.3% of social | Cost per seller: check spend first |
+| Show distant buyers realistic delivery dates, and test freight discounts or recruiting Northeast sellers before spending more on ads there | The Northeast is 9% of orders | Whether cheaper or faster shipping raises sales |
 
 **Test before rolling out.** These are patterns in past data, not proof of cause.
 
@@ -74,6 +79,8 @@ This is about sellers joining Olist, not shoppers. There is no spend data, so it
 - Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions. *Shares are undercounts.*
 - The hand-checked comments were labelled by one reader (the AI assistant), not by a second person. *Accuracy figures are not independently verified.*
 - An order marked delivered has one date, though parcels may arrive separately. *"Missing item" may mean still in transit.*
+
+- No population figures, so places can't be compared on purchases per person. *Don't call a state under-served on order counts alone.*
 
 **Seller leads**
 

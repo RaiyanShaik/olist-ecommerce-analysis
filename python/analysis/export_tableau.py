@@ -50,6 +50,8 @@ QUERIES = {
             FROM analytics.mart_delivery_review WHERE NOT survey_before_delivery GROUP BY 1, 2
         )
         SELECT * FROM long WHERE reviewed_orders >= 30 ORDER BY bucket_order, asked""",
+    # Regions page
+    "state_performance": "SELECT * FROM analytics.mart_state_performance ORDER BY customer_state",
     # Page 4: Seller channels
     "channel_funnel": """
         SELECT CASE WHEN channel IN ('display', 'other', 'other_publicities') THEN 'other'

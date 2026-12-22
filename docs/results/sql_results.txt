@@ -366,3 +366,48 @@
  2018 |  52783 | 8451584.77 |        160.12 |                97.2
 (2 rows)
 
+== S12. Regions: delivery, freight and reviews (delivered orders)
+      region       | orders | order_share_pct | average_order | freight_pct_of_price | delivery_days | late_pct | low_review_pct 
+-------------------+--------+-----------------+---------------+----------------------+---------------+----------+----------------
+ São Paulo         |  40501 |            42.0 |           142 |                 13.9 |           8.7 |      4.5 |           10.7
+ Rest of Southeast |  25699 |            26.6 |           163 |                 17.1 |          13.8 |      8.7 |           15.1
+ South             |  13814 |            14.3 |           162 |                 17.7 |          14.0 |      5.9 |           11.8
+ Centre-West       |   5624 |             5.8 |           177 |                 17.6 |          15.0 |      6.5 |           13.1
+ Northeast         |   9044 |             9.4 |           202 |                 21.7 |          19.9 |     12.7 |           16.7
+ North             |   1796 |             1.9 |           223 |                 22.7 |          22.5 |      8.6 |           15.2
+(6 rows)
+
+== S12b. On-time low reviews, without the three peak late months, and Jan-Aug orders
+      region       | low_on_time_pct | late_pct_without_peaks | orders_2017 | orders_2018 
+-------------------+-----------------+------------------------+-------------+-------------
+ Centre-West       |             9.6 |                    3.7 |        1208 |        3113
+ North             |            10.5 |                    5.3 |         521 |         866
+ Northeast         |             9.9 |                    9.3 |        2210 |        4669
+ Rest of Southeast |            10.1 |                    4.8 |        6055 |       13468
+ São Paulo         |             8.7 |                    3.6 |        8578 |       23335
+ South             |             8.9 |                    3.5 |        3426 |        7332
+(6 rows)
+
+== S12c. Bought again within 180 days, by region of first purchase and year
+      region       | year | customers | repeat_pct 
+-------------------+------+-----------+------------
+ Centre-West       | 2017 |      2480 |       2.02
+ Centre-West       | 2018 |       878 |       2.05
+ Centre-West       | all  |      3358 |       2.03
+ North             | 2017 |       917 |       1.96
+ North             | 2018 |       247 |       0.00
+ North             | all  |      1164 |       1.55
+ Northeast         | 2017 |      4352 |       1.54
+ Northeast         | 2018 |      1271 |       1.34
+ Northeast         | all  |      5623 |       1.49
+ Rest of Southeast | 2017 |     12036 |       2.07
+ Rest of Southeast | 2018 |      3685 |       1.95
+ Rest of Southeast | all  |     15721 |       2.04
+ São Paulo         | 2017 |     16883 |       2.24
+ São Paulo         | 2018 |      5607 |       2.14
+ São Paulo         | all  |     22490 |       2.21
+ South             | 2017 |      6361 |       1.76
+ South             | 2018 |      2007 |       1.40
+ South             | all  |      8368 |       1.67
+(18 rows)
+

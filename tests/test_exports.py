@@ -20,6 +20,8 @@ def engine():
      "WHERE is_delivered AND purchase_month >= DATE '2017-01-01'"),
     ("repeat_summary", "repeat_customers",
      "SELECT COUNT(*) FROM analytics.dim_customers WHERE purchase_days >= 2"),
+    ("state_performance", "orders",
+     "SELECT COUNT(*) FROM analytics.fct_orders WHERE is_delivered"),
     ("channel_funnel", "leads", "SELECT COUNT(*) FROM raw.marketing_leads"),
     ("channel_funnel", "signed", "SELECT COUNT(*) FROM raw.closed_deals"),
     ("customer_segments", "customers", "SELECT COUNT(*) FROM analytics.mart_customer_rfm"),

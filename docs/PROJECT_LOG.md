@@ -49,3 +49,4 @@
 - Open: owner review, merge approval, publishing to Tableau Public (owner signs in).
 - 2026-12-21: owner published the dashboards to Tableau Public; all four pages checked on the live site. Merge and push approved.
 - 2026-12-21: owner asked for a check against the original files. Headline figures recomputed from the CSVs matched (theme counts reuse the same word rules). Added the missing growth finding (`sql/analysis/11_growth.sql`) to the README, case study and findings. The dashboard is unchanged.
+- 2026-12-21: owner asked about location and approved adding it. New `mart_state_performance`, query S12, a Regions dashboard page (map plus four bars), README and case study sections. Checked in Tableau Public. To do: owner republishes, then merge and push.

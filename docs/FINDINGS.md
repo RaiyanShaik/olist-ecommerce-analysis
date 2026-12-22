@@ -26,6 +26,13 @@ Numbers: [results/complaints.txt](results/complaints.txt), [results/eda.txt](res
 13. **Ask for reviews after delivery.** Among surveys sent after arrival, delay explains far less of the score (epsilon-squared 0.009 vs 0.108). This measures satisfaction more fairly; it does not improve delivery.
 14. **k-means adds nothing to simple customer groups:** its best answer just separates repeat from one-time buyers. Use the rule-based groups.
 
+## Regions (2026-12-21)
+
+Numbers: query S12 in [results/sql_results.txt](results/sql_results.txt).
+
+15. **Buyers far from São Paulo pay more and wait longer.** Northeast against São Paulo: 19.9 vs 8.7 days, freight 21.7% vs 13.9% of item price, late 12.7% vs 4.5%, low reviews 16.7% vs 10.7%. On on-time orders the review gap nearly closes (9.9% vs 8.7%).
+16. **Northeast buyers buy again less often:** within 180 days 1.49% vs 2.21%, in both 2017 and 2018. An association only.
+
 ## Not supported
 
 | Idea | Result |

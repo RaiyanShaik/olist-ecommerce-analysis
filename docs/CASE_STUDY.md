@@ -20,7 +20,7 @@ The data answers the first only in part. It shows where reviews go wrong, but no
 
 1. **PostgreSQL:** raw files loaded unchanged, then cleaned, then organized into one row per order, item, customer and lead. 18 checks confirm counts and money match the source.
 2. **SQL and Python:** comparisons by year, interval estimates, a like-for-like test by number of items, and word rules for Portuguese comments.
-3. **Tableau:** four pages built from files that hold counts only.
+3. **Tableau:** five pages built from files that hold counts only.
 
 A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders.
 
@@ -75,6 +75,24 @@ Shares are of 9,234 written low reviews. "None of the six" means the rules found
 
 In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, against 6.3% for social and 4.0% for email. The search and social gap holds in both quarters. Paid search sellers were also selling within 90 days more often than organic ones (54% against 39%), but there was no gap at 30 days, so this is only a lead to test. Of 842 signed sellers, 376 have a delivered order; late signers had little time to sell.
 
+### 6. Buyers far from São Paulo pay more and wait longer
+
+71% of items are sold by sellers in São Paulo state.
+
+| Delivered orders, all years | Share of orders | Average order | Freight as share of item price | Days to deliver | Late | Low reviews |
+|---|---|---|---|---|---|---|
+| São Paulo | 42.0% | R$142 | 13.9% | 8.7 | 4.5% | 10.7% |
+| Rest of Southeast | 26.6% | R$163 | 17.1% | 13.8 | 8.7% | 15.1% |
+| South | 14.3% | R$162 | 17.7% | 14.0 | 5.9% | 11.8% |
+| Centre-West | 5.8% | R$177 | 17.6% | 15.0 | 6.5% | 13.1% |
+| Northeast | 9.4% | R$202 | 21.7% | 19.9 | 12.7% | 16.7% |
+| North | 1.9% | R$223 | 22.7% | 22.5 | 8.6% | 15.2% |
+
+- On on-time orders the review gap nearly closes (8.7% to 10.5% across regions), so late delivery accounts for much of it.
+- The Northeast is late more often even without the three peak months (9.3% against 3.6% in São Paulo).
+- Northeast buyers bought again less often within 180 days: 1.54% against 2.24% for 2017 first purchases, and 1.34% against 2.14% for 2018. This does not show that distance or delivery causes it.
+- From January to August, orders grew 2.7 times in São Paulo from 2017 to 2018, and 2.1 times in the Northeast.
+
 ## Recommendations
 
 | Priority | Action | How sure | How to test |
@@ -83,6 +101,7 @@ In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, again
 | 2 | Tell buyers about separate parcels, and mark delivery only when all arrive | Same | Send the notice to a random half |
 | 3 | Ask for the review after delivery | Direct from the dates | No test needed to measure more fairly |
 | 4 | Test moving some seller-lead budget from social to paid search | Sign-up gap is solid; cost is unknown | Get spend per channel first, then shift a small share |
+| 5 | Show distant buyers realistic delivery dates; test freight discounts or recruiting Northeast sellers before spending more on ads there | The delivery gap is clear; the effect on sales is unknown | Offer the discount to a random half of Northeast buyers |
 
 **What is at stake:** at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on on-time multi-item orders with the missing-item complaint. A fix would not necessarily remove all of them.
 
@@ -113,6 +132,8 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 - Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions. *Shares are undercounts.*
 - The hand-checked comments were labelled by one reader (the AI assistant), not by a second person. *Accuracy figures are not independently verified.*
 - An order marked delivered has one date, though parcels may arrive separately. *"Missing item" may mean still in transit.*
+
+- No population figures, so places can't be compared on purchases per person. *Don't call a state under-served on order counts alone.*
 
 ### Seller leads
 
