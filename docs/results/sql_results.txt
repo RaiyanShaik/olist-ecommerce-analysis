@@ -359,3 +359,10 @@
         6534 |                 48.3 |                   21.6
 (1 row)
 
+== S11. Where growth comes from: January to August of each year
+ year | orders |  revenue   | average_order | first_day_order_pct 
+------+--------+------------+---------------+---------------------
+ 2017 |  21998 | 3472898.25 |        157.87 |                98.6
+ 2018 |  52783 | 8451584.77 |        160.12 |                97.2
+(2 rows)
+

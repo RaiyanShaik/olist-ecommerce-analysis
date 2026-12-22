@@ -8,22 +8,23 @@ All are observed associations, not proof of cause. Numbers: [results/sql_results
 2. **Spend is concentrated in large orders, not loyalty:** the top tenth by value brings 38.25% of revenue, and 8,660 of those 9,336 bought on one day only.
 3. **Late orders get far more low reviews** (2017: 61.5% vs 9.2%; 2018: 62.9% vs 9.3%). Part of this is timing: most late surveys went out before arrival. Surveys sent after a 1-7 day late arrival still show about 25-28%.
 4. **Most low reviews are on orders that arrived on time** (64-72% in 2017 and 2018).
-5. **On-time orders with several sellers get low reviews about twice as often** as one-seller orders with two or more items: 46.92% vs 21.01% (difference 25.9 points, 95% interval 23.0 to 28.8). Holds for 2, 3 and 4+ items. Found by looking, so it is a lead to investigate. The data has one delivery date per order, so a missing second parcel cannot be seen. Finding 9 shows what buyers write about these orders.
+5. **On-time orders with several sellers get low reviews about twice as often** as one-seller orders with two or more items: 46.92% vs 21.01% (difference 25.9 points, 95% interval 23.0 to 28.8). Holds for 2, 3 and 4+ items. Found by looking, so it is a lead to investigate. The data has one delivery date per order, so a missing second parcel cannot be seen. Finding 10 shows what buyers write about these orders.
 6. **Late deliveries bunch in three months.** November 2017 and February and March 2018 hold 48.3% of late orders and 21.6% of all orders.
 7. **Rio de Janeiro is late more often than São Paulo** (12.1% vs 4.5%), but much of that gap comes from those three months: without them it is 6.6% vs 3.6%.
+8. **Growth came from new buyers** (January to August, delivered orders). Revenue rose from R$3.47M in 2017 to R$8.45M in 2018 (2.4 times) with the average order almost flat (R$157.87 to R$160.12). 97.2% of 2018 orders were placed on the buyer's first day of buying. 2017 was a ramp-up year.
 
 ## What unhappy buyers write (2026-12-22)
 
 Numbers: [results/complaints.txt](results/complaints.txt), [results/eda.txt](results/eda.txt). Theme shares are of written 1-2 star reviews and are undercounts.
 
-8. **Orders with two or more items: the main complaint is that something is missing.** 61% of written low reviews on on-time orders, against 7% for one-item orders.
-9. **This explains most of the several-seller gap.** Comparing on-time orders with 2+ items, several sellers get 25.9 more low reviews per 100 than one seller; 21.2 of those mention missing or unreceived items, and only 0.3 is about anything else (the rest have no comment). Holds in 2017 and 2018.
+9. **Orders with two or more items: the main complaint is that something is missing.** 61% of written low reviews on on-time orders, against 7% for one-item orders.
+10. **This explains most of the several-seller gap.** Comparing on-time orders with 2+ items, several sellers get 25.9 more low reviews per 100 than one seller; 21.2 of those mention missing or unreceived items, and only 0.3 is about anything else (the rest have no comment). Holds in 2017 and 2018.
    - *Do:* check that every unit is packed (one-seller orders have this complaint too: 61%), tell buyers when items ship separately, and mark an order delivered only when every parcel has arrived. Test first: the data does not show which of these is the cause.
    - *At stake:* at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on-time multi-item orders with this complaint. A fix would not necessarily remove all of them.
-10. **One-item orders complain about different things:** wrong or not as shown (22%), damaged or poor quality (20%).
-11. **Black Friday 2017 first-time buyers may return less:** within 270 days 1.56% vs 2.65% (interval of the gap -1.63 to -0.40). Not clear at 90 or 180 days. **One event, and the window was chosen after seeing three: an idea to test.**
-12. **Ask for reviews after delivery.** Among surveys sent after arrival, delay explains far less of the score (epsilon-squared 0.009 vs 0.108). This measures satisfaction more fairly; it does not improve delivery.
-13. **k-means adds nothing to simple customer groups:** its best answer just separates repeat from one-time buyers. Use the rule-based groups.
+11. **One-item orders complain about different things:** wrong or not as shown (22%), damaged or poor quality (20%).
+12. **Black Friday 2017 first-time buyers may return less:** within 270 days 1.56% vs 2.65% (interval of the gap -1.63 to -0.40). Not clear at 90 or 180 days. **One event, and the window was chosen after seeing three: an idea to test.**
+13. **Ask for reviews after delivery.** Among surveys sent after arrival, delay explains far less of the score (epsilon-squared 0.009 vs 0.108). This measures satisfaction more fairly; it does not improve delivery.
+14. **k-means adds nothing to simple customer groups:** its best answer just separates repeat from one-time buyers. Use the rule-based groups.
 
 ## Not supported
 

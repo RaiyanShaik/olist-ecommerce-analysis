@@ -26,7 +26,16 @@ A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different day
 
 ## What we found
 
-### 1. Few buyers come back
+### 1. Growth came from new buyers, and few come back
+
+| Delivered orders, January to August | 2017 | 2018 |
+|---|---|---|
+| Orders | 21,998 | 52,783 |
+| Revenue | R$3.47M | R$8.45M |
+| Average order | R$158 | R$160 |
+| Placed on the buyer's first day of buying | 98.6% | 97.2% |
+
+Revenue grew because there were more orders, not bigger ones, and nearly all came from new buyers. 2017 was an early, fast-growing year, so this rate of growth should not be expected to continue.
 
 2,065 of 94,990 (2.17%). Among buyers followed for a full year, 3.33%. The top tenth of buyers by spend bring 38% of revenue, and 93% of them bought on one day only.
 

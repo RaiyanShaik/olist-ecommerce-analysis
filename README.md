@@ -12,6 +12,8 @@
 
 ## The story
 
+**Growth came from new buyers.** From January to August, revenue in 2018 was 2.4 times that of 2017. Orders grew by the same amount while the average order barely moved (R$158 to R$160), and 97% of 2018 orders came on a buyer's first day of buying. With so few returning, each first order matters.
+
 A **low review** means 1 or 2 stars.
 
 ![Delivery and Satisfaction dashboard](tableau/screenshots/delivery_and_satisfaction.jpg)

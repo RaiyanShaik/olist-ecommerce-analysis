@@ -48,3 +48,4 @@
 - README and `docs/CASE_STUDY.md` written with every open limitation. 36 tests pass.
 - Open: owner review, merge approval, publishing to Tableau Public (owner signs in).
 - 2026-12-21: owner published the dashboards to Tableau Public; all four pages checked on the live site. Merge and push approved.
+- 2026-12-21: owner asked for a check against the original files. Headline figures recomputed from the CSVs matched (theme counts reuse the same word rules). Added the missing growth finding (`sql/analysis/11_growth.sql`) to the README, case study and findings. The dashboard is unchanged.
