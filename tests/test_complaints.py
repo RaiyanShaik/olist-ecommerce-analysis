@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from complaint_themes import THEMES, themes
+from complaints import ORDERS_SQL, add_themes
 from config import ROOT, get_engine
 
 EXAMPLES = pd.read_csv(ROOT / "tests/fixtures/complaint_examples.csv").fillna("")
@@ -57,3 +58,15 @@ def test_documented_example_phrases_match_their_theme():
     assert set(documented) == set(names)
     for theme, phrase in documented.items():
         assert themes(phrase) == {names[theme]}, phrase
+
+
+def test_documented_shares_match_the_data(engine):
+    orders = add_themes(pd.read_sql(ORDERS_SQL, engine))
+    written = orders[orders["written"]]
+    found = sum(written[theme].astype(int) for theme in THEMES)
+    expected = [100 * written[theme].mean() for theme in THEMES]
+    expected += [100 * (found == 1).mean(), 100 * (found >= 2).mean(), 100 * (found == 0).mean()]
+    text = (ROOT / "docs/complaint_themes.md").read_text()
+    assert f"{len(written):,} written" in text
+    for share in expected:
+        assert f"| {share:.1f}% |" in text
