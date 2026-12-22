@@ -368,6 +368,14 @@ class MapSheet(Sheet):
         dependencies = "".join(data.column(c) for c in columns) + "".join(
             data.instance(*f)[1] for f in [*places, shade, ("orders", "Sum")])
         source = f"[{data.id}]"
+        # Fixed frame around all of Brazil with a margin, in web-map metres (EPSG:3857).
+        frame = "<style><style-rule element='axis'>" + "".join(
+            f"<encoding attr='space' class='0' field='{source}.[{axis} (generated)]' "
+            f"field-type='quantitative' max='{high}' min='{low}' projection='EPSG:3857' "
+            f"range-type='fixed' scope='{scope}' type='space' />"
+            for axis, scope, low, high in [("Longitude", "cols", -8700000, -3400000),
+                                           ("Latitude", "rows", -4350000, 950000)]
+        ) + "</style-rule></style>"
         lods = "".join(f"<lod column='{self.ref(f)}' />" for f in places)
         return (
             f"<worksheet name={q(self.name)}><layout-options><title><formatted-text>"
@@ -376,7 +384,7 @@ class MapSheet(Sheet):
             f"<datasource caption={q(data.name.replace('_', ' '))} name='{data.id}' /></datasources>"
             "<mapsources><mapsource name='Tableau' /></mapsources>"
             f"<datasource-dependencies datasource='{data.id}'>{dependencies}</datasource-dependencies>"
-            "<aggregation value='true' /></view><style /><panes><pane><view><breakdown value='auto' /></view>"
+            f"<aggregation value='true' /></view>{frame}<panes><pane><view><breakdown value='auto' /></view>"
             "<mark class='Multipolygon' /><encodings>"
             f"<color column='{self.ref(shade)}' />{lods}"
             f"<tooltip column='{self.ref(('orders', 'Sum'))}' />"
@@ -602,12 +610,12 @@ PAGES = [
          "Most late orders had left the seller on time, so look at delivery routes first.",
          "Delivered orders. Seller chart: the slowest tenth of sellers in 2017, with 30+ orders a year.",
          ["Days far", "Days near", "Seller on time"],
-         [("Late share by state", 0, 32, 38, 48), ("Days by region", 39, 32, 30, 48),
-          ("Seller watch list", 70, 32, 30, 48)],
+         [("Late share by state", 0, 32, 44, 42), ("Days by region", 45, 32, 27, 48),
+          ("Seller watch list", 73, 32, 27, 48)],
          ("What to do",
           "Fix delivery routes, show distant customers realistic dates, and watch the slowest sellers. "
           "Next: where do new sellers come from?"),
-         [("color", "Late share by state", "late_rate", "", 24, 36, 13, 9)]),
+         [("color", "Late share by state", "late_rate", "", 0, 74, 25, 7)]),
     Page("5. Sellers",
          "Businesses that find Olist through search sign up most often",
          "This page is about businesses joining Olist to sell, not shoppers.",
