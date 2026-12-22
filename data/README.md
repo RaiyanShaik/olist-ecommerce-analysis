@@ -27,7 +27,7 @@ unzip data/raw/retailrocket/retailrocket.zip events.csv -d data/raw/retailrocket
 | `olist/csv/product_category_name_translation.csv` | 71 | 2 | `a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278` |
 | `retailrocket/csv/events.csv` | 2,756,101 | 5 | `3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7` |
 
-## Olist marketing funnel (downloaded, not yet loaded or used)
+## Olist marketing funnel (seller leads and signed deals)
 
 ```bash
 mkdir -p data/raw/olist_funnel

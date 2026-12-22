@@ -24,7 +24,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 14 | A few people ordered from more than one state (39 IDs) | Latest state is used | Handled |
 | 15 | Geolocation file not loaded | No distance analysis | Open |
 
-## Seller marketing funnel (downloaded; adding it to the study is not yet approved)
+## Seller marketing funnel (added to the study 2026-12-21)
 
 | # | Limitation | What it means | Status |
 |---|---|---|---|
@@ -35,6 +35,9 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 20 | 1,159 leads have an unknown or blank channel | Channel shares are incomplete | Open |
 | 21 | Sellers signed late had little time to sell | Compare equal selling windows | Open |
 | 22 | Some channels have very few signed sellers | Don't rank small groups | Open |
+| 26 | A tenth of signed sellers bring 78.5% of their revenue | Don't compare channels by revenue | Open |
+| 27 | Funnel sellers bring 4.9% of delivered revenue in the orders data | Says little about Olist's sellers as a whole | Open |
+| 28 | Channel is how the lead was recorded, not proof of what persuaded them | No credit assigned across several touchpoints | Open |
 
 ## Study 2: GA4 website funnel (expected, to confirm on Day 8)
 

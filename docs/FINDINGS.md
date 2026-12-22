@@ -20,6 +20,18 @@ All are observed associations, not proof of cause. Numbers: [results/sql_results
 | One best moment to win customers back | Returns are spread out: of those back within a year, 151 of 730 within 30 days, 296 within 90 |
 | Installments raise order size | Larger orders plausibly lead people to choose installments; cannot be separated |
 
+## Seller funnel: which channels bring sellers who sell?
+
+| Finding | Evidence | How far to trust it |
+|---|---|---|
+| Paid and organic search leads sign up far more than social or email leads | 2018: paid 13.6-15.8%, organic 14.6-14.8%, social 4.5-8.5%, email 3.5-4.4%; paid minus social +8.5 points (6.0 to 11.0) | Holds in both quarters |
+| Paid search sellers are more often selling within 90 days than organic ones | 54% of 145 vs 39% of 206; +15 points (4.6 to 25.3); gap in both signing quarters (21 and 9 points) | A lead to test: found by looking, small groups, and no gap for `industry` sellers |
+| Many signed sellers never sell | 376 of 842 have a delivered order | Partly timing: late signers had little time |
+
+**Not supported:** ranking channels by revenue (a tenth of sellers bring 78.5% of it) or by cost (no spend data).
+
+**What a marketer might do:** keep search as the main source of seller leads, and test moving some social budget to paid search after checking what each costs.
+
 ## What the data cannot answer
 
 Why customers do not return, marketing contact or cost, profit, and whether fixing delivery would change behaviour.

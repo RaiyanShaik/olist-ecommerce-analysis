@@ -57,3 +57,15 @@ SELECT seller_id, seller_zip_code_prefix AS zip_prefix, seller_city AS city,
        seller_state AS state
 FROM raw.sellers;
 ALTER TABLE staging.sellers ADD PRIMARY KEY (seller_id);
+
+CREATE TABLE staging.marketing_leads AS
+SELECT mql_id, first_contact_date::DATE AS first_contact_date, landing_page_id,
+       NULLIF(origin, '') AS origin
+FROM raw.marketing_leads;
+ALTER TABLE staging.marketing_leads ADD PRIMARY KEY (mql_id);
+
+CREATE TABLE staging.closed_deals AS
+SELECT mql_id, seller_id, won_date::TIMESTAMP AS won_at,
+       NULLIF(business_segment, '') AS business_segment, NULLIF(lead_type, '') AS lead_type
+FROM raw.closed_deals;
+ALTER TABLE staging.closed_deals ADD PRIMARY KEY (mql_id);

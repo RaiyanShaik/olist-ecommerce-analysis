@@ -236,3 +236,62 @@
       9336 |              8660
 (1 row)
 
+
+== 09 Seller funnel
+      channel      | leads | signed | signed_pct | sold_ever | signed_with_90d | sold_within_90d | sold_90d_pct |  revenue  
+-------------------+-------+--------+------------+-----------+-----------------+-----------------+--------------+-----------
+ organic_search    |  2296 |    271 |       11.8 |       111 |             206 |              81 |           39 | 233077.52
+ paid_search       |  1586 |    195 |       12.3 |       100 |             145 |              79 |           54 | 177836.38
+ social            |  1350 |     75 |        5.6 |        31 |              55 |              24 |           44 |  51251.97
+ unknown or blank  |  1159 |    193 |       16.7 |        84 |             164 |              65 |           40 | 235592.52
+ direct_traffic    |   499 |     56 |       11.2 |        31 |              49 |              22 |           45 |  27470.55
+ email             |   493 |     15 |        3.0 |         6 |              13 |               5 |           38 |   9122.41
+ referral          |   284 |     24 |        8.5 |         9 |              18 |               8 |           44 |  18326.74
+ other             |   150 |      4 |        2.7 |         2 |               4 |               1 |           25 |   8600.32
+ display           |   118 |      6 |        5.1 |         2 |               6 |               1 |           17 |   1207.95
+ other_publicities |    65 |      3 |        4.6 |         0 |               3 |               0 |            0 |         0
+(10 rows)
+
+    channel     | contact_quarter | leads | signed | signed_pct 
+----------------+-----------------+-------+--------+------------
+ email          | 2018 Q1         |   203 |      9 |        4.4
+ email          | 2018 Q2         |   144 |      5 |        3.5
+ organic_search | 2018 Q1         |  1043 |    154 |       14.8
+ organic_search | 2018 Q2         |   693 |    101 |       14.6
+ paid_search    | 2018 Q1         |   644 |    102 |       15.8
+ paid_search    | 2018 Q2         |   538 |     73 |       13.6
+ social         | 2018 Q1         |   457 |     39 |        8.5
+ social         | 2018 Q2         |   594 |     27 |        4.5
+(8 rows)
+
+    channel     | signed_quarter | sellers | sold | sold_pct 
+----------------+----------------+---------+------+----------
+ organic_search | 2018 Q1        |     110 |   39 |       35
+ organic_search | 2018 Q2        |      96 |   42 |       44
+ paid_search    | 2017 Q4        |       2 |    1 |       50
+ paid_search    | 2018 Q1        |      70 |   39 |       56
+ paid_search    | 2018 Q2        |      73 |   39 |       53
+(5 rows)
+
+   lead_type   |    channel     | sellers | sold | sold_pct 
+---------------+----------------+---------+------+----------
+ industry      | organic_search |      31 |   12 |       39
+ industry      | paid_search    |      25 |    9 |       36
+ offline       | organic_search |      20 |    3 |       15
+ offline       | paid_search    |      17 |    7 |       41
+ online_big    | organic_search |      37 |   19 |       51
+ online_big    | paid_search    |      20 |   15 |       75
+ online_medium | organic_search |      84 |   34 |       40
+ online_medium | paid_search    |      56 |   36 |       64
+(8 rows)
+
+ top_tenth_revenue_pct | funnel_seller_revenue | all_revenue 
+-----------------------+-----------------------+-------------
+                  78.5 |             762486.36 | 15419773.75
+(1 row)
+
+ sellers_with_sales_before_signing 
+-----------------------------------
+                                 0
+(1 row)
+

@@ -33,7 +33,12 @@ FROM (VALUES
         (SELECT SUM(delivered_orders) FROM analytics.mart_delivery_review)),
     -- One review per reviewed order
     ('reviewed orders match raw', (SELECT COUNT(DISTINCT order_id) FROM raw.order_reviews),
-        (SELECT COUNT(review_score) FROM analytics.fct_orders))
+        (SELECT COUNT(review_score) FROM analytics.fct_orders)),
+    -- Seller funnel
+    ('leads match the source file', 8000, (SELECT COUNT(*) FROM analytics.fct_seller_leads)),
+    ('signed deals match the source file', 842, (SELECT COUNT(*) FROM analytics.fct_seller_leads WHERE signed)),
+    ('channel mart leads add up', 8000, (SELECT SUM(leads) FROM analytics.mart_channel_funnel)),
+    ('channel mart signed add up', 842, (SELECT SUM(signed) FROM analytics.mart_channel_funnel))
 ) AS t (check_name, expected, actual);
 
 SELECT * FROM checks;

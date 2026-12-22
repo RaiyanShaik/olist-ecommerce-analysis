@@ -16,3 +16,8 @@
 - First look (pandas, not yet saved as code; rerun properly before quoting): in both 2018 quarters paid and organic search leads signed at about 14-16%, social 4.5-8.5%, email about 4%.
 - Cautions: first won deal December 2017 although leads start June 2017; origin unknown or blank for 1,159 leads; no spend.
 - **Limitations register:** [LIMITATIONS.md](LIMITATIONS.md), added at the owner's request. Check it before writing findings; open items go into the README and case study.
+
+### Day 5 follow-up: seller funnel added (owner approved, 2026-12-21)
+- PRD amended: seller funnel in section 9, a fourth Olist Tableau page, 10 pages in total.
+- Built: 2 raw and 2 staging tables, `fct_seller_leads`, `mart_channel_funnel`, analysis 09, two more intervals. `make load transform validate analyze test`: 18 SQL checks and 17 tests passed. This replaces the earlier "not loaded" note.
+- Insight review: see FINDINGS.md. No sales are dated before the deal was signed.

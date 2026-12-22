@@ -7,13 +7,13 @@ mismatch. Needs `make db-up load transform` first.
 import pandas as pd
 import pytest
 
-from config import CSV_DIR, SOURCES, get_engine
+from config import RAW_DIR, SOURCES, get_engine
 
 
 @pytest.fixture(scope="session")
 def source() -> dict[str, pd.DataFrame]:
     return {
-        table: pd.read_csv(CSV_DIR / name, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        table: pd.read_csv(RAW_DIR / name, dtype=str, keep_default_na=False, encoding="utf-8-sig")
         for table, (name, _, _) in SOURCES.items()
     }
 
@@ -109,3 +109,23 @@ def test_late_and_low_review_counts_match_the_source(orders, query):
                    "SUM(delivered_orders) FILTER (WHERE bucket_order >= 3) AS late "
                    "FROM analytics.mart_delivery_review").iloc[0]
     assert (actual["delivered"], actual["late"]) == (len(delivered), late.sum())
+
+
+def test_seller_funnel_matches_the_source(source, orders, query):
+    leads, deals = source["marketing_leads"], source["closed_deals"]
+    channel = leads["origin"].replace({"": "unknown or blank", "unknown": "unknown or blank"})
+    signed = leads["mql_id"].isin(deals["mql_id"])
+    delivered = orders[orders["order_status"] == "delivered"]
+    items = source["order_items"].merge(delivered[["order_id", "purchased"]], on="order_id")
+    sales = items.merge(deals[["seller_id", "won_date"]], on="seller_id")
+    age = sales["purchased"] - pd.to_datetime(sales["won_date"])
+    early = sales[(age >= pd.Timedelta(0)) & (age <= pd.Timedelta(days=90))]["seller_id"]
+    mature = pd.to_datetime(deals["won_date"]) <= delivered["purchased"].max() - pd.Timedelta(days=90)
+    sold = deals[mature & deals["seller_id"].isin(early)]["mql_id"]
+    expected = pd.DataFrame({"channel": channel, "leads": 1, "signed": signed,
+                             "sold": leads["mql_id"].isin(sold)}).groupby("channel").sum()
+    actual = query("SELECT channel, SUM(leads) AS leads, SUM(signed) AS signed, "
+                   "SUM(sold_within_90d) AS sold FROM analytics.mart_channel_funnel "
+                   "GROUP BY channel").set_index("channel").sort_index()
+    assert (actual.astype(int).to_numpy() == expected.astype(int).to_numpy()).all()
+    assert list(actual.index) == list(expected.index)

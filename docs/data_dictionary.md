@@ -24,6 +24,8 @@ Schemas: `raw` (source files as text, plus `source_row_number` and `loaded_at`),
 | `mart_customer_cohorts` | first-purchase month and months since | cohort size, active customers |
 | `mart_category_performance` | category | orders, items, revenue, review scores |
 | `mart_delivery_review` | delay bucket and survey timing | orders, reviews, low reviews |
+| `fct_seller_leads` | seller lead | contact quarter, channel, signed, seller, delivered orders, revenue, `sold_within_90d` (empty if signed under 90 days before the data ends) |
+| `mart_channel_funnel` | channel and contact quarter | leads, signed, sold, sold within 90 days, revenue |
 
 ## Known traps
 

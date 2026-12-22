@@ -1,4 +1,8 @@
 Bought again within 180 days: first delivery late vs on time
   1.60% (n=3,819) vs 2.03% (n=52,215); difference -0.43 points, 95% interval -0.80 to +0.03, p = 0.066
+2018 leads that signed: paid search vs social
+  14.81% (n=1,182) vs 6.28% (n=1,051); difference +8.53 points, 95% interval +6.01 to +11.04, p < 0.001
+Signed sellers selling within 90 days: paid vs organic search
+  54.48% (n=145) vs 39.32% (n=206); difference +15.16 points, 95% interval +4.57 to +25.33, p = 0.005
 1-2 star review, on-time orders: several sellers vs one
   46.92% (n=1,249) vs 8.73% (n=88,194); difference +38.18 points, 95% interval +35.42 to +40.96, p < 0.001

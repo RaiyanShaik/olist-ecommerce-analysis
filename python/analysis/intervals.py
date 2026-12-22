@@ -30,6 +30,16 @@ WHERE o.is_delivered AND o.days_late <= 0 AND o.review_score IS NOT NULL
 GROUP BY o.order_id, o.review_score
 """
 
+# Seller funnel: paid search against another channel. Flag true means paid search.
+SIGNED_SQL = """
+SELECT channel = 'paid_search' AS flag, signed AS hit FROM analytics.fct_seller_leads
+WHERE channel IN ('paid_search', 'social') AND first_contact_date >= DATE '2018-01-01'
+"""
+SOLD_SQL = """
+SELECT channel = 'paid_search' AS flag, sold_within_90d AS hit FROM analytics.fct_seller_leads
+WHERE channel IN ('paid_search', 'organic_search') AND sold_within_90d IS NOT NULL
+"""
+
 
 def compare(frame: pd.DataFrame) -> dict[str, float]:
     """Rate where flag is true minus rate where it is false, with a 95% interval."""
@@ -48,6 +58,8 @@ def main() -> None:
     engine = get_engine()
     for title, sql in [
         ("Bought again within 180 days: first delivery late vs on time", RETURN_SQL),
+        ("2018 leads that signed: paid search vs social", SIGNED_SQL),
+        ("Signed sellers selling within 90 days: paid vs organic search", SOLD_SQL),
         ("1-2 star review, on-time orders: several sellers vs one", SELLERS_SQL),
     ]:
         r = compare(pd.read_sql(sql, engine))

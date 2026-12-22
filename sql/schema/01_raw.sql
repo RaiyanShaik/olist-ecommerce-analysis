@@ -1,4 +1,4 @@
--- Raw layer: the eight source files exactly as delivered. Every source column is TEXT,
+-- Raw layer: the ten source files exactly as delivered. Every source column is TEXT,
 -- with the source column names (including the source's spelling "lenght").
 CREATE SCHEMA IF NOT EXISTS raw;
 
@@ -94,5 +94,35 @@ CREATE TABLE raw.category_translation (
     source_row_number INTEGER PRIMARY KEY,
     product_category_name TEXT,
     product_category_name_english TEXT,
+    loaded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+DROP TABLE IF EXISTS raw.marketing_leads CASCADE;
+CREATE TABLE raw.marketing_leads (
+    source_row_number INTEGER PRIMARY KEY,
+    mql_id TEXT,
+    first_contact_date TEXT,
+    landing_page_id TEXT,
+    origin TEXT,
+    loaded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+DROP TABLE IF EXISTS raw.closed_deals CASCADE;
+CREATE TABLE raw.closed_deals (
+    source_row_number INTEGER PRIMARY KEY,
+    mql_id TEXT,
+    seller_id TEXT,
+    sdr_id TEXT,
+    sr_id TEXT,
+    won_date TEXT,
+    business_segment TEXT,
+    lead_type TEXT,
+    lead_behaviour_profile TEXT,
+    has_company TEXT,
+    has_gtin TEXT,
+    average_stock TEXT,
+    business_type TEXT,
+    declared_product_catalog_size TEXT,
+    declared_monthly_revenue TEXT,
     loaded_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

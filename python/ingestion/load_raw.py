@@ -1,4 +1,4 @@
-"""Load the eight Olist files into the raw schema, unchanged, as text.
+"""Load the ten Olist files into the raw schema, unchanged, as text.
 
 One transaction: either every table loads with every row, or nothing changes.
 Run with: make load
@@ -8,7 +8,7 @@ import csv
 import hashlib
 import logging
 
-from config import CSV_DIR, ROOT, SOURCES, get_engine
+from config import RAW_DIR, ROOT, SOURCES, get_engine
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("load_raw")
@@ -16,7 +16,7 @@ log = logging.getLogger("load_raw")
 
 def main() -> None:
     for name, _, expected_sha in SOURCES.values():
-        path = CSV_DIR / name
+        path = RAW_DIR / name
         if not path.exists():
             raise SystemExit(f"Missing {path}. Download steps are in data/README.md")
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha:
@@ -29,7 +29,7 @@ def main() -> None:
             cursor.execute((ROOT / "sql/schema/01_raw.sql").read_text())
             for table, (name, expected_rows, _) in SOURCES.items():
                 # utf-8-sig drops the byte-order mark on the translation file.
-                with (CSV_DIR / name).open(newline="", encoding="utf-8-sig") as file:
+                with (RAW_DIR / name).open(newline="", encoding="utf-8-sig") as file:
                     reader = csv.reader(file)
                     columns = ["source_row_number", *next(reader)]
                     with cursor.copy(f"COPY raw.{table} ({', '.join(columns)}) FROM STDIN") as copy:
