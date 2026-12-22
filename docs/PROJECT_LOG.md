@@ -10,3 +10,8 @@
 - **Project C check:** pass mark 10%, agreed with the owner before the run (a rough 3.12% was already known from Day 1). Result 2.17% (2,065 of 94,990): below. PRD section 10 then adds the channel spend study and reduces churn to a smaller retention study.
 - **Findings and insight review:** [FINDINGS.md](FINDINGS.md).
 - **Next, Day 6:** Python analyses (revenue distribution, RFM segments vs k-means, cohort heatmap, delay vs score tests) and start Tableau.
+
+### Day 5 follow-up: marketing funnel dataset (owner approved the check and download)
+- License CC BY-NC-SA 4.0. 8,000 leads, 842 signed, 376 of those with a delivered order. Downloaded; **not loaded or analyzed in the pipeline**, adding it to the study is not yet approved.
+- First look (pandas, not yet saved as code; rerun properly before quoting): in both 2018 quarters paid and organic search leads signed at about 14-16%, social 4.5-8.5%, email about 4%.
+- Cautions: first won deal December 2017 although leads start June 2017; origin unknown or blank for 1,159 leads; no spend.
