@@ -3,6 +3,7 @@
 import pandas as pd
 import pytest
 
+from build_workbook import SHIPPED_FROM_SP
 from config import ROOT, get_engine
 
 EXPORTS = ROOT / "tableau/exports"
@@ -18,6 +19,9 @@ def engine():
 @pytest.mark.parametrize("name,column,sql", [
     ("monthly_revenue", "revenue", "SELECT SUM(order_value) FROM analytics.fct_orders "
      "WHERE is_delivered AND purchase_month >= DATE '2017-01-01'"),
+    ("top_categories", "revenue", "SELECT SUM(order_value) FROM analytics.fct_orders WHERE is_delivered"),
+    ("growth", "orders", "SELECT COUNT(*) FROM analytics.fct_orders WHERE is_delivered "
+     "AND purchased_at >= DATE '2017-01-01' AND EXTRACT(MONTH FROM purchased_at) <= 8"),
     ("repeat_summary", "repeat_customers",
      "SELECT COUNT(*) FROM analytics.dim_customers WHERE purchase_days >= 2"),
     ("state_performance", "orders",
@@ -50,3 +54,9 @@ def test_delay_file_counts_every_dated_review(engine):
 def test_every_pass_mark_is_met():
     verdict = (ROOT / "docs/results/deeper.txt").read_text().strip().splitlines()[-1]
     assert verdict == "Verdict: A PASS, B PASS, C PASS, D PASS"
+
+
+def test_share_of_items_shipped_from_sao_paulo(engine):
+    share = pd.read_sql("SELECT 100.0 * AVG((i.seller_state = 'SP')::INT) FROM analytics.fct_order_items AS i "
+                        "JOIN analytics.fct_orders AS o USING (order_id) WHERE o.is_delivered", engine).iloc[0, 0]
+    assert round(float(share)) == SHIPPED_FROM_SP
