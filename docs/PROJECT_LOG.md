@@ -30,5 +30,5 @@
 ### Comparison with other projects, 2026-12-21
 - Read (README pages only, via a summary tool; code not checked): github.com/ak-rahul/olist-retention-analysis, github.com/KunalMaheshwarigithub/olist-ecommerce-analytics, github.com/Catherinedataa/Olist-Sales-Funnel-Analysis.
 - Agrees with ours: about 2% repeat; 62% vs 9% low reviews for late orders; most late reviews precede arrival; late first order shows no clear effect on return.
-- Ideas to use, with credit: test missing-item complaints as the explanation for the several-sellers gap; recommend asking for reviews after delivery.
+- Owner decision: build on the topic with our own tests and analysis; nothing of theirs is copied and no project credit is added. To test: missing-item complaints and the several-sellers gap; whether Black Friday buyers return less; review requests after delivery; size of each action; seller activation.
 - Not copied: forecasting, lifetime value and repeat-purchase models.
