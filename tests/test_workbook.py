@@ -111,3 +111,14 @@ def test_saved_workbook_is_valid_and_font_sizes_are_numbers():
     with zipfile.ZipFile(EXPORTS.parent / "olist.twbx") as file:
         root = ET.fromstring(file.read("olist.twb"))
     assert all(run.get("fontsize", "9").isdigit() for run in root.iter("run"))
+
+
+def test_late_orders_are_riskier_but_most_deliveries_are_on_time():
+    """The subtitle and headline on the buyer satisfaction page, for every choice of year."""
+    groups = load("complaints_by_group").query("theme == 'Missing part'")
+    for years in ([2017], [2018], [2017, 2018]):
+        some = groups[groups["year"].isin(years)]
+        late, on_time = some[some["order_group"] == "Late"], some[some["order_group"] != "Late"]
+        assert rate(late, "low_reviews", "reviewed_orders") > 3 * rate(on_time, "low_reviews", "reviewed_orders")
+        assert on_time["reviewed_orders"].sum() > 0.9 * some["reviewed_orders"].sum()
+        assert on_time["low_reviews"].sum() > 0.5 * some["low_reviews"].sum()

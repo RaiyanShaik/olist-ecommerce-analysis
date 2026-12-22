@@ -710,8 +710,8 @@ SHEETS = [
         wide=(("segment", "None"), 110)),
     # 3. Buyer satisfaction
     tile("Bad reviews on time", "complaints_by_group", ("on_time_share", "User"),
-         "Bad reviews on orders that arrived on time", shared=YEAR, below=True, points=40),
-    bar("By kind of order", "complaints_by_group", "Orders with a 1-2 star review", "order_group",
+         "of bad reviews are from on-time orders", shared=YEAR, below=True, points=40),
+    bar("By kind of order", "complaints_by_group", "Chance of a bad review", "order_group",
         ("low_rate", "User"), order=[("order_group", KINDS)], shared=YEAR, size=SCALE,
         wide=(("order_group", "None"), 225)),
     Sheet("Complaint themes", "complaints_by_group",
@@ -896,9 +896,9 @@ PAGES = [
          next_slide="What goes wrong?"),
     Page("3. Buyer satisfaction",
          "Most negative reviews come from orders that arrived on time",
-         "A bad review is 1 or 2 stars. A complaint is a bad review with a written comment.",
-         "Complaints were sorted by word rules on Portuguese comments, which miss some mentions. Groups with under 30 "
-         "reviews are hidden. Links, not proof of cause.",
+         "Late orders are riskier, but most deliveries arrive on time.",
+         "Delivered orders only. Bad review = 1-2 stars. Complaint = bad review with a comment, sorted by word rules that "
+         "miss some. Groups under 30 hidden. Links, not proof.",
          [],
          [("Bad reviews on time", 0, 18.5, 29, 16), ("By kind of order", 31, 18.5, 69, 16),
           ("Complaint themes", 0, 40, 100, 22), ("By delivery delay", 0, 64, 58, 28.5)],

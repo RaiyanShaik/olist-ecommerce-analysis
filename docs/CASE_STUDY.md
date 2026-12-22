@@ -2,7 +2,7 @@
 
 ## In short
 
-Only 2.17% of buyers bought again. Late orders get far more low reviews, yet most low reviews are on orders that arrived on time. On multi-item orders, buyers most often report that something is missing. Check packing, tell buyers about separate parcels, ask for reviews after delivery, and test each change.
+Only 2.17% of buyers bought again. Late orders get far more low reviews, yet most low reviews are on orders that arrived on time (67% on delivered orders; 57% if orders with no recorded delivery are counted). On multi-item orders, buyers most often report that something is missing. Check packing, tell buyers about separate parcels, ask for reviews after delivery, and test each change.
 
 ## The business question
 

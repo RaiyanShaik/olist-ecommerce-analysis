@@ -4,7 +4,7 @@
 
 **The situation:** [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) helps small Brazilian businesses sell on online marketplaces. The data covers 99,441 orders from 2016 to 2018, buyers' reviews, and [8,000 leads for new sellers](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist).
 
-**The answer:** Only **2 in 100 buyers** bought again (2,065 of 94,990), so the first order has to go right. Late orders get far more bad reviews, but **two in three bad reviews are on orders that arrived on time**. On orders with several items, the usual complaint is that **something is missing**.
+**The answer:** Only **2 in 100 buyers** bought again (2,065 of 94,990), so the first order has to go right. Late orders get far more bad reviews, but **two in three bad reviews on delivered orders are on ones that arrived on time**. On orders with several items, the usual complaint is that **something is missing**.
 
 **[See the interactive dashboards](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/Revenue)** · **[Read the case study](docs/CASE_STUDY.md)**
 
