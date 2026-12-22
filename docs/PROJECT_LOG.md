@@ -15,3 +15,4 @@
 - License CC BY-NC-SA 4.0. 8,000 leads, 842 signed, 376 of those with a delivered order. Downloaded; **not loaded or analyzed in the pipeline**, adding it to the study is not yet approved.
 - First look (pandas, not yet saved as code; rerun properly before quoting): in both 2018 quarters paid and organic search leads signed at about 14-16%, social 4.5-8.5%, email about 4%.
 - Cautions: first won deal December 2017 although leads start June 2017; origin unknown or blank for 1,159 leads; no spend.
+- **Limitations register:** [LIMITATIONS.md](LIMITATIONS.md), added at the owner's request. Check it before writing findings; open items go into the README and case study.

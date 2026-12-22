@@ -27,3 +27,5 @@ Why customers do not return, marketing contact or cost, profit, and whether fixi
 ## Left for later (not tested)
 
 Late orders by seller; whether the several-seller gap holds within categories; delivery and reviews by distance.
+
+Every limit on these findings: [LIMITATIONS.md](LIMITATIONS.md).
