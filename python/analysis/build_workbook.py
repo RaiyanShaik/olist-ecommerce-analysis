@@ -187,13 +187,15 @@ LABEL_HEIGHT = f"(IF MAX([spare]) = 1 THEN {ROOM} * {highest} ELSE SUM([revenue]
 CALCULATIONS["revenue_page"] |= {
     "label_height": ("Label height", LABEL_HEIGHT, 'nR$#,##0"K"'),
     "dot_name": ("Dot name", DOT_NAME, ""),
+    "month_name": ("Month", "DATENAME('month', MIN([purchase_month])) + \" \" + STR(YEAR(MIN([purchase_month]))) + "
+                   "IF MAX([note]) = 'Black Friday' THEN \" (Black Friday)\" ELSE \"\" END", ""),
     "revenue_years": ("Revenue by year", both_years(lambda y: money(part("revenue", y))), ""),
     "orders_years": ("Orders by year", both_years(lambda y: count(part("orders", y))), ""),
     "average_years": ("Average order by year", both_years(average), ""),
     "takeaway": ("Takeaway", f'IF {NEW} <= 0 THEN "" ELSEIF {REPEAT} <= 0 THEN "All of the added orders came from new '
                  f'customers." ELSE STR(INT(ROUND(100 * {NEW} / {ALL}))) + "% of the added orders came from new '
                  'customers." END', "")}
-TEXT_CALCULATIONS = {"in_words", "revenue_years", "orders_years", "average_years", "takeaway", "dot_name"}
+TEXT_CALCULATIONS = {"in_words", "revenue_years", "orders_years", "average_years", "takeaway", "dot_name", "month_name"}
 CALCULATIONS["repeat_summary"]["in_100"] = (
     "Out of 100 customers", "100 * SUM([repeat_customers]) / SUM([customers])", 'n0" in 100"')
 CALCULATIONS["repeat_after_review"]["in_1000"] = (
@@ -578,9 +580,16 @@ class LineSheet(Sheet):
         words = f"<text column='{self.ref(('dot_name', 'User'))}' />"
         look = ("<format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='false' />")
 
+        # The same words over the line, the dot and its name.
+        month, revenue, orders = (("month_name", "User"), ("in_words", "User"), ("orders", "Sum"))
+        shown = "".join(f"<tooltip column='{self.ref(f)}' />" for f in (month, revenue, orders))
+        hover = (f"<customized-tooltip><formatted-text><run bold='true' fontname='{FONT}'>&lt;{self.ref(month)}&gt;&#10;</run>"
+                 f"<run fontname='{FONT}'>&lt;{self.ref(revenue)}&gt; revenue&#10;&lt;{self.ref(orders)}&gt; delivered orders"
+                 "</run></formatted-text></customized-tooltip>")
+
         def layer(number, axis, mark, encodings, extra, size=9) -> str:
             return (f"<pane id='{number}' y-axis-name='{axis}'><view><breakdown value='auto' /></view>"
-                    f"<mark class='{mark}' /><encodings>{encodings}</encodings><style><style-rule element='mark'>"
+                    f"<mark class='{mark}' /><encodings>{encodings}{shown}</encodings>{hover}<style><style-rule element='mark'>"
                     f"<format attr='mark-color' value='{INK}' />{extra}</style-rule>"
                     f"<style-rule element='datalabel'><format attr='font-weight' value='bold' /><format attr='font-size' value='{size}' />"
                     f"<format attr='color' value='{INK}' /></style-rule><style-rule element='cell'>"
@@ -681,7 +690,7 @@ SHEETS = [
     tile("Average order", "revenue_page", ("aov", "User"), "Average order",
          under=("average_years", "User"), **BY_MONTH),
     LineSheet("Revenue by month", "revenue_page", "Revenue each month", mark="Line", paint=INK,
-          tooltip=[("dot_name", "User"), ("spot", "Max")],
+          tooltip=[("month_name", "User"), ("in_words", "User"), ("orders", "Sum"), ("dot_name", "User"), ("spot", "Max")],
           rows=[("thousands", "User"), ("label_height", "User")], cols=[MONTH],
           axis=[(MONTH, "cols", ""), (("thousands", "User"), "rows", "")], **BY_MONTH),
     Sheet("New and repeat orders", "revenue_page", "Orders, same eight months one year apart",

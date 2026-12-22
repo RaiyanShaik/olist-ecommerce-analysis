@@ -122,3 +122,10 @@ def test_late_orders_are_riskier_but_most_deliveries_are_on_time():
         assert rate(late, "low_reviews", "reviewed_orders") > 3 * rate(on_time, "low_reviews", "reviewed_orders")
         assert on_time["reviewed_orders"].sum() > 0.9 * some["reviewed_orders"].sum()
         assert on_time["low_reviews"].sum() > 0.5 * some["low_reviews"].sum()
+
+
+def test_hover_text_on_the_revenue_line_does_not_use_the_spaced_label():
+    xml = BY_NAME["Revenue by month"].xml()
+    boxes = re.findall(r"<customized-tooltip>.*?</customized-tooltip>", xml, re.S)
+    assert len(boxes) == 2  # the line and the name above it
+    assert all("month_name" in box and "dot_name" not in box and "spot" not in box for box in boxes)
