@@ -13,6 +13,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
+import numpy as np
 import pandas as pd
 from tableauhyperapi import (
     Connection, CreateMode, HyperProcess, Inserter, SqlType, TableDefinition, TableName,
@@ -31,7 +32,10 @@ INK, MUTED, RULE = "#1c1c1c", "#5c5c5c", "#d9d9d9"
 ACCENT, REST = "#c2410c", "#cfcfcf"
 SHADES = ["#fbeae3", ACCENT]  # light to dark, for the map and the monthly grid
 WIDTH, HEIGHT, MARGIN = 1280, 850, (46, 22)  # page size and its white border, in pixels
+LINK_PAD = 26  # empty space Tableau leaves before the first page link
 FONT = "Arial"  # on Macs, Windows and Tableau Public alike
+# Text sizes, in points. Every tab uses only these.
+HEADLINE, NUMBER, TEXT, LABEL, FOOTNOTE = 23, 26, 12, 11, 9
 SOURCE = "Source: Olist on Kaggle, CC BY-NC-SA 4.0."
 INTEGER, RATE, MONEY = "n#,##0;-#,##0", "p0.0%", "nR$#,##0;-R$#,##0"
 
@@ -42,7 +46,7 @@ DIMENSIONS = {"customer_state", "view", "category", "segment", "first_order_mont
               "year", "order_group", "theme", "delivery_bucket", "asked", "channel",
               "contact_quarter", "contact_year", "purchase_month",
               "state_name", "region", "country",
-              "review", "pages", "buyers", "sent", "note", "scope", "period", "sellers_with", "seller_group"}
+              "review", "pages", "buyers", "sent", "note", "spot", "place", "scope", "period", "sellers_with", "seller_group"}
 GEOGRAPHY = {"state_name": "[State].[Name]", "country": "[Country].[ISO3166_2]"}
 CONTINUOUS: set = set()
 CAPTIONS = {"customer_state": "Buyer's state", "year": "Year", "order_group": "Kind of order", "theme": "Complaint theme", "contact_quarter": "Lead contacted",
@@ -131,16 +135,65 @@ def added(buyers: str = "") -> str:
 
 # The takeaway follows the state filter, and disappears where orders did not grow.
 NEW, REPEAT, ALL = added("New customers"), added("Repeat customers"), added()
+MONTHS = [f"month_{n}" for n in range(20)]  # January 2017 to August 2018, side by side
+PEAK = 10  # November 2017
+ROOM = 1.18  # empty space above the highest month, for the label
+
+
+def name_at(across: int, up: int) -> str:
+    """"Black Friday" on two lines, pushed away from its dot by blank text, so the gap never depends on the scale.
+
+    across: blank characters to push it right (or left, if negative). up: blank lines to push it up (or down).
+    """
+    blank = "\u00a0"
+    lines = [blank * max(across, 0) + word + blank * max(-across, 0) for word in ("Black", "Friday")]
+    return "\n".join([blank] * max(-up, 0) + lines + [blank] * max(up, 0))
+
+
+def clearance(line: pd.Series, across: int, up: int) -> float:
+    """Pixels between the name and the revenue line. The line runs straight across months without orders."""
+    step, tall, wide, high = 16.2, 290, 38, 26  # measured in Tableau: month width, plot height, size of the name
+    at = np.linspace(0, 19, 1901)
+    x, y = at * step, np.interp(at, line.index, line.values) / (line.max() * ROOM) * tall
+    dot = line[PEAK] / (line.max() * ROOM) * tall
+    middle_x, middle_y = PEAK * step + across * 1.67, dot + up * 7
+    if middle_y - high / 2 < 0:
+        return 0.0  # it would fall off the bottom of the chart
+    return float(np.hypot(np.maximum(abs(x - middle_x) - wide / 2, 0), np.maximum(abs(y - middle_y) - high / 2, 0)).min())
+
+
+def best_place(line: pd.Series) -> tuple[int, int]:
+    """The place nearest the dot, above it if possible, where the line stays at least 4 pixels away."""
+    places = [(a, u) for a in range(-24, 25, 3) for u in range(-9, 10) if abs(u) >= 3 or abs(a) >= 15]
+    places.sort(key=lambda place: (np.hypot(place[0] * 1.67, place[1] * 7) + (6 if place[1] < 3 else 0), place))
+    return next(place for place in places if clearance(line, *place) >= 4)
+
+
+def quoted(name: str) -> str:
+    return '"' + name.replace("\n", '" + CHAR(10) + "') + '"'
+
+
+THERE, BEFORE, AFTER = (f"SUM([month_{PEAK + n}])" for n in (0, -1, 1))
+# One state uses its own tested place. Any mix of states goes by the direction of the line.
+DOT_NAME = (f"IF MAX([note]) <> 'Black Friday' THEN \"\" ELSEIF MIN([customer_state]) = MAX([customer_state]) THEN MAX([place]) "
+            f"ELSEIF {THERE} >= {BEFORE} AND {THERE} >= {AFTER} THEN {quoted(name_at(0, 3))} "
+            f"ELSEIF {THERE} >= {BEFORE} THEN {quoted(name_at(-15, 3))} "
+            f"ELSEIF {THERE} >= {AFTER} THEN {quoted(name_at(15, 3))} ELSE {quoted(name_at(0, -3))} END")
+highest = f"SUM([{MONTHS[0]}])"
+for column in MONTHS[1:]:
+    highest = f"MAX({highest}, SUM([{column}]))"
+# The name shares the dot's height. One invisible point keeps space free above the highest month.
+LABEL_HEIGHT = f"(IF MAX([spare]) = 1 THEN {ROOM} * {highest} ELSE SUM([revenue]) END) / 1000"
 CALCULATIONS["revenue_page"] |= {
-    "peak": ("Black Friday month", "SUM([revenue]) / 1000", 'nR$#,##0"K"'),
-    "dot": ("Dot size", "IF MAX([note]) = 'Black Friday' THEN 1 ELSE 0 END", "n0"),
+    "label_height": ("Label height", LABEL_HEIGHT, 'nR$#,##0"K"'),
+    "dot_name": ("Dot name", DOT_NAME, ""),
     "revenue_years": ("Revenue by year", both_years(lambda y: money(part("revenue", y))), ""),
     "orders_years": ("Orders by year", both_years(lambda y: count(part("orders", y))), ""),
     "average_years": ("Average order by year", both_years(average), ""),
     "takeaway": ("Takeaway", f'IF {NEW} <= 0 THEN "" ELSEIF {REPEAT} <= 0 THEN "All of the added orders came from new '
                  f'customers." ELSE STR(INT(ROUND(100 * {NEW} / {ALL}))) + "% of the added orders came from new '
                  'customers." END', "")}
-TEXT_CALCULATIONS = {"in_words", "revenue_years", "orders_years", "average_years", "takeaway"}
+TEXT_CALCULATIONS = {"in_words", "revenue_years", "orders_years", "average_years", "takeaway", "dot_name"}
 CALCULATIONS["repeat_summary"]["in_100"] = (
     "Out of 100 customers", "100 * SUM([repeat_customers]) / SUM([customers])", 'n0" in 100"')
 CALCULATIONS["repeat_after_review"]["in_1000"] = (
@@ -297,12 +350,26 @@ def chart_rows() -> dict[str, pd.DataFrame]:
     peak = months.groupby("purchase_month")["revenue"].sum().idxmax()
     assert str(peak).startswith("2017-11"), "the Black Friday label is on the wrong month"
     months["note"] = (months["purchase_month"] == peak).map({True: "Black Friday", False: ""})
+    when = pd.to_datetime(months["purchase_month"])
+    wide = months.assign(n=(when.dt.year - 2017) * 12 + when.dt.month - 1).pivot_table(
+        index="customer_state", columns="n", values="revenue", aggfunc="sum")
+    # The invisible point needs a month in which every state has orders.
+    full = [n for n in wide.columns if wide[n].notna().all() and n != PEAK][-1]
+    spare = when == pd.Timestamp(2017 + full // 12, full % 12 + 1, 1)
+    months["spare"] = spare.astype(int)
+    for n, column in enumerate(MONTHS):
+        months[column] = months["customer_state"].map(wide[n]).where(spare | (months["note"] != ""), 0.0).fillna(0.0)
+    places = {state: name_at(*best_place(line.dropna())) for state, line in wide.iterrows()}
+    months["place"] = months["customer_state"].map(places).where(months["note"] != "", "")
     page = pd.concat([months.assign(view="month"), new_repeat.assign(view="new or repeat"),
                       categories.assign(view="category")], ignore_index=True)
+    page["spot"] = (page["note"] == "Black Friday").map({True: "\u25cf", False: ""})  # the dot itself
     page["customer_state"] = page["customer_state"].map(
         read("state_performance").set_index("customer_state")["state_name"])
     assert page["customer_state"].notna().all(), "a state has no name"
-    page["revenue"] = page["revenue"].fillna(0.0)
+    numbers = ["revenue", "spare", *MONTHS]
+    page[numbers] = page[numbers].fillna(0.0)
+    page["place"] = page["place"].fillna("")
     return {"revenue_page": page, "who_was_late": who_was_late}
 
 
@@ -335,7 +402,7 @@ class Sheet:
                  label=None, lod=(), tooltip=(), filters=None, shared=(), sort=None, line_at=None,
                  paint=ACCENT, big=False, ranges=None, template=None, axis=None,
                  wide=None, markers=False, order=None, all_labels=False, clean=False, clean_rows=False,
-                 size=None, key=(), small=False, top=None, shades=False, under=None, ink=INK, points=26, words="", below=False):
+                 size=None, key=(), small=False, top=None, shades=False, under=None, ink=INK, points=NUMBER, words="", below=False):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.data = SOURCES[source]
         self.filters = filters or {}
@@ -419,7 +486,7 @@ class Sheet:
                       f"{lines}</run></formatted-text></customized-label>")
         big = (f"<customized-label><formatted-text><run fontname='{FONT}' bold='true' fontcolor='{self.ink}' "
                f"fontsize='{self.points}'>&lt;{self.ref(self.label)}&gt;</run>"
-               + (f"<run fontname='{FONT}' fontcolor='{INK}' fontsize='11'>{'&#10;' if self.below else '  '}{self.words}</run>"
+               + (f"<run fontname='{FONT}' fontcolor='{INK}' fontsize='{LABEL}'>{'&#10;' if self.below else '  '}{self.words}</run>"
                   if self.words else "")
                + (f"<run fontname='{FONT}' fontcolor='{MUTED}' fontsize='10'>&#10;&lt;{self.ref(self.under)}&gt;</run>" if self.under else "")
                + "</formatted-text></customized-label>") if self.big else custom if self.template else ""
@@ -450,7 +517,8 @@ class Sheet:
             f"<style-rule element='worksheet'><format attr='display-field-labels' scope='{scope}' "
             "value='false' /></style-rule>" for scope in ("rows", *(("cols",) if self.clean_rows else ())))
         if self.big:
-            rules += "<style-rule element='cell'><format attr='text-align' value='left' /></style-rule>"
+            rules += ("<style-rule element='cell'><format attr='text-align' value='left' />"
+                      "<format attr='vertical-align' value='top' /></style-rule>")
         if self.clean:
             hidden = "".join(f"<format attr='display' class='0' field='{self.ref(f)}' scope='cols' "
                              "value='false' />" for f in self.cols if f[1] != "None")
@@ -496,11 +564,7 @@ SHIPPED_FROM_SP = 71  # percent of delivered items; tests/test_exports.py checks
 
 
 class LineSheet(Sheet):
-    """A line with one dot, drawn as a second layer on the same scale.
-
-    Every month has a dot, but all except Black Friday are smaller than the line is thick.
-    The key above the chart names the dot, because a label beside it hits the line in some states.
-    """
+    """A line with one dot on it. The dot's name is a second layer above, on the same scale."""
 
     def xml(self) -> str:
         base, peak = self.ref(self.rows[0]), self.ref(self.rows[1])
@@ -511,14 +575,19 @@ class LineSheet(Sheet):
                  f"<format attr='display' class='0' field='{peak}' scope='rows' value='false' /></style-rule>")
         xml = xml.replace("<style>", scale, 1)
         start, end = xml.index("<pane>"), xml.index("</panes>")
-        dot = f"<size column='{self.ref(('dot', 'User'))}' />"
+        words = f"<text column='{self.ref(('dot_name', 'User'))}' />"
+        look = ("<format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='false' />")
 
-        def layer(number, axis, mark, encodings, extra) -> str:
+        def layer(number, axis, mark, encodings, extra, size=9) -> str:
             return (f"<pane id='{number}' y-axis-name='{axis}'><view><breakdown value='auto' /></view>"
                     f"<mark class='{mark}' /><encodings>{encodings}</encodings><style><style-rule element='mark'>"
-                    f"<format attr='mark-color' value='{INK}' />{extra}</style-rule></style></pane>")
-        return (xml[:start] + layer(1, base, "Line", "", "")
-                + layer(2, peak, "Circle", dot, "<format attr='size' value='0.6' />")
+                    f"<format attr='mark-color' value='{INK}' />{extra}</style-rule>"
+                    f"<style-rule element='datalabel'><format attr='font-weight' value='bold' /><format attr='font-size' value='{size}' />"
+                    f"<format attr='color' value='{INK}' /></style-rule><style-rule element='cell'>"
+                    "<format attr='text-align' value='center' /><format attr='vertical-align' value='center' />"
+                    "</style-rule></style></pane>")
+        return (xml[:start] + layer(1, base, "Line", f"<text column='{self.ref(('spot', 'Max'))}' />", look, 12)
+                + layer(2, peak, "Text", words, look)
                 + xml[end:])
 
 
@@ -612,8 +681,8 @@ SHEETS = [
     tile("Average order", "revenue_page", ("aov", "User"), "Average order",
          under=("average_years", "User"), **BY_MONTH),
     LineSheet("Revenue by month", "revenue_page", "Revenue each month", mark="Line", paint=INK,
-          tooltip=[("dot", "User")],
-          rows=[("thousands", "User"), ("peak", "User")], cols=[MONTH], key=[("Black Friday, November 2017", INK)],
+          tooltip=[("dot_name", "User"), ("spot", "Max")],
+          rows=[("thousands", "User"), ("label_height", "User")], cols=[MONTH],
           axis=[(MONTH, "cols", ""), (("thousands", "User"), "rows", "")], **BY_MONTH),
     Sheet("New and repeat orders", "revenue_page", "Orders, same eight months one year apart",
           rows=[("buyers", "None"), ("period", "None")], cols=[("orders", "Sum")], label=("orders", "Sum"),
@@ -696,20 +765,24 @@ class Page:
     """One step of the story: headline, plain-words subtitle, numbers, charts, then what to do."""
 
     def __init__(self, name, title, subtitle, footnote, tiles, charts, so_what, controls=(),
-                 next_slide=None, box=(0, 83, 100, 9), size=11, notes=(), rules=(32, 82), untitled=()):
+                 next_slide=None, box=(0, 82, 100), notes=(), rules=(32, 81.2), untitled=()):
         self.name, self.title, self.subtitle, self.footnote = name, title, subtitle, footnote
         self.tiles, self.so_what, self.controls = tiles, so_what, controls
-        self.next_slide, self.box, self.size = next_slide, box, size
+        self.next_slide, self.box = next_slide, box
         self.notes, self.rules, self.untitled = notes, rules, untitled
         width = 100 / max(len(tiles), 1)
-        self.charts = [(t, i * width, 19, width, 12) for i, t in enumerate(tiles)] + charts
+        self.charts = [(t, i * width, 21, width, 10.5) for i, t in enumerate(tiles)] + charts
 
     def xml(self) -> str:
         zones, number = [], 2
 
-        def place(x, y, w, h, attributes, body=""):
+        inset = 100 * LINK_PAD / (WIDTH - 2 * MARGIN[0] + LINK_PAD)
+
+        def place(x, y, w, h, attributes, body="", link=False):
             nonlocal number
             number += 1
+            if not link:  # links have built-in padding, so everything else moves in to line up with their words
+                x, w = inset + x * (1 - inset / 100), w * (1 - inset / 100)
             zones.append(f"<zone h='{int(h * 1000)}' id='{number}' w='{int(w * 1000)}' "
                          f"x='{int(x * 1000)}' y='{int(y * 1000)}' {attributes}>{body}</zone>")
 
@@ -732,18 +805,18 @@ class Page:
             width = 100 * (62 + 7 * len(words)) / (WIDTH - 2 * MARGIN[0])
             if page is self:
                 place(across, 0, width, 4, "type='text'", text(
-                    f"<run bold='true' fontalignment='1' fontcolor='{INK}' fontname='{FONT}' fontsize='10'>{words}</run>"))
+                    f"<run bold='true' fontalignment='1' fontcolor='{INK}' fontname='{FONT}' fontsize='10'>{words}</run>"), link=True)
             else:
                 place(across, 0, width, 4, "type='dashboard-object'", (
                     f"<button action='tabdoc:goto-sheet window-id=&quot;{fixed_id('window', page.name)}&quot;' "
                     f"button-type='text'><button-visual-state><caption>{words}</caption>"
                     f"<button-caption-font-style fontcolor='{MUTED}' fontname='{FONT}' fontsize='10' />"
                     "<format attr='background-color' value='#ffffff' />"
-                    "</button-visual-state></button>"))
+                    "</button-visual-state></button>"), link=True)
             across += width
         place(0, 6.5, 89 if any(c[3] == "radiolist" for c in self.controls) else 100, 6.5, "type='text'",
-              text(run(self.title, 23, INK, "true")))
-        place(0, 13, 100, 4, "type='text'", text(run(self.subtitle, 12, MUTED)))
+              text(run(self.title, HEADLINE, INK, "true")))
+        place(0, 13, 100, 4, "type='text'", text(run(self.subtitle, TEXT, MUTED)))
         for y in self.rules:
             rule(0, y, 100, RULE, 1)
         for words, size, color, x, y, w, h in self.notes:
@@ -756,10 +829,16 @@ class Page:
             place(x, y, w, h, f"name={q(name)} param='{sheet.ref((column, how(sheet.data, column)))}' "
                   f"type='{kind}'{mode}")
         heading, body = self.so_what
-        following = [run(f"{chr(10)}Next slide: ", 11, INK, "true"), run(self.next_slide, 11, INK)] if self.next_slide else []
-        place(*self.box, "type='text'",
-              text(run(heading + chr(10), 13, INK, "true"), run(body, self.size, INK), *following))
-        place(0, 92.5, 100, 7.5, "type='text'", text(run(f"{self.footnote} {SOURCE}", 9, MUTED)))
+        # Tableau centres text in its box, so each box is made as tall as its text to keep it at the top.
+        x, y, w = self.box
+        per_line = w / 100 * (WIDTH - 2 * MARGIN[0]) / 7
+        lines = 1 + sum(-(-len(line) // per_line) for line in body.split(chr(10)))
+        tall = 100 * (lines * 19 + 8) / (HEIGHT - 2 * MARGIN[1])
+        place(x, y, w, tall, "type='text'", text(run(heading + chr(10), TEXT, INK, "true"), run(body, TEXT, INK)))
+        if self.next_slide:  # its own box, because Tableau drops short empty lines
+            place(x, y + tall + 0.6, w, 3.4, "type='text'",
+                  text(run("Next slide: ", TEXT, INK, "true"), run(self.next_slide, TEXT, INK)))
+        place(0, 94, 100, 6, "type='text'", text(run(f"{self.footnote} {SOURCE}", FOOTNOTE, MUTED)))
         used = sorted({BY_NAME[c[0]].data.name for c in self.charts})
         sources = "".join(f"<datasource caption={q(n.replace('_', ' '))} name='{SOURCES[n].id}' />"
                           for n in used)
@@ -773,7 +852,7 @@ class Page:
                     + "".join(data.column(c) for c in columns)
                     + "".join(data.instance(c, how(data, c))[1] for c in columns)
                     + "</datasource-dependencies>")
-        sides = zip(("left", "right", "top", "bottom"), (MARGIN[0], MARGIN[0], MARGIN[1], MARGIN[1]))
+        sides = zip(("left", "right", "top", "bottom"), (MARGIN[0] - LINK_PAD, MARGIN[0], MARGIN[1], MARGIN[1]))
         border = "<zone-style>" + "".join(f"<format attr='padding-{s}' value='{v}' />" for s, v in sides) + "</zone-style>"
         return (f"<dashboard name={q(self.name)}><style /><size maxheight='{HEIGHT}' maxwidth='{WIDTH}' "
                 f"minheight='{HEIGHT}' minwidth='{WIDTH}' /><datasources>{sources}</datasources>"
@@ -802,7 +881,7 @@ PAGES = [
           ("Growth takeaway", 37.5, 75, 33, 5.5), ("Top categories", 71, 33.5, 29, 47)],
          ("What this means", "Growth depends on finding new customers all the time."),
          [("filter", "Revenue by month", "customer_state", "checkdropdown", 80, 0, 20, 6.5)],
-         size=14, untitled=("Growth takeaway",),
+         untitled=("Growth takeaway",),
          next_slide="Do those buyers come back?"),
     Page("2. Customers",
          "Very few customers buy a second time",
@@ -810,10 +889,10 @@ PAGES = [
          "Canceled orders excluded. Review chart: bought again within 6 months; a link, not proof that bad reviews drive "
          "customers away. Higher spend = top 40% of customers.",
          ["Customers", "Came back", "Repeat rate"],
-         [("Return by month", 0, 33, 50, 48.5), ("Return after a review", 52, 33.5, 21, 48),
-          ("Revenue by customer group", 75, 33.5, 25, 48)],
+         [("Return by month", 0, 33.5, 50, 47), ("Return after a review", 52, 33.5, 21, 47),
+          ("Revenue by customer group", 75, 33.5, 25, 47)],
          ("What to do",
-          "Contact customers who leave 1-2 stars and test an offer to win them back."), size=14,
+          "Contact customers who leave 1-2 stars and test an offer to win them back."),
          next_slide="What goes wrong?"),
     Page("3. Buyer satisfaction",
          "Most negative reviews come from orders that arrived on time",
@@ -832,7 +911,7 @@ PAGES = [
          rules=(17.8, 35.3, 63), untitled=("Complaint themes",),
          notes=[("What unhappy buyers write (share of written 1-2 star reviews)", 12, INK, 0, 36, 48, 4),
                 (MISSING_NOTE, 11, ACCENT, 48, 36, 52, 4)],
-         next_slide="Why do orders arrive late?", box=(62, 64, 38, 28.5)),
+         next_slide="Why do orders arrive late?", box=(59, 64, 41)),
     Page("4. Shipping",
          "Customers in northern Brazil wait twice as long as those in São Paulo",
          "Most late orders left the seller on time, so investigate delivery routes first.",
@@ -843,7 +922,7 @@ PAGES = [
           ("Seller watch list", 69, 33.5, 31, 47)],
          ("What to do",
           "Fix delivery routes, show distant customers realistic dates, and watch the slowest sellers."),
-         [("color", "Days by state", "day_count", "", 0, 74.5, 25, 7)], size=14,
+         [("color", "Days by state", "day_count", "", 0, 74.5, 25, 7)],
          next_slide="Where do new sellers come from?"),
     Page("5. Seller channels",
          "Search and stronger landing pages bring the most sellers",
@@ -860,7 +939,7 @@ PAGES = [
           "Small channels have few signed sellers, so do not rank them.\n"
           "The best landing pages keep outperforming weaker ones: 21.2% of their leads signed up, against 6.6%.\n"
           "Unknown or blank is a tracking gap, not a channel."),
-         box=(0, 72, 100, 20.5), rules=(17.8, 70.8)),
+         box=(0, 72, 100), rules=(17.8, 70.8)),
 ]
 
 

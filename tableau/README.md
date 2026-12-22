@@ -18,7 +18,8 @@ Each page has a headline that states the finding, its charts, and what to do abo
 - Orange marks the finding a page is about, black a second highlight, grey the comparison. No other colours.
 - Key numbers on page 1 show January to August of both years, because 2018 data ends in August.
 - The orange note on page 1 follows the state filter and disappears where new-customer orders did not grow.
-- Black Friday is named in a key, not beside its dot: a label there crosses the line in some states.
+- "Black Friday" is attached to its dot. Each state uses the nearest side that keeps the name clear of the line, and a test checks all 27. A mix of several states follows the direction of the line instead, which is not tested for every mix.
+- Text sizes: headline 23, key numbers 26 (40 for the single number on page 3), body 12, number labels 11, footnotes 9.
 
 ## To update the published copy
 

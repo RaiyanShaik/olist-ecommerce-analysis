@@ -1,8 +1,12 @@
 """Charts and wording on the dashboard must agree with the exported counts."""
 
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+
 import pandas as pd
 
-from build_workbook import BY_NAME, DERIVED, EXPORTS, PAGES
+from build_workbook import BY_NAME, DERIVED, EXPORTS, FOOTNOTE, PAGES, TEXT, best_place, clearance, name_at
 
 PAGE_1 = DERIVED["revenue_page"]
 
@@ -69,10 +73,41 @@ def test_charts_fit_their_page():
         assert all(x + w <= 100 and y + h <= 92.5 for _, x, y, w, h in page.charts), page.name
 
 
-def test_black_friday_is_named_in_the_key_not_on_the_line():
-    """A label beside the dot crosses the line in some states."""
-    chart = BY_NAME["Revenue by month"]
-    assert chart.key and "<text " not in chart.xml() and "mark-labels-show" not in chart.xml()
-    marked = PAGE_1[PAGE_1["note"] == "Black Friday"]
-    assert set(marked["purchase_month"].astype(str).str[:7]) == {"2017-11"}
-    assert marked["customer_state"].nunique() == 27  # every state has its dot
+def revenue_lines():
+    months = PAGE_1[PAGE_1["view"] == "month"].assign(when=lambda d: pd.to_datetime(d["purchase_month"]))
+    months["n"] = (months["when"].dt.year - 2017) * 12 + months["when"].dt.month - 1
+    return months.pivot_table(index="customer_state", columns="n", values="revenue", aggfunc="sum")
+
+
+def test_black_friday_name_clears_the_line_in_every_state():
+    """The name hangs from its dot, so this checks the side chosen for each state."""
+    marked = PAGE_1[PAGE_1["note"] == "Black Friday"].set_index("customer_state")
+    lines = revenue_lines()
+    assert len(lines) == len(marked) == 27
+    for state, line in lines.iterrows():
+        place = best_place(line.dropna())
+        assert marked.loc[state, "place"] == name_at(*place)
+        assert clearance(line.dropna(), *place) >= 4, state
+    assert clearance(lines.sum(), 0, 3) >= 4  # all states together
+
+
+def test_closing_text_is_one_size_on_every_tab():
+    for page in PAGES:
+        xml = page.xml()
+        block = xml[xml.index(page.so_what[0]) - 120:xml.index("Source: Olist")]
+        sizes = {int(s) for s in re.findall(r"fontsize='(\d+)'", block)} - {FOOTNOTE}
+        assert sizes == {TEXT}, (page.name, sizes)
+
+
+def test_charts_stop_above_the_line_under_them():
+    """A chart that reaches past the line hides part of it."""
+    for page in PAGES:
+        for name, _, y, _, h in page.charts:
+            for line in page.rules:
+                assert not y < line < y + h, (page.name, name)
+
+
+def test_saved_workbook_is_valid_and_font_sizes_are_numbers():
+    with zipfile.ZipFile(EXPORTS.parent / "olist.twbx") as file:
+        root = ET.fromstring(file.read("olist.twb"))
+    assert all(run.get("fontsize", "9").isdigit() for run in root.iter("run"))
