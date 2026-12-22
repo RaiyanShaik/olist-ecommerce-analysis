@@ -26,8 +26,12 @@ log = logging.getLogger("build_workbook")
 
 EXPORTS = ROOT / "tableau/exports"
 OUTPUT = ROOT / "tableau/olist.twbx"
-BLUE, INK, MUTED = "#2a78d6", "#191919", "#666666"
-PALE, ORANGE = "#b8b8b8", "#eb6834"
+INK, MUTED, RULE = "#1c1c1c", "#5c5c5c", "#d9d9d9"
+# Orange marks the finding a page is about. Black is a second highlight, grey the comparison.
+ACCENT, REST = "#c2410c", "#cfcfcf"
+SHADES = ["#fbeae3", ACCENT]  # light to dark, for the map and the monthly grid
+WIDTH, HEIGHT, MARGIN = 1280, 850, (46, 22)  # page size and its white border, in pixels
+FONT = "Arial"  # on Macs, Windows and Tableau Public alike
 SOURCE = "Source: Olist on Kaggle, CC BY-NC-SA 4.0."
 INTEGER, RATE, MONEY = "n#,##0;-#,##0", "p0.0%", "nR$#,##0;-R$#,##0"
 
@@ -92,7 +96,51 @@ CALCULATIONS["revenue_page"] |= {
     "in_words": ("Revenue", 'IF SUM([revenue]) >= 1000000 THEN "R$" + STR(INT(' + TENTHS + ' / 10)) + "." + STR('
                  + TENTHS + ' % 10) + "M" ELSE "R$" + STR(INT(ROUND(SUM([revenue]) / 1000))) + "K" END', ""),
     "thousands": ("Revenue, thousands", "SUM([revenue]) / 1000", 'nR$#,##0"K"')}
-TEXT_CALCULATIONS = {"in_words"}
+
+
+def part(column: str, year: int, extra: str = "") -> str:
+    """January to August of one year, from the monthly rows."""
+    return (f"ZN(SUM(IF YEAR([purchase_month]) = {year} AND MONTH([purchase_month]) <= 8{extra} "
+            f"THEN [{column}] END))")
+
+
+def money(value: str) -> str:
+    tenths = f"INT(ROUND({value} / 100000))"
+    return (f'(IF {value} >= 1000000 THEN "R$" + STR(INT({tenths} / 10)) + "." + STR({tenths} % 10) + "M" '
+            f'ELSE "R$" + STR(INT(ROUND({value} / 1000))) + "K" END)')
+
+
+def count(value: str) -> str:
+    whole = f"INT({value})"
+    return (f'(IF {value} >= 1000 THEN STR(INT({whole} / 1000)) + "," + RIGHT("00" + STR({whole} % 1000), 3) '
+            f"ELSE STR({whole}) END)")
+
+
+def average(year: int) -> str:
+    return f'IFNULL("R$" + STR(INT(ROUND({part("revenue", year)} / {part("orders", year)}))), "none")'
+
+
+def both_years(words) -> str:
+    return f'"Jan-Aug: " + {words(2017)} + " in 2017, " + {words(2018)} + " in 2018"'
+
+
+def added(buyers: str = "") -> str:
+    who = f" AND [buyers] = '{buyers}'" if buyers else ""
+    return "(" + " - ".join(f"ZN(SUM(IF [period] = 'Jan-Aug {y}'{who} THEN [orders] END))" for y in (2018, 2017)) + ")"
+
+
+# The takeaway follows the state filter, and disappears where orders did not grow.
+NEW, REPEAT, ALL = added("New customers"), added("Repeat customers"), added()
+CALCULATIONS["revenue_page"] |= {
+    "peak": ("Black Friday month", "SUM([revenue]) / 1000", 'nR$#,##0"K"'),
+    "dot": ("Dot size", "IF MAX([note]) = 'Black Friday' THEN 1 ELSE 0 END", "n0"),
+    "revenue_years": ("Revenue by year", both_years(lambda y: money(part("revenue", y))), ""),
+    "orders_years": ("Orders by year", both_years(lambda y: count(part("orders", y))), ""),
+    "average_years": ("Average order by year", both_years(average), ""),
+    "takeaway": ("Takeaway", f'IF {NEW} <= 0 THEN "" ELSEIF {REPEAT} <= 0 THEN "All of the added orders came from new '
+                 f'customers." ELSE STR(INT(ROUND(100 * {NEW} / {ALL}))) + "% of the added orders came from new '
+                 'customers." END', "")}
+TEXT_CALCULATIONS = {"in_words", "revenue_years", "orders_years", "average_years", "takeaway"}
 CALCULATIONS["repeat_summary"]["in_100"] = (
     "Out of 100 customers", "100 * SUM([repeat_customers]) / SUM([customers])", 'n0" in 100"')
 CALCULATIONS["repeat_after_review"]["in_1000"] = (
@@ -123,8 +171,14 @@ PLAIN = {
                                 "Other large pages": "Other landing pages"}}}
 # Names read better with a capital letter.
 CAPITALIZE = ("category", "channel")
-COLORS = {"sent": {"Shipped on time": BLUE, "Shipped late": PALE},
-          "asked": {"All reviews": BLUE, "After arrival": ORANGE}}
+# Highlighted values and their colour. Every other value in these columns is grey.
+POINTS = {"buyers": {"New customers": ACCENT}, "theme": {"Missing part": ACCENT},
+          "channel": {"Paid search": ACCENT, "Organic search": ACCENT}, "pages": {"Best landing pages": ACCENT},
+          "review": {"After 1-2 stars": INK}, "segment": {"Bought again": INK},
+          "order_group": dict.fromkeys(["On time, one item", "On time, 2+ items, one seller",
+                                        "On time, 2+ items, several sellers"], INK),
+          "asked": {"After arrival": INK}, "sent": {"Shipped on time": INK},
+          "seller_group": {"Slowest sellers in 2017": INK}}
 PREFIX = {"None": "none", "Sum": "sum", "Avg": "avg", "User": "usr", "Max": "max", "Month-Trunc": "tmn"}
 
 
@@ -201,12 +255,14 @@ class Source:
                        f"pivot='key' type='{scale}' />")
 
     def xml(self) -> str:
+        colored = [c for c in self.frame.columns if c in POINTS and self.datatype(c) == "string"]
+        for c in colored:
+            assert set(POINTS[c]) <= set(self.frame[c].dropna()), f"{self.name}.{c}: nothing to highlight"
         maps = "".join(
             f"<encoding attr='color' field='{self.instance(c, 'None')[0]}' type='palette'>"
-            + "".join(f"<map to='{color}'><bucket>&quot;{value}&quot;</bucket></map>"
-                      for value, color in COLORS[c].items()) + "</encoding>"
-            for c in self.frame.columns if c in COLORS)
-        colored = [c for c in self.frame.columns if c in COLORS]
+            + "".join(f"<map to='{POINTS[c].get(value, REST)}'><bucket>&quot;{value.replace('&', '&amp;')}&quot;"
+                      "</bucket></map>" for value in self.frame[c].dropna().unique()) + "</encoding>"
+            for c in colored)
         style = f"<style><style-rule element='mark'>{maps}</style-rule></style>" if maps else ""
         return (
             f"<datasource caption={q(self.name.replace('_', ' '))} inline='true' "
@@ -267,8 +323,8 @@ def fixed_id(kind: str, name: str) -> str:
 
 def key_runs(key) -> str:
     """A colour key under a chart title: a coloured dot, then its name."""
-    runs = "".join(f"<run fontcolor='{color}' fontsize='11'>\u25cf </run>"
-                   f"<run fontcolor='{INK}' fontsize='10'>{name}    </run>" for name, color in key)
+    runs = "".join(f"<run fontname='{FONT}' fontcolor='{color}' fontsize='11'>\u25cf </run>"
+                   f"<run fontname='{FONT}' fontcolor='{INK}' fontsize='10'>{name}    </run>" for name, color in key)
     return runs
 
 
@@ -277,9 +333,9 @@ class Sheet:
 
     def __init__(self, name, source, title="", rows=(), cols=(), mark="Bar", color=None,
                  label=None, lod=(), tooltip=(), filters=None, shared=(), sort=None, line_at=None,
-                 paint=BLUE, big=False, ranges=None, template=None, axis=None,
+                 paint=ACCENT, big=False, ranges=None, template=None, axis=None,
                  wide=None, markers=False, order=None, all_labels=False, clean=False, clean_rows=False,
-                 size=None, key=(), small=False, top=None):
+                 size=None, key=(), small=False, top=None, shades=False, under=None, ink=INK, points=26, words="", below=False):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.data = SOURCES[source]
         self.filters = filters or {}
@@ -327,7 +383,7 @@ class Sheet:
         fields = {*self.rows, *self.cols, *self.lod, *self.tooltip, *((c, "None") for c in filtered),
                   *(f for f, _ in self.template or ())}
         fields |= {f for f in (self.color, self.label, self.sort and self.sort[0],
-                               self.sort and self.sort[1]) if f}
+                               self.sort and self.sort[1], self.under) if f}
         needed = {f[0] for f in fields}
         if any(how == "User" for _, how in fields):  # calculations need their inputs declared
             needed |= {c for c in self.data.frame.columns
@@ -339,15 +395,15 @@ class Sheet:
         sort = (f"<sort class='computed' column='{self.ref(self.sort[0])}' "
                 f"direction='{self.sort[2]}' using='{self.ref(self.sort[1])}' />"
                 if self.sort else "")
-        if self.order:  # a fixed row order: (column, values from first to last)
-            buckets = "".join(f"<bucket>&quot;{v}&quot;</bucket>" for v in self.order[1])
-            sort = (f"<sort class='manual' column='{self.ref((self.order[0], 'None'))}' direction='ASC'>"
-                    f"<dictionary>{buckets}</dictionary></sort>")
+        for column, values in self.order or ():  # fixed orders: (column, values from first to last)
+            buckets = "".join(f"<bucket>&quot;{v}&quot;</bucket>" for v in values)
+            sort += (f"<sort class='manual' column='{self.ref((column, 'None'))}' direction='ASC'>"
+                     f"<dictionary>{buckets}</dictionary></sort>")
         slices = "".join(f"<column>{self.ref((c, 'None'))}</column>" for c in filtered)
         slices = f"<slices>{slices}</slices>" if slices else ""
         encodings = "".join(
             f"<{tag} column='{self.ref(field)}' />"
-            for tag, field in [("color", self.color), ("text", self.label),
+            for tag, field in [("color", self.color), ("text", self.label), ("text", self.under),
                                *(("text", f) for f, _ in self.template or ()),
                                *(("lod", f) for f in self.lod),
                                *(("tooltip", f) for f in self.tooltip)] if field)
@@ -359,11 +415,14 @@ class Sheet:
                     f"value-column='{axis}' z-order='1' />")
         if self.template:  # several numbers in one cell, one per line
             lines = "&#10;".join(f"&lt;{self.ref(f)}&gt; {words}" for f, words in self.template)
-            custom = (f"<customized-label><formatted-text><run fontcolor='{INK}' fontsize='9'>"
+            custom = (f"<customized-label><formatted-text><run fontname='{FONT}' fontcolor='{INK}' fontsize='9'>"
                       f"{lines}</run></formatted-text></customized-label>")
-        big = (f"<customized-label><formatted-text><run bold='true' fontcolor='{INK}' "
-               f"fontsize='26'>&lt;{self.ref(self.label)}&gt;</run></formatted-text>"
-               "</customized-label>") if self.big else custom if self.template else ""
+        big = (f"<customized-label><formatted-text><run fontname='{FONT}' bold='true' fontcolor='{self.ink}' "
+               f"fontsize='{self.points}'>&lt;{self.ref(self.label)}&gt;</run>"
+               + (f"<run fontname='{FONT}' fontcolor='{INK}' fontsize='11'>{'&#10;' if self.below else '  '}{self.words}</run>"
+                  if self.words else "")
+               + (f"<run fontname='{FONT}' fontcolor='{MUTED}' fontsize='10'>&#10;&lt;{self.ref(self.under)}&gt;</run>" if self.under else "")
+               + "</formatted-text></customized-label>") if self.big else custom if self.template else ""
         paint = "" if self.color else f"<format attr='mark-color' value='{self.paint}' />"
         labels = ("<format attr='mark-labels-show' value='true' />"
                   "<format attr='mark-labels-cull' value='true' />") if self.label or self.template else ""
@@ -374,8 +433,8 @@ class Sheet:
         if self.markers:
             labels += "<format attr='mark-markers-mode' value='all' />"
         # Labels must fit inside their cells, or Tableau stops turning them white on dark cells.
-        letters = ("<style-rule element='datalabel'><format attr='font-size' value='7' /></style-rule>"
-                   if self.small else "")
+        look = "attr='font-size' value='7'" if self.small else "attr='font-weight' value='bold'"
+        letters = f"<style-rule element='datalabel'><format {look} /></style-rule>"
         ranges = "".join(
             f"<encoding attr='space' class='0' field='{self.ref(f)}' field-type='quantitative' "
             f"max='{high}' min='{low}' range-type='fixed' scope='{scope}' type='space' />"
@@ -402,6 +461,13 @@ class Sheet:
                              "value='false' />" for f in self.rows)
             rules += (f"<style-rule element='axis'>{hidden}</style-rule><style-rule element='gridline'>"
                       "<format attr='line-visibility' value='off' /></style-rule>")
+        if self.shades:
+            rules += (f"<style-rule element='mark'><encoding attr='color' field='{self.ref(self.color)}' "
+                      f"type='custom-interpolated'>{RAMP}</encoding></style-rule>")
+        for lines in ("table-div", "header-div"):  # no boxes around or inside charts
+            rules += (f"<style-rule element='{lines}'>" + "".join(
+                f"<format attr='line-visibility' scope='{scope}' value='off' />" for scope in ("rows", "cols"))
+                + "</style-rule>")
         style = f"<style>{rules}</style>"
 
         def shelf(items) -> str:
@@ -410,7 +476,7 @@ class Sheet:
 
         return (
             f"<worksheet name={q(self.name)}><layout-options><title><formatted-text>"
-            f"<run bold='true' fontcolor='{INK}' fontsize='12'>{self.title.replace('&', '&amp;')}{'&#10;' if self.key else ''}</run>{key_runs(self.key)}"
+            f"<run fontname='{FONT}' bold='true' fontcolor='{INK}' fontsize='12'>{self.title.replace('&', '&amp;')}{'&#10;' if self.key else ''}</run>{key_runs(self.key)}"
             "</formatted-text></title></layout-options><table><view><datasources>"
             f"<datasource caption={q(self.data.name.replace('_', ' '))} name='{self.data.id}' />"
             f"</datasources><datasource-dependencies datasource='{self.data.id}'>{dependencies}"
@@ -424,7 +490,36 @@ class Sheet:
 
 
 MONTH = ("purchase_month", "Month-Trunc")
+RAMP = ("<color-palette custom='true' name='' type='ordered-sequential'>"
+        + "".join(f"<color>{c}</color>" for c in SHADES) + "</color-palette>")
 SHIPPED_FROM_SP = 71  # percent of delivered items; tests/test_exports.py checks it
+
+
+class LineSheet(Sheet):
+    """A line with one dot, drawn as a second layer on the same scale.
+
+    Every month has a dot, but all except Black Friday are smaller than the line is thick.
+    The key above the chart names the dot, because a label beside it hits the line in some states.
+    """
+
+    def xml(self) -> str:
+        base, peak = self.ref(self.rows[0]), self.ref(self.rows[1])
+        xml = super().xml()
+        xml = xml.replace(f"<rows>({base} / {peak})</rows>", f"<rows>({base} + {peak})</rows>")
+        scale = (f"<style><style-rule element='axis'><encoding attr='space' class='0' field='{peak}' "
+                 "field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' />"
+                 f"<format attr='display' class='0' field='{peak}' scope='rows' value='false' /></style-rule>")
+        xml = xml.replace("<style>", scale, 1)
+        start, end = xml.index("<pane>"), xml.index("</panes>")
+        dot = f"<size column='{self.ref(('dot', 'User'))}' />"
+
+        def layer(number, axis, mark, encodings, extra) -> str:
+            return (f"<pane id='{number}' y-axis-name='{axis}'><view><breakdown value='auto' /></view>"
+                    f"<mark class='{mark}' /><encodings>{encodings}</encodings><style><style-rule element='mark'>"
+                    f"<format attr='mark-color' value='{INK}' />{extra}</style-rule></style></pane>")
+        return (xml[:start] + layer(1, base, "Line", "", "")
+                + layer(2, peak, "Circle", dot, "<format attr='size' value='0.6' />")
+                + xml[end:])
 
 
 class MapSheet(Sheet):
@@ -446,19 +541,18 @@ class MapSheet(Sheet):
                                            ("Latitude", "rows", -4350000, 950000)]
         ) + ("</style-rule><style-rule element='mark'>"
              f"<encoding attr='color' field='{self.ref(shade)}' type='custom-interpolated'>"
-             "<color-palette custom='true' name='' type='ordered-sequential'><color>#dbe8f8</color>"
-             "<color>#1c5cab</color></color-palette></encoding></style-rule></style>")
+             f"{RAMP}</encoding></style-rule></style>")
         hover = ("<customized-tooltip><formatted-text>"
-                 f"<run bold='true'>&lt;{self.ref(('state_name', 'None'))}&gt;&#10;</run>"
+                 f"<run fontname='{FONT}' bold='true'>&lt;{self.ref(('state_name', 'None'))}&gt;&#10;</run>"
                  f"<run>&lt;{self.ref(shade)}&gt; to deliver, on average&#10;"
                  f"&lt;{self.ref(('orders', 'Sum'))}&gt; delivered orders</run></formatted-text></customized-tooltip>")
-        label = (f"<customized-label><formatted-text><run bold='true' fontcolor='{INK}' fontsize='10'>"
+        label = (f"<customized-label><formatted-text><run fontname='{FONT}' bold='true' fontcolor='{INK}' fontsize='10'>"
                  f"&lt;{self.ref(('note', 'Max'))}&gt;</run></formatted-text></customized-label>")
         lods = "".join(f"<lod column='{self.ref(f)}' />" for f in places)
         return (
             f"<worksheet name={q(self.name)}><layout-options><title><formatted-text>"
-            f"<run bold='true' fontcolor='{INK}' fontsize='12'>{self.title}&#10;</run>"
-            f"<run fontcolor='{INK}' fontsize='10'>Most items ({SHIPPED_FROM_SP}%) ship from São Paulo state</run>"
+            f"<run fontname='{FONT}' bold='true' fontcolor='{INK}' fontsize='12'>{self.title}&#10;</run>"
+            f"<run fontname='{FONT}' fontcolor='{INK}' fontsize='10'>Most items ({SHIPPED_FROM_SP}%) ship from São Paulo state</run>"
             "</formatted-text></title></layout-options><table><view><datasources>"
             f"<datasource caption={q(data.name.replace('_', ' '))} name='{data.id}' /></datasources>"
             "<mapsources><mapsource name='Tableau' /></mapsources>"
@@ -478,13 +572,14 @@ class MapSheet(Sheet):
 
 
 def tile(name: str, source: str, field: tuple[str, str], label: str, **options) -> Sheet:
-    """One headline number with a plain-words label above it."""
-    return Sheet(name, source, label, mark="Text", label=field, big=True, **options)
+    """One headline number with a plain-words label beside it."""
+    return Sheet(name, source, label, mark="Text", label=field, big=True, words=label, **options)
 
 
 def bar(name: str, source: str, title: str, row: str, field: tuple[str, str], **options) -> Sheet:
     """Labelled horizontal bars. The labels carry the values, so the axis is hidden."""
-    return Sheet(name, source, title, rows=[(row, "None")], cols=[field], label=field,
+    color = (row, "None") if row in POINTS else None
+    return Sheet(name, source, title, rows=[(row, "None")], cols=[field], label=field, color=color,
                  all_labels=True, clean=True, **options)
 
 
@@ -495,6 +590,13 @@ def channels_by_sign_up_rate() -> list[str]:
     return sorted(ranked, key=lambda channel: channel == "Unknown or blank")  # unknown goes last
 
 
+def themes_by_peak() -> list[str]:
+    """Most common complaint first, judged by its highest share in any kind of order."""
+    total = SOURCES["complaints_by_group"].frame.groupby(["theme", "order_group"])[["mentions", "written_low_reviews"]].sum()
+    share = total["mentions"] / total["written_low_reviews"]
+    return list(share.groupby("theme").max().sort_values(ascending=False).index)
+
+
 KINDS = ["On time, one item", "On time, 2+ items, one seller", "On time, 2+ items, several sellers", "Late"]
 REGIONS = ["São Paulo", "Rest of Southeast", "South", "Centre-West", "Northeast", "North"]
 STATE, YEAR = ("customer_state",), ("year",)  # shared page filters
@@ -503,17 +605,24 @@ BY_MONTH = {"shared": STATE, "filters": {"view": ["month"]}}
 
 SHEETS = [
     # 1. Revenue: every chart follows the buyer's state
-    tile("Revenue", "revenue_page", ("in_words", "User"), "Revenue (price plus freight)", **BY_MONTH),
-    tile("Orders delivered", "revenue_page", ("orders", "Sum"), "Orders delivered", **BY_MONTH),
-    tile("Average order", "revenue_page", ("aov", "User"), "Average order", **BY_MONTH),
-    Sheet("Revenue by month", "revenue_page", "Revenue each month", mark="Line", markers=True,
-          rows=[("thousands", "User")], cols=[MONTH], template=[(("note", "Max"), "")], all_labels=True,
+    tile("Revenue", "revenue_page", ("in_words", "User"), "Revenue (price plus freight)",
+         under=("revenue_years", "User"), **BY_MONTH),
+    tile("Orders delivered", "revenue_page", ("orders", "Sum"), "Orders delivered",
+         under=("orders_years", "User"), **BY_MONTH),
+    tile("Average order", "revenue_page", ("aov", "User"), "Average order",
+         under=("average_years", "User"), **BY_MONTH),
+    LineSheet("Revenue by month", "revenue_page", "Revenue each month", mark="Line", paint=INK,
+          tooltip=[("dot", "User")],
+          rows=[("thousands", "User"), ("peak", "User")], cols=[MONTH], key=[("Black Friday, November 2017", INK)],
           axis=[(MONTH, "cols", ""), (("thousands", "User"), "rows", "")], **BY_MONTH),
     Sheet("New and repeat orders", "revenue_page", "Orders, same eight months one year apart",
           rows=[("buyers", "None"), ("period", "None")], cols=[("orders", "Sum")], label=("orders", "Sum"),
-          all_labels=True, clean=True, shared=STATE, filters={"view": ["new or repeat"]}),
+          color=("buyers", "None"), all_labels=True, clean=True, shared=STATE, filters={"view": ["new or repeat"]},
+          wide=(("period", "None"), 88)),
+    tile("Growth takeaway", "revenue_page", ("takeaway", "User"), "", ink=ACCENT, points=11,
+         shared=STATE, filters={"view": ["new or repeat"]}),
     Sheet("Top categories", "revenue_page", "Best-selling categories", rows=[("category", "None")],
-          cols=[("revenue", "Sum")], label=("in_words", "User"), all_labels=True, clean=True, size=SCALE,
+          cols=[("revenue", "Sum")], label=("in_words", "User"), all_labels=True, clean=True, size=SCALE, paint=REST,
           shared=STATE, filters={"view": ["category"]}, top=("category", "revenue", 10),
           sort=(("category", "None"), ("revenue", "Sum"), "DESC")),
     # 2. Customers
@@ -524,28 +633,28 @@ SHEETS = [
           "Share of new customers who bought again in each later month",
           rows=[("first_order_month", "None")], cols=[("months_since_first", "None")], mark="Square",
           color=("active_rate", "User"), label=("active_rate", "User"),
-          tooltip=[("cohort_size", "Avg")], small=True, order=("first_order_month", SOURCES["cohorts"].months)),
+          tooltip=[("cohort_size", "Avg")], small=True, shades=True, order=[("first_order_month", SOURCES["cohorts"].months)]),
     bar("Return after a review", "repeat_after_review", "Buyers who return, out of 1,000",
-        "review", ("in_1000", "User")),
+        "review", ("in_1000", "User"), size=0.5),
     bar("Revenue by customer group", "customer_segments", "Where the revenue comes from", "segment",
         ("millions", "User"), sort=(("segment", "None"), ("millions", "User"), "DESC"), size=SCALE,
         wide=(("segment", "None"), 110)),
     # 3. Buyer satisfaction
     tile("Bad reviews on time", "complaints_by_group", ("on_time_share", "User"),
-         "Bad reviews on orders that arrived on time", shared=YEAR),
+         "Bad reviews on orders that arrived on time", shared=YEAR, below=True, points=40),
     bar("By kind of order", "complaints_by_group", "Orders with a 1-2 star review", "order_group",
-        ("low_rate", "User"), order=("order_group", KINDS), shared=YEAR, size=SCALE,
+        ("low_rate", "User"), order=[("order_group", KINDS)], shared=YEAR, size=SCALE,
         wide=(("order_group", "None"), 225)),
     Sheet("Complaint themes", "complaints_by_group",
           "What unhappy buyers write (share of written 1-2 star reviews)",
           rows=[("theme", "None")], cols=[("order_group", "None"), ("theme_share", "User")],
-          label=("theme_share", "User"), all_labels=True, clean=True, shared=YEAR,
-          order=("order_group", KINDS)),
+          label=("theme_share", "User"), color=("theme", "None"), all_labels=True, clean=True, shared=YEAR,
+          order=[("order_group", KINDS), ("theme", themes_by_peak())]),
     Sheet("By delivery delay", "delay_reviews", "Bad reviews by delay (all years)",
           rows=[("delivery_bucket", "None"), ("asked", "None")], cols=[("delay_low_rate", "User")],
           color=("asked", "None"), label=("delay_low_rate", "User"), all_labels=True, clean=True,
           sort=(("delivery_bucket", "None"), ("bucket_order", "Avg"), "ASC"),
-          key=[("All reviews", BLUE), ("Only reviews asked for after the parcel arrived", ORANGE)]),
+          key=[("All reviews", REST), ("Only reviews asked for after the parcel arrived", INK)]),
     # 4. Shipping
     tile("Seller on time", "late_handoff", ("in_10", "User"), "Late orders the seller shipped on time"),
     tile("Days far", "state_performance", ("day_count", "User"), "Average delivery, Northeast",
@@ -557,23 +666,23 @@ SHEETS = [
     Sheet("Who was late", "who_was_late", "Late orders: did the seller ship them on time?",
           rows=[("region", "None")], cols=[("share", "User")], color=("sent", "None"),
           label=("share", "User"), all_labels=True, clean=True, size=0.7,
-          order=("region", REGIONS[::-1]), key=COLORS["sent"].items()),
+          order=[("region", REGIONS[::-1])], key=[("Shipped on time", INK), ("Shipped late", REST)]),
     bar("Seller watch list", "seller_watch", "Ship-by dates missed: slow sellers stay slow",
-        "seller_group", ("missed_rate", "User"), filters={"sellers_with": ["30+ orders a year"]}),
+        "seller_group", ("missed_rate", "User"), filters={"sellers_with": ["30+ orders a year"]}, size=0.5),
     # 5. Seller channels
     bar("Leads that signed up", "channel_funnel", "Leads that signed up (2018)", "channel",
         ("sign_rate", "User"), filters={"contact_year": [2018]}, size=SCALE,
-        order=("channel", channels_by_sign_up_rate())),
+        order=[("channel", channels_by_sign_up_rate())]),
     bar("Leads by channel", "channel_funnel", "Leads by channel (2018)", "channel", ("leads", "Sum"),
-        filters={"contact_year": [2018]}, paint=PALE, size=SCALE,
-        order=("channel", channels_by_sign_up_rate())),
+        filters={"contact_year": [2018]}, size=SCALE,
+        order=[("channel", channels_by_sign_up_rate())]),
     bar("Selling within 90 days", "channel_funnel", "Signed sellers selling within 90 days (all leads)",
         "channel", ("sold_rate", "User"), tooltip=[("signed_with_90d", "Sum")], size=SCALE,
         sort=(("channel", "None"), ("sold_rate", "User"), "DESC")),
     Sheet("Landing pages", "landing_pages", "Leads that signed up, March-May 2018, by landing page",
           rows=[("scope", "None"), ("pages", "None")], cols=[("page_rate", "User")],
-          label=("page_rate", "User"), all_labels=True, clean=True, size=SCALE,
-          order=("pages", ["Best landing pages", "Other landing pages"])),
+          label=("page_rate", "User"), color=("pages", "None"), all_labels=True, clean=True, size=SCALE,
+          order=[("pages", ["Best landing pages", "Other landing pages"])]),
 ]
 BY_NAME = {sheet.name: sheet for sheet in SHEETS}
 
@@ -587,12 +696,13 @@ class Page:
     """One step of the story: headline, plain-words subtitle, numbers, charts, then what to do."""
 
     def __init__(self, name, title, subtitle, footnote, tiles, charts, so_what, controls=(),
-                 next_slide=None, box=(0, 81, 100, 11)):
+                 next_slide=None, box=(0, 83, 100, 9), size=11, notes=(), rules=(32, 82), untitled=()):
         self.name, self.title, self.subtitle, self.footnote = name, title, subtitle, footnote
         self.tiles, self.so_what, self.controls = tiles, so_what, controls
-        self.next_slide, self.box = next_slide, box
+        self.next_slide, self.box, self.size = next_slide, box, size
+        self.notes, self.rules, self.untitled = notes, rules, untitled
         width = 100 / max(len(tiles), 1)
-        self.charts = [(t, i * width, 16.5, width, 14) for i, t in enumerate(tiles)] + charts
+        self.charts = [(t, i * width, 19, width, 12) for i, t in enumerate(tiles)] + charts
 
     def xml(self) -> str:
         zones, number = [], 2
@@ -603,26 +713,43 @@ class Page:
             zones.append(f"<zone h='{int(h * 1000)}' id='{number}' w='{int(w * 1000)}' "
                          f"x='{int(x * 1000)}' y='{int(y * 1000)}' {attributes}>{body}</zone>")
 
+        def rule(x, y, w, color, pixels):
+            place(x, y, w, 100 * pixels / HEIGHT, "type='empty'",
+                  f"<zone-style><format attr='background-color' value='{color}' />"
+                  "<format attr='margin' value='0' /></zone-style>")
+
         def run(content, size, color, bold="false"):
-            return (f"<run bold='{bold}' fontcolor='{color}' fontsize='{size}'>"
+            return (f"<run fontname='{FONT}' bold='{bold}' fontcolor='{color}' fontsize='{size}'>"
                     f"{content.replace('&', '&amp;').replace(chr(10), '&#10;')}</run>")
 
         def text(*runs):
             return f"<formatted-text>{''.join(runs)}</formatted-text>"
 
-        place(0, 0, 100, 6, "type='text'", text(run(self.title, 20, INK, "true")))
-        place(0, 6, 100, 4.5, "type='text'", text(run(self.subtitle, 12, INK)))
-        # Buttons to the other pages: Tableau Public shows hidden charts as tabs, so tabs stay off.
-        for position, page in enumerate(PAGES):
-            back, front = (INK, "#ffffff") if page is self else ("#e6e6e6", INK)
-            place(position * 15.5, 11, 15, 4.5, "type='dashboard-object'", (
-                f"<button action='tabdoc:goto-sheet window-id=&quot;{fixed_id('window', page.name)}&quot;' "
-                f"button-type='text'><button-visual-state><caption>{page.name}</caption>"
-                f"<button-caption-font-style fontcolor='{front}' fontsize='10' />"
-                f"<format attr='background-color' value='{back}' />"
-                "</button-visual-state></button>"))
+        # Links to the other pages: Tableau Public shows hidden charts as tabs, so tabs stay off.
+        across = 0.0
+        for page in PAGES:
+            words = page.name.split(". ")[1]
+            width = 100 * (62 + 7 * len(words)) / (WIDTH - 2 * MARGIN[0])
+            if page is self:
+                place(across, 0, width, 4, "type='text'", text(
+                    f"<run bold='true' fontalignment='1' fontcolor='{INK}' fontname='{FONT}' fontsize='10'>{words}</run>"))
+            else:
+                place(across, 0, width, 4, "type='dashboard-object'", (
+                    f"<button action='tabdoc:goto-sheet window-id=&quot;{fixed_id('window', page.name)}&quot;' "
+                    f"button-type='text'><button-visual-state><caption>{words}</caption>"
+                    f"<button-caption-font-style fontcolor='{MUTED}' fontname='{FONT}' fontsize='10' />"
+                    "<format attr='background-color' value='#ffffff' />"
+                    "</button-visual-state></button>"))
+            across += width
+        place(0, 6.5, 89 if any(c[3] == "radiolist" for c in self.controls) else 100, 6.5, "type='text'",
+              text(run(self.title, 23, INK, "true")))
+        place(0, 13, 100, 4, "type='text'", text(run(self.subtitle, 12, MUTED)))
+        for y in self.rules:
+            rule(0, y, 100, RULE, 1)
+        for words, size, color, x, y, w, h in self.notes:
+            place(x, y, w, h, "type='text'", text(run(words, size, color, "true")))
         for name, x, y, w, h in self.charts:
-            place(x, y, w, h, f"name={q(name)} show-title='true'")
+            place(x, y, w, h, f"name={q(name)} show-title='{'false' if name in self.untitled or BY_NAME[name].big else 'true'}'")
         for kind, name, column, mode, x, y, w, h in self.controls:
             sheet = BY_NAME[name]
             mode = f" mode='{mode}'" if mode else ""
@@ -631,7 +758,7 @@ class Page:
         heading, body = self.so_what
         following = [run(f"{chr(10)}Next slide: ", 11, INK, "true"), run(self.next_slide, 11, INK)] if self.next_slide else []
         place(*self.box, "type='text'",
-              text(run(heading + chr(10), 13, INK, "true"), run(body, 11, INK), *following))
+              text(run(heading + chr(10), 13, INK, "true"), run(body, self.size, INK), *following))
         place(0, 92.5, 100, 7.5, "type='text'", text(run(f"{self.footnote} {SOURCE}", 9, MUTED)))
         used = sorted({BY_NAME[c[0]].data.name for c in self.charts})
         sources = "".join(f"<datasource caption={q(n.replace('_', ' '))} name='{SOURCES[n].id}' />"
@@ -646,10 +773,12 @@ class Page:
                     + "".join(data.column(c) for c in columns)
                     + "".join(data.instance(c, how(data, c))[1] for c in columns)
                     + "</datasource-dependencies>")
-        return (f"<dashboard name={q(self.name)}><style /><size maxheight='800' maxwidth='1200' "
-                f"minheight='800' minwidth='1200' /><datasources>{sources}</datasources>"
+        sides = zip(("left", "right", "top", "bottom"), (MARGIN[0], MARGIN[0], MARGIN[1], MARGIN[1]))
+        border = "<zone-style>" + "".join(f"<format attr='padding-{s}' value='{v}' />" for s, v in sides) + "</zone-style>"
+        return (f"<dashboard name={q(self.name)}><style /><size maxheight='{HEIGHT}' maxwidth='{WIDTH}' "
+                f"minheight='{HEIGHT}' minwidth='{WIDTH}' /><datasources>{sources}</datasources>"
                 f"{dependencies}<zones><zone h='100000' id='2' type='layout-basic' w='100000' "
-                f"x='0' y='0'>{''.join(zones)}</zone></zones>"
+                f"x='0' y='0'>{''.join(zones)}{border}</zone></zones>"
                 f"<simple-id uuid='{fixed_id('sheet', self.name)}' /></dashboard>")
 
     def window(self, first: bool) -> str:
@@ -660,6 +789,8 @@ class Page:
                 f"<simple-id uuid='{fixed_id('window', self.name)}' /></window>")
 
 
+MISSING_NOTE = "On-time orders with 2+ items: about 6 in 10 complaints say something is missing."
+
 PAGES = [
     Page("1. Revenue",
          "Sales grew primarily from new customer purchases",
@@ -667,10 +798,11 @@ PAGES = [
          "Delivered orders, January 2017 to August 2018. R$ = Brazilian reais. New = a customer's first day of buying. "
          "The headline describes all states together.",
          ["Revenue", "Orders delivered", "Average order"],
-         [("Revenue by month", 0, 32, 36, 48), ("New and repeat orders", 37, 32, 32, 48),
-          ("Top categories", 70, 32, 30, 48)],
+         [("Revenue by month", 0, 33.5, 36, 47), ("New and repeat orders", 37.5, 33.5, 32, 41),
+          ("Growth takeaway", 37.5, 75, 33, 5.5), ("Top categories", 71, 33.5, 29, 47)],
          ("What this means", "Growth depends on finding new customers all the time."),
-         [("filter", "Revenue by month", "customer_state", "checkdropdown", 80, 10, 20, 6.5)],
+         [("filter", "Revenue by month", "customer_state", "checkdropdown", 80, 0, 20, 6.5)],
+         size=14, untitled=("Growth takeaway",),
          next_slide="Do those buyers come back?"),
     Page("2. Customers",
          "Very few customers buy a second time",
@@ -678,10 +810,10 @@ PAGES = [
          "Canceled orders excluded. Review chart: bought again within 6 months; a link, not proof that bad reviews drive "
          "customers away. Higher spend = top 40% of customers.",
          ["Customers", "Came back", "Repeat rate"],
-         [("Return by month", 0, 31, 50, 50), ("Return after a review", 51, 32, 22, 49),
-          ("Revenue by customer group", 74, 32, 26, 49)],
+         [("Return by month", 0, 33, 50, 48.5), ("Return after a review", 52, 33.5, 21, 48),
+          ("Revenue by customer group", 75, 33.5, 25, 48)],
          ("What to do",
-          "Contact customers who leave 1-2 stars and test an offer to win them back."),
+          "Contact customers who leave 1-2 stars and test an offer to win them back."), size=14,
          next_slide="What goes wrong?"),
     Page("3. Buyer satisfaction",
          "Most negative reviews come from orders that arrived on time",
@@ -689,26 +821,29 @@ PAGES = [
          "Complaints were sorted by word rules on Portuguese comments, which miss some mentions. Groups with under 30 "
          "reviews are hidden. Links, not proof of cause.",
          [],
-         [("Bad reviews on time", 0, 16.5, 28, 18), ("By kind of order", 29, 16.5, 57, 18),
-          ("Complaint themes", 0, 35, 100, 27), ("By delivery delay", 0, 62.5, 60, 29.5)],
+         [("Bad reviews on time", 0, 18.5, 29, 16), ("By kind of order", 31, 18.5, 69, 16),
+          ("Complaint themes", 0, 40, 100, 22), ("By delivery delay", 0, 64, 58, 28.5)],
          ("What to do",
           "1. Check that every unit is packed, and tell buyers when items ship separately.\n"
           "2. Ask for the review after the parcel arrives.\n"
           "3. Test both first: the data does not show which change would help.\n"
           "At stake: at least 1,411 bad reviews (11.5% of all)."),
-         [("filter", "By kind of order", "year", "radiolist", 87, 16.5, 13, 14)],
-         next_slide="Why do orders arrive late?", box=(62, 62.5, 38, 29.5)),
+         [("filter", "By kind of order", "year", "radiolist", 90, 0, 10, 13)],
+         rules=(17.8, 35.3, 63), untitled=("Complaint themes",),
+         notes=[("What unhappy buyers write (share of written 1-2 star reviews)", 12, INK, 0, 36, 48, 4),
+                (MISSING_NOTE, 11, ACCENT, 48, 36, 52, 4)],
+         next_slide="Why do orders arrive late?", box=(62, 64, 38, 28.5)),
     Page("4. Shipping",
          "Customers in northern Brazil wait twice as long as those in São Paulo",
          "Most late orders left the seller on time, so investigate delivery routes first.",
          "Delivered orders. Seller chart: 2018 results for the slowest tenth of sellers in 2017, with 30+ orders a year. "
          "Acre, Amapá and Roraima have under 100 orders each.",
          ["Seller on time", "Days far", "Days near"],
-         [("Days by state", 0, 32, 39, 42), ("Who was late", 40, 32, 31, 48),
-          ("Seller watch list", 72, 32, 28, 48)],
+         [("Days by state", 0, 33.5, 36, 41), ("Who was late", 38, 33.5, 30, 47),
+          ("Seller watch list", 69, 33.5, 31, 47)],
          ("What to do",
           "Fix delivery routes, show distant customers realistic dates, and watch the slowest sellers."),
-         [("color", "Days by state", "day_count", "", 0, 74, 25, 7)],
+         [("color", "Days by state", "day_count", "", 0, 74.5, 25, 7)], size=14,
          next_slide="Where do new sellers come from?"),
     Page("5. Seller channels",
          "Search and stronger landing pages bring the most sellers",
@@ -716,8 +851,8 @@ PAGES = [
          "Lead = a business interested in selling. A random sample of leads; no ad spend, so no cost per seller. Landing "
          "pages: the 10 with 100+ leads, ranked on January-February, then measured in March-May.",
          [],
-         [("Leads that signed up", 0, 16.5, 49, 26), ("Leads by channel", 51, 16.5, 49, 26),
-          ("Selling within 90 days", 0, 43, 49, 26), ("Landing pages", 51, 43, 49, 26)],
+         [("Leads that signed up", 0, 18.5, 48, 25), ("Leads by channel", 52, 18.5, 48, 25),
+          ("Selling within 90 days", 0, 44.5, 48, 25), ("Landing pages", 52, 44.5, 48, 25)],
          ("How to read this",
           "Search (paid and organic) is the main source of sellers who sign up.\n"
           "Paid search sellers were selling within 90 days more often (54% against 39% for organic). "
@@ -725,7 +860,7 @@ PAGES = [
           "Small channels have few signed sellers, so do not rank them.\n"
           "The best landing pages keep outperforming weaker ones: 21.2% of their leads signed up, against 6.6%.\n"
           "Unknown or blank is a tracking gap, not a channel."),
-         box=(0, 70, 100, 22)),
+         box=(0, 72, 100, 20.5), rules=(17.8, 70.8)),
 ]
 
 
@@ -747,6 +882,7 @@ def workbook() -> str:
         "<document-format-change-manifest><BasicButtonObject /><BasicButtonObjectTextSupport />"
         "<SheetIdentifierTracking /><WindowsPersistSimpleIdentifiers />"
         "</document-format-change-manifest><preferences />"
+        f"<style><style-rule element='all'><format attr='font-family' value='{FONT}' /></style-rule></style>"
         f"<datasources>{''.join(s.xml() for s in SOURCES.values())}</datasources>"
         "<mapsources><mapsource name='Tableau' /></mapsources>"
         f"<worksheets>{''.join(s.xml() for s in SHEETS)}</worksheets>"

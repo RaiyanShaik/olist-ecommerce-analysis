@@ -12,6 +12,14 @@ Each page has a headline that states the finding, its charts, and what to do abo
 | 4. Shipping | Where does lateness come from? | `late_handoff`, `state_performance`, `seller_watch` | None (hover the map for each state) |
 | 5. Seller channels | Which leads sign up? | `channel_funnel`, `landing_pages` | None |
 
+## Design rules
+
+- White page, Arial, and one layout: page links, headline, key numbers, charts, then what to do.
+- Orange marks the finding a page is about, black a second highlight, grey the comparison. No other colours.
+- Key numbers on page 1 show January to August of both years, because 2018 data ends in August.
+- The orange note on page 1 follows the state filter and disappears where new-customer orders did not grow.
+- Black Friday is named in a key, not beside its dot: a label there crosses the line in some states.
+
 ## To update the published copy
 
 Run `make export workbook`, open `olist.twbx`, choose File > Save to Tableau Public and sign in.

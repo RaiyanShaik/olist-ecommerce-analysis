@@ -67,3 +67,12 @@ def test_charts_fit_their_page():
     for page in PAGES:
         assert all(name in BY_NAME for name, *_ in page.charts), page.name
         assert all(x + w <= 100 and y + h <= 92.5 for _, x, y, w, h in page.charts), page.name
+
+
+def test_black_friday_is_named_in_the_key_not_on_the_line():
+    """A label beside the dot crosses the line in some states."""
+    chart = BY_NAME["Revenue by month"]
+    assert chart.key and "<text " not in chart.xml() and "mark-labels-show" not in chart.xml()
+    marked = PAGE_1[PAGE_1["note"] == "Black Friday"]
+    assert set(marked["purchase_month"].astype(str).str[:7]) == {"2017-11"}
+    assert marked["customer_state"].nunique() == 27  # every state has its dot
