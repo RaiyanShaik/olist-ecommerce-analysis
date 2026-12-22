@@ -27,6 +27,17 @@ QUERIES = {
     "top_categories": """
         SELECT REPLACE(category, '_', ' ') AS category, orders, revenue
         FROM analytics.mart_category_performance ORDER BY revenue DESC LIMIT 10""",
+    "growth": """
+        WITH orders AS (
+            SELECT *, MIN(purchased_at::DATE) OVER (PARTITION BY customer_unique_id) AS first_day
+            FROM analytics.fct_orders WHERE is_delivered
+        )
+        SELECT EXTRACT(YEAR FROM purchased_at)::INT AS year, COUNT(*) AS orders,
+               SUM(order_value) AS revenue,
+               COUNT(*) FILTER (WHERE purchased_at::DATE = first_day) AS first_day_orders
+        FROM orders
+        WHERE EXTRACT(MONTH FROM purchased_at) <= 8 AND purchased_at >= DATE '2017-01-01'
+        GROUP BY 1 ORDER BY 1""",
     # Page 2: Customers and retention
     "repeat_summary": """
         SELECT COUNT(*) FILTER (WHERE purchase_days > 0) AS customers,

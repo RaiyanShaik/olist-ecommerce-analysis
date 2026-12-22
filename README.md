@@ -16,7 +16,7 @@
 
 A **low review** means 1 or 2 stars.
 
-![Delivery and Satisfaction dashboard](tableau/screenshots/delivery_and_satisfaction.jpg)
+![Unhappy buyers page of the dashboard](tableau/screenshots/unhappy_buyers.jpg)
 
 ### 1. Late delivery hurts, but it is not the whole problem
 

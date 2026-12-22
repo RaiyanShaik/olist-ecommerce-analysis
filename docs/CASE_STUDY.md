@@ -20,7 +20,7 @@ The data answers the first only in part. It shows where reviews go wrong, but no
 
 1. **PostgreSQL:** raw files loaded unchanged, then cleaned, then organized into one row per order, item, customer and lead. 18 checks confirm counts and money match the source.
 2. **SQL and Python:** comparisons by year, interval estimates, a like-for-like test by number of items, and word rules for Portuguese comments.
-3. **Tableau:** six pages built from files that hold counts only.
+3. **Tableau:** five pages, told as one story, built from files that hold counts only.
 
 A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders.
 
