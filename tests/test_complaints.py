@@ -45,3 +45,15 @@ def test_exported_counts_match_the_database(engine):
         "WHERE is_delivered AND days_late IS NOT NULL", engine).iloc[0]
     assert exported["reviewed_orders"].sum() == expected["reviewed"]
     assert exported["low_reviews"].sum() == expected["low"]
+
+
+def test_documented_example_phrases_match_their_theme():
+    names = {"Not received": "not_received", "Missing part": "missing_part",
+             "Wrong or not as shown": "wrong_or_not_as_shown",
+             "Damaged or poor quality": "damaged_or_poor_quality",
+             "No help or refund": "no_help_or_refund", "Slow or late": "slow_or_late"}
+    rows = [line.split("|") for line in (ROOT / "docs/complaint_themes.md").read_text().splitlines()]
+    documented = {r[1].strip(): r[2].strip() for r in rows if len(r) > 2 and r[1].strip() in names}
+    assert set(documented) == set(names)
+    for theme, phrase in documented.items():
+        assert themes(phrase) == {names[theme]}, phrase

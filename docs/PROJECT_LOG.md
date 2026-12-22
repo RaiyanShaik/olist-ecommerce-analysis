@@ -39,3 +39,4 @@
 - **Findings:** 8-13 in FINDINGS.md. Rejected: k-means groups as more useful than rules.
 - **Left for later:** why one-item orders arrive wrong or damaged, by category and seller.
 - **Next, Day 7:** Olist workbook (4 pages), case study, README; owner publishes.
+- Added [complaint_themes.md](complaint_themes.md), a Portuguese-to-English table of the rules (owner request). Include it in the Day 7 case study.
