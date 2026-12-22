@@ -1,4 +1,4 @@
-"""Small aggregated files for the four Olist dashboard pages. Run with: make export
+"""Small aggregated files for the Olist dashboard pages. Run with: make export
 
 Only counts leave the database: no order, customer, seller or comment text. CC BY-NC-SA 4.0.
 customer_segments.csv is written by olist_eda.py.
@@ -68,7 +68,7 @@ QUERIES = {
         SELECT CASE WHEN channel IN ('display', 'other', 'other_publicities') THEN 'other'
                     ELSE REPLACE(channel, '_', ' ') END AS channel,
                contact_quarter, LEFT(contact_quarter, 4)::INT AS contact_year,
-               SUM(leads) AS leads, SUM(signed) AS signed,
+               SUM(leads) AS leads, SUM(signed) AS signed, SUM(sold_ever) AS sold_ever,
                SUM(signed_with_90d) AS signed_with_90d, SUM(sold_within_90d) AS sold_within_90d
         FROM analytics.mart_channel_funnel GROUP BY 1, 2, 3 ORDER BY 1, 2""",
 }

@@ -7,6 +7,7 @@ Run with: make workbook
 """
 
 import logging
+import re
 import tempfile
 import uuid
 import zipfile
@@ -18,6 +19,7 @@ from tableauhyperapi import (
     Connection, CreateMode, HyperProcess, Inserter, SqlType, TableDefinition, TableName,
     Telemetry,
 )
+from statsmodels.stats.proportion import proportion_confint
 
 from config import ROOT
 
@@ -26,20 +28,20 @@ log = logging.getLogger("build_workbook")
 
 EXPORTS = ROOT / "tableau/exports"
 OUTPUT = ROOT / "tableau/olist.twbx"
-BLUE, ORANGE, GRAY, INK, MUTED = "#2a78d6", "#eb6834", "#8c8c8c", "#191919", "#666666"
+BLUE, INK, MUTED = "#2a78d6", "#191919", "#666666"
+MID, PALE = "#7fb0e8", "#b8b8b8"
+SHADES = ["#f3f6fa", "#8fb9ea"]  # soft, so small differences stay small
 SOURCE = "Source: Olist on Kaggle, CC BY-NC-SA 4.0."
 INTEGER, RATE, MONEY = "n#,##0;-#,##0", "p0.0%", "nR$#,##0;-R$#,##0"
 
-RENAMED: dict = {}
-# Filters that move every chart built from the same file: (file, field) -> Tableau's group number.
-SHARED_FILTERS = {("monthly_revenue", "customer_state"): 11, ("complaints_by_group", "year"): 12,
-                  ("channel_funnel", "contact_year"): 13}
+SHARED_FILTERS: dict = {}
 
 DIMENSIONS = {"customer_state", "category", "segment", "first_order_month", "months_since_first",
               "year", "order_group", "theme", "delivery_bucket", "asked", "channel",
               "contact_quarter", "contact_year", "purchase_month",
               "state_name", "region", "country",
-              "review", "pages", "scope", "period", "sellers_with", "seller_group"}
+              "review", "pages", "buyers", "point", "dot", "who", "kind", "sent", "stage", "side",
+              "order_kind", "note", "scope", "period", "sellers_with", "seller_group"}
 GEOGRAPHY = {"state_name": "[State].[Name]", "country": "[Country].[ISO3166_2]"}
 CONTINUOUS: set = set()
 CAPTIONS = {"customer_state": "Buyer's state", "year": "Year", "order_group": "Kind of order", "theme": "Complaint theme", "contact_quarter": "Lead contacted",
@@ -116,40 +118,53 @@ PLAIN = {
         "computers accessories": "Computer accessories", "furniture decor": "Furniture & decor",
         "auto": "Car accessories"}},
     "repeat_after_review": {"review": {"1-2 stars": "After 1-2 stars", "3-5 stars": "After 3-5 stars"}},
+    "complaints_by_group": {"order_group": {
+        "On time, 2+ items": "On time, 2+ items, one seller",
+        "On time, several sellers": "On time, 2+ items, several sellers"}},
     "seller_watch": {"seller_group": {"Worst tenth in 2017": "Slowest sellers in 2017"}},
     "landing_pages": {"pages": {"Pages that ranked top": "Best landing pages",
                                 "Other large pages": "Other landing pages"}}}
 # Names read better with a capital letter.
 CAPITALIZE = ("category", "channel")
-COLORS = {"segment": {"Bought once": "#b8b8b8", "Bought again": BLUE}}
-PREFIX = {"None": "none", "Sum": "sum", "Avg": "avg", "User": "usr", "Month-Trunc": "tmn"}
+COLORS = {"buyers": {"New customers": BLUE, "Repeat customers": PALE},
+          "who": {"Bought again": BLUE, "Bought once": PALE},
+          "order_kind": {"On time, one item": BLUE, "On time, 2+ items, one seller": MID,
+                         "On time, 2+ items, several sellers": "#b5d1f1", "Late": PALE},
+          "kind": {"Two or more items": BLUE, "One item": PALE},
+          "sent": {"Sent on time": BLUE, "Sent late": PALE}}
+PREFIX = {"None": "none", "Sum": "sum", "Avg": "avg", "User": "usr", "Max": "max", "Month-Trunc": "tmn"}
 
 
 def q(text) -> str:
     return quoteattr(str(text))
 
 
+def read(name: str) -> pd.DataFrame:
+    return pd.read_csv(EXPORTS / f"{name}.csv")
+
+
 class Source:
     """One CSV file as a Tableau data source."""
 
-    def __init__(self, name: str):
+    def __init__(self, name: str, frame: pd.DataFrame | None = None):
         self.name, self.id = name, f"federated.{name}"
-        self.frame = pd.read_csv(EXPORTS / f"{name}.csv").rename(
-            columns=RENAMED.get(name, {}))
+        self.frame = read(name) if frame is None else frame.copy()
         for column, names in PLAIN.get(name, {}).items():
             missing = set(names) - set(self.frame[column])
             assert not missing, f"{name}.{column} has no {missing}"
             self.frame[column] = self.frame[column].replace(names)
-        if name == "growth":
-            self.frame["period"] = "Jan-Aug " + self.frame["year"].astype(str)
-        if name == "customer_segments":  # two groups are enough to make the point
-            again = self.frame["segment"].str.lower().str.startswith("repeat")
-            assert again.sum() == 1
-            self.frame["segment"] = again.map({True: "Bought again", False: "Bought once"})
         if name == "cohorts":  # "2017-01" reads better as "Jan 2017"
             months = pd.to_datetime(self.frame["first_order_month"])
             self.months = [f"{m:%b %Y}" for m in sorted(months.unique())]
             self.frame["first_order_month"] = months.dt.strftime("%b %Y")
+            every = self.frame.groupby("months_since_first", as_index=False)[
+                ["cohort_size", "active_customers"]].sum().assign(first_order_month="All months")
+            self.frame = pd.concat([every[self.frame.columns], self.frame], ignore_index=True)
+            self.months = ["All months", *self.months]
+        if name == "monthly_revenue":  # one label, on the busiest month
+            peak = self.frame.groupby("purchase_month")["revenue"].sum().idxmax()
+            assert str(peak).startswith("2017-11"), "the Black Friday label is on the wrong month"
+            self.frame["note"] = (self.frame["purchase_month"] == peak).map({True: "Black Friday", False: ""})
         for column in set(CAPITALIZE) & set(self.frame.columns):
             self.frame[column] = self.frame[column].map(lambda v: v[:1].upper() + v[1:])
         self.calculations = CALCULATIONS.get(name, {})
@@ -181,6 +196,8 @@ class Source:
         """Field as used on a shelf: (its name, its XML)."""
         if how == "User":
             full, scale = f"Calculation_{name}", "quantitative"
+        elif how == "Max":
+            full, scale = name, "nominal"
         elif how == "None" and name not in CONTINUOUS:
             full, scale = name, "nominal" if self.datatype(name) == "string" else "ordinal"
         else:
@@ -211,15 +228,94 @@ class Source:
             + "".join(self.instance(c, "None")[1] for c in colored) + style + "</datasource>")
 
 
+def chart_rows() -> tuple[dict[str, pd.DataFrame], str]:
+    """Exported counts rearranged into the rows some charts need. Nothing here is typed in."""
+    growth = read("growth")
+    growth["period"] = "Jan-Aug " + growth["year"].astype(str)
+    growth["New customers"] = growth["first_day_orders"]
+    growth["Repeat customers"] = growth["orders"] - growth["first_day_orders"]
+    new_repeat = growth.drop(columns="orders").melt("period", ["New customers", "Repeat customers"],
+                                                     "buyers", "orders")
+    fresh = new_repeat["buyers"] == "New customers"
+    new_repeat["note"] = [f"{n:,}" if new else "" for n, new in zip(new_repeat["orders"], fresh)]
+    repeats = ", then ".join(f"{n:,}" for n in new_repeat.loc[~fresh, "orders"])
+
+    segments = read("customer_segments").set_index("segment")["revenue"]
+    again = round(100 * segments["repeat buyer"] / segments.sum())
+    hundred = pd.DataFrame([{"dot": i + 1, "across": i % 10 + 1.0, "down": 10.0 - i // 10,
+                             "who": "Bought again" if i < again else "Bought once"} for i in range(100)])
+
+    reviews = read("repeat_after_review").groupby("review")[["returned", "buyers"]].sum()
+    review_range = pd.DataFrame([
+        {"review": f"After {review}: {1000 * row.returned / row.buyers:.0f}", "point": point, "value": 1000 * limit,
+         "estimate": 1000 * row.returned / row.buyers}
+        for review, row in reviews.iterrows()
+        for point, limit in zip(("low", "high"), proportion_confint(row.returned, row.buyers, method="wilson"))])
+
+    complaints = read("complaints_by_group")
+    kinds = complaints["order_group"].replace(PLAIN["complaints_by_group"]["order_group"])
+    one_theme = complaints["theme"] == "Missing part"  # review counts repeat on every theme row
+    bad = complaints[one_theme].groupby(kinds)["low_reviews"].sum()
+    bad_reviews = pd.DataFrame({"order_kind": bad.index, "bad_share": (bad / bad.sum()).values})
+    bad_reviews["note"] = [f"{share:.0%}  {name}" for name, share in bad_reviews[["order_kind", "bad_share"]].values]
+
+    on_time = complaints[complaints["order_group"] != "Late"]
+    kind = on_time["order_group"].eq("On time, one item").map({True: "One item", False: "Two or more items"})
+    themes = on_time.groupby(["theme", kind.rename("kind")])[["mentions", "written_low_reviews"]].sum()
+    themes = (themes["mentions"] / themes["written_low_reviews"]).rename("value").reset_index()
+    themes["theme"] = themes["theme"].replace({"Missing part": "Item missing"})
+
+    # One label per row, beside the dot on the right: one item, then two or more.
+    wide = themes.pivot(index="theme", columns="kind", values="value")
+    words = (wide["One item"].map("{:.0%}".format) + " \u2192 " + wide["Two or more items"].map("{:.0%}".format))
+    right = themes["value"] == themes.groupby("theme")["value"].transform("max")
+    themes["note"] = themes["theme"].map(words).where(right, "")
+
+    late = read("late_handoff").groupby("region")[["late_orders", "seller_on_time"]].sum()
+    late["Sent on time"] = late["seller_on_time"] / late["late_orders"]
+    late["Sent late"] = 1 - late["Sent on time"]
+    who_was_late = late.reset_index().melt("region", ["Sent on time", "Sent late"], "sent", "late_share")
+
+    funnel = read("channel_funnel")
+    recent = funnel[(funnel["contact_year"] == 2018) & (funnel["channel"] != "unknown or blank")]
+    recent = recent.groupby("channel")[["leads", "signed"]].sum()
+    channels = pd.DataFrame({
+        "channel": [f"{c} ({n:,.0f})" for c, n in recent["leads"].items()],
+        "value": (recent["signed"] / recent["leads"]).values}).sort_values("value", ascending=False)
+
+    steps = [("were interested", "leads"), ("signed up", "signed"), ("made a delivered sale", "sold_ever")]
+    seller_steps = pd.DataFrame([
+        {"stage": f"{funnel[column].sum():,.0f} {words}", "side": side, "half": side * funnel[column].sum() / 2}
+        for words, column in steps for side in (-1, 1)])
+    return {"new_repeat": new_repeat, "hundred": hundred, "review_range": review_range,
+            "bad_reviews": bad_reviews, "complaint_pairs": themes, "who_was_late": who_was_late,
+            "channel_rates": channels, "seller_steps": seller_steps}, repeats
+
+
+DERIVED, REPEAT_ORDERS = chart_rows()
+# Paired charts draw the same number twice: once as a line, once as a dot.
+for _name, _format in (("complaint_pairs", "p0%"), ("channel_rates", "p0%"), ("review_range", "n0")):
+    CALCULATIONS[_name] = {"dot_value": (
+        "Value", f"AVG([{'estimate' if _name == 'review_range' else 'value'}])", _format)}
+CALCULATIONS["bad_reviews"] = {"share": ("Share of all bad reviews", "SUM([bad_share])", "p0%")}
+CALCULATIONS["who_was_late"] = {"share": ("Share of late orders", "SUM([late_share])", "p0%")}
+
 SOURCES = {name: Source(name) for name in (
-    "monthly_revenue", "top_categories", "repeat_summary", "customer_segments", "cohorts",
-    "complaints_by_group", "state_performance", "channel_funnel",
-    "repeat_after_review", "landing_pages", "late_handoff", "seller_watch", "growth")}
+    "monthly_revenue", "top_categories", "repeat_summary", "cohorts", "complaints_by_group",
+    "state_performance", "channel_funnel", "landing_pages", "late_handoff", "seller_watch")}
+SOURCES |= {name: Source(name, frame) for name, frame in DERIVED.items()}
 
 
 def fixed_id(kind: str, name: str) -> str:
     """A repeatable id for a sheet or its window, so page buttons know where to go."""
     return "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, f"{kind}/{name}")).upper() + "}"
+
+
+def key_runs(key) -> str:
+    """A colour key under a chart title: a coloured dot, then its name."""
+    runs = "".join(f"<run fontcolor='{color}' fontsize='11'>\u25cf </run>"
+                   f"<run fontcolor='{INK}' fontsize='10'>{name}    </run>" for name, color in key)
+    return runs
 
 
 class Sheet:
@@ -228,7 +324,8 @@ class Sheet:
     def __init__(self, name, source, title="", rows=(), cols=(), mark="Bar", color=None,
                  label=None, lod=(), tooltip=(), filters=None, shared=(), sort=None, line_at=None,
                  paint=BLUE, big=False, ranges=None, template=None, axis=None,
-                 wide=None, markers=False, order=None, all_labels=False, clean=False, clean_rows=False, wedge=None):
+                 wide=None, markers=False, order=None, all_labels=False, clean=False, clean_rows=False,
+                 size=None, key=(), shades=None, sync=None, whole=False):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.data = SOURCES[source]
         self.filters = filters or {}
@@ -263,7 +360,7 @@ class Sheet:
         filtered = [*self.shared, *self.filters]
         fields = {*self.rows, *self.cols, *self.lod, *self.tooltip, *((c, "None") for c in filtered),
                   *(f for f, _ in self.template or ())}
-        fields |= {f for f in (self.color, self.label, self.wedge, self.sort and self.sort[0],
+        fields |= {f for f in (self.color, self.label, self.sort and self.sort[0],
                                self.sort and self.sort[1]) if f}
         needed = {f[0] for f in fields}
         if any(how == "User" for _, how in fields):  # calculations need their inputs declared
@@ -284,7 +381,7 @@ class Sheet:
         slices = f"<slices>{slices}</slices>" if slices else ""
         encodings = "".join(
             f"<{tag} column='{self.ref(field)}' />"
-            for tag, field in [("color", self.color), ("wedge-size", self.wedge), ("text", self.label),
+            for tag, field in [("color", self.color), ("text", self.label),
                                *(("text", f) for f, _ in self.template or ()),
                                *(("lod", f) for f in self.lod),
                                *(("tooltip", f) for f in self.tooltip)] if field)
@@ -306,12 +403,19 @@ class Sheet:
                   "<format attr='mark-labels-cull' value='true' />") if self.label or self.template else ""
         if self.all_labels:  # never hide a label to avoid overlap
             labels = labels.replace("attr='mark-labels-cull' value='true'", "attr='mark-labels-cull' value='false'")
+        if self.whole:  # two halves drawn as one shape
+            labels += "<format attr='has-stroke' value='false' />"
+        if self.size:  # 1 is Tableau's default thickness
+            labels += f"<format attr='size' value='{self.size}' />"
         if self.markers:
             labels += "<format attr='mark-markers-mode' value='all' />"
         ranges = "".join(
             f"<encoding attr='space' class='0' field='{self.ref(f)}' field-type='quantitative' "
             f"max='{high}' min='{low}' range-type='fixed' scope='{scope}' type='space' />"
             for f, scope, low, high in self.ranges or ())
+        if self.sync:  # two marks on one scale
+            ranges += (f"<encoding attr='space' class='0' field='{self.ref(self.sync)}' field-type='quantitative' "
+                       "fold='true' scope='cols' synchronized='true' type='space' />")
         for field, scope, title in self.axis or ():
             ranges += (f"<format attr='title' class='0' field='{self.ref(field)}' scope='{scope}' "
                        f"value={q(title)} />")
@@ -321,9 +425,12 @@ class Sheet:
                       f"field='{self.ref(self.wide[0])}' value='{self.wide[1]}' /></style-rule>")
         rules += "".join(
             f"<style-rule element='worksheet'><format attr='display-field-labels' scope='{scope}' "
-            "value='false' /></style-rule>" for scope in ("rows",))
+            "value='false' /></style-rule>" for scope in ("rows", *(("cols",) if self.clean_rows else ())))
+        if self.whole:
+            rules += ("<style-rule element='zeroline'><format attr='line-visibility' value='off' />"
+                      "<format attr='stroke-size' value='0' /></style-rule>")
         if self.big:
-            rules += "<style-rule element='cell'><format attr='text-align' value='center' /></style-rule>"
+            rules += "<style-rule element='cell'><format attr='text-align' value='left' /></style-rule>"
         if self.clean:
             hidden = "".join(f"<format attr='display' class='0' field='{self.ref(f)}' scope='cols' "
                              "value='false' />" for f in self.cols)
@@ -334,6 +441,12 @@ class Sheet:
                              "value='false' />" for f in self.rows)
             rules += (f"<style-rule element='axis'>{hidden}</style-rule><style-rule element='gridline'>"
                       "<format attr='line-visibility' value='off' /></style-rule>")
+        if self.shades:
+            low, high = self.shades
+            rules += (f"<style-rule element='mark'><encoding attr='color' field='{self.ref(self.color)}' "
+                      f"max='{high}' min='{low}' type='custom-interpolated'><color-palette custom='true' name='' "
+                      "type='ordered-sequential'>" + "".join(f"<color>{c}</color>" for c in SHADES)
+                      + "</color-palette></encoding></style-rule>")
         style = f"<style>{rules}</style>"
 
         def shelf(items) -> str:
@@ -342,7 +455,7 @@ class Sheet:
 
         return (
             f"<worksheet name={q(self.name)}><layout-options><title><formatted-text>"
-            f"<run bold='true' fontcolor='{INK}' fontsize='12'>{self.title.replace('&', '&amp;')}</run>"
+            f"<run bold='true' fontcolor='{INK}' fontsize='12'>{self.title.replace('&', '&amp;')}{'&#10;' if self.key else ''}</run>{key_runs(self.key)}"
             "</formatted-text></title></layout-options><table><view><datasources>"
             f"<datasource caption={q(self.data.name.replace('_', ' '))} name='{self.data.id}' />"
             f"</datasources><datasource-dependencies datasource='{self.data.id}'>{dependencies}"
@@ -355,6 +468,45 @@ class Sheet:
             f"<simple-id uuid='{fixed_id('sheet', self.name)}' /></worksheet>")
 
 
+class Paired(Sheet):
+    """Two marks on one scale: a line, band or thin bar underneath, a labelled dot on top."""
+
+    def __init__(self, name, source, title, row, under, under_mark, under_size, top, split=None,
+                 words=None, start=0, **options):
+        self.under, self.under_mark, self.under_size, self.split = under, under_mark, under_size, split
+        dot = ("dot_value", "User")
+        label = None if words == "" else ("note", "Max") if words else dot
+        super().__init__(name, source, title, rows=[(row, "None")], cols=[under, dot], label=label,
+                         ranges=[(under, "cols", start, top)],
+                         lod=[(split, "None")] if split else (), clean=True, sync=dot, **options)
+
+    def xml(self) -> str:
+        first, second = self.ref(self.under), self.ref(self.cols[1])
+        lod = f"<path column='{self.ref((self.split, 'None'))}' />" if self.split else ""
+        color = f"<color column='{self.ref(self.color)}' />" if self.color else ""
+        show = "<breakdown value='auto' /></view>"
+
+        def pane(head, mark, encodings, *formats):
+            style = "".join(f"<format attr='{a}' value='{v}' />" for a, v in formats)
+            return (f"<pane{head}><view>{show}<mark class='{mark}' /><encodings>{encodings}</encodings>"
+                    f"<style><style-rule element='mark'>{style}</style-rule></style></pane>")
+
+        dot = [("mark-labels-show", str(bool(self.label)).lower()), ("mark-labels-cull", "false"), ("size", "1.6")]
+        dot += [] if self.color else [("mark-color", BLUE)]
+        panes = (pane("", "Automatic", "")
+                 + pane(f" id='1' x-axis-name='{first}'", self.under_mark, lod,
+                        ("size", self.under_size), ("mark-color", "#d0d0d0"))
+                 + pane(f" id='2' x-axis-name='{second}'", "Circle",
+                        color + (f"<text column='{self.ref(self.label)}' />" if self.label else ""), *dot))
+        xml = re.sub(r"<panes>.*</panes>", lambda _: f"<panes>{panes}</panes>", super().xml())
+        xml = xml.replace("</style><panes>", "".join(
+            f"<style-rule element='{part}'>" + "".join(
+                f"<format attr='stroke-size' scope='{scope}' value='0' />"
+                f"<format attr='line-visibility' scope='{scope}' value='off' />" for scope in ("rows", "cols"))
+            + "</style-rule>" for part in ("table-div", "header-div")) + "</style><panes>")
+        return xml.replace(f"<cols>({first} / {second})</cols>", f"<cols>({first} + {second})</cols>")
+
+
 MONTH = ("purchase_month", "Month-Trunc")
 
 
@@ -364,7 +516,7 @@ class MapSheet(Sheet):
     def xml(self) -> str:
         data, shade = self.data, self.color
         places = [("country", "None"), ("state_name", "None")]
-        columns = ["state_name", "country", "late_orders", "dated_orders", "orders", shade[0]]
+        columns = ["state_name", "country", "delivery_days_total", "dated_orders", "orders", shade[0]]
         dependencies = "".join(data.column(c) for c in columns) + "".join(
             data.instance(*f)[1] for f in [*places, shade, ("orders", "Sum")])
         source = f"[{data.id}]"
@@ -375,7 +527,10 @@ class MapSheet(Sheet):
             f"range-type='fixed' scope='{scope}' type='space' />"
             for axis, scope, low, high in [("Longitude", "cols", -8700000, -3400000),
                                            ("Latitude", "rows", -4350000, 950000)]
-        ) + "</style-rule></style>"
+        ) + ("</style-rule><style-rule element='mark'>"
+             f"<encoding attr='color' field='{self.ref(shade)}' type='custom-interpolated'>"
+             "<color-palette custom='true' name='' type='ordered-sequential'><color>#dbe8f8</color>"
+             "<color>#1c5cab</color></color-palette></encoding></style-rule></style>")
         lods = "".join(f"<lod column='{self.ref(f)}' />" for f in places)
         return (
             f"<worksheet name={q(self.name)}><layout-options><title><formatted-text>"
@@ -395,22 +550,9 @@ class MapSheet(Sheet):
 
 
 
-def channels_by_sign_up_rate() -> list[str]:
-    frame = SOURCES["channel_funnel"].frame
-    total = frame[frame["contact_year"] == 2018].groupby("channel")[["signed", "leads"]].sum()
-    ranked = (total["signed"] / total["leads"]).sort_values(ascending=False).index
-    return sorted(ranked, key=lambda channel: channel == "Unknown or blank")  # unknown goes last
-
-
 def tile(name: str, source: str, field: tuple[str, str], label: str, **options) -> Sheet:
     """One headline number with a plain-words label above it."""
     return Sheet(name, source, label, mark="Text", label=field, big=True, **options)
-
-
-def dots(name: str, source: str, title: str, row: str, field: tuple[str, str], **options) -> Sheet:
-    """Labelled dots on a line: compares rates without another block of bars."""
-    return Sheet(name, source, title, rows=[(row, "None")], cols=[field], label=field, mark="Circle",
-                 all_labels=True, clean=True, **options)
 
 
 def bar(name: str, source: str, title: str, row: str, field: tuple[str, str], **options) -> Sheet:
@@ -419,22 +561,25 @@ def bar(name: str, source: str, title: str, row: str, field: tuple[str, str], **
                  all_labels=True, clean=True, **options)
 
 
-KINDS = ["On time, one item", "On time, 2+ items", "On time, several sellers", "Late"]
+KINDS = ["On time, one item", "On time, 2+ items, one seller", "On time, 2+ items, several sellers", "Late"]
 REGIONS = ["São Paulo", "Rest of Southeast", "South", "Centre-West", "Northeast", "North"]
+THIN = 0.55
 
 SHEETS = [
     # 1. Revenue
-    tile("Revenue", "monthly_revenue", ("millions", "User"), "Revenue (price plus freight)",
-         shared=("customer_state",)),
-    tile("Orders delivered", "monthly_revenue", ("orders", "Sum"), "Orders delivered",
-         shared=("customer_state",)),
-    tile("Average order", "monthly_revenue", ("aov", "User"), "Average order", shared=("customer_state",)),
+    tile("Revenue", "monthly_revenue", ("millions", "User"), "Revenue (price plus freight)"),
+    tile("Orders delivered", "monthly_revenue", ("orders", "Sum"), "Orders delivered"),
+    tile("Average order", "monthly_revenue", ("aov", "User"), "Average order"),
     Sheet("Revenue by month", "monthly_revenue", "Revenue each month", mark="Line", markers=True,
-          rows=[("millions", "User")], cols=[MONTH], shared=("customer_state",),
+          rows=[("millions", "User")], cols=[MONTH], template=[(("note", "Max"), "")], all_labels=True,
           axis=[(MONTH, "cols", ""), (("millions", "User"), "rows", "")]),
-    bar("Same months compared", "growth", "Same eight months, one year apart", "period", ("millions", "User")),
+    Sheet("New and repeat orders", "new_repeat", "Orders, same eight months",
+          rows=[("orders", "Sum")], cols=[("period", "None")], color=("buyers", "None"),
+          template=[(("note", "Max"), "")], all_labels=True, clean_rows=True, size=0.8,
+          order=("buyers", ["Repeat customers", "New customers"]),
+          key=[("New customers", BLUE), (f"Repeat: {REPEAT_ORDERS}", PALE)]),
     bar("Top categories", "top_categories", "Best-selling categories", "category",
-        ("millions", "User"), sort=(("category", "None"), ("millions", "User"), "DESC")),
+        ("millions", "User"), sort=(("category", "None"), ("millions", "User"), "DESC"), size=0.8),
     # 2. Customers
     tile("Customers", "repeat_summary", ("customers", "Sum"), "Customers"),
     tile("Came back", "repeat_summary", ("repeat_customers", "Sum"), "Customers who bought again"),
@@ -442,13 +587,16 @@ SHEETS = [
     Sheet("Return by month", "cohorts",
           "Out of 1,000 new customers, how many bought again in each later month",
           rows=[("first_order_month", "None")], cols=[("months_since_first", "None")], mark="Square",
-          color=("in_1000", "User"), label=("in_1000", "User"), all_labels=True,
+          color=("in_1000", "User"), label=("in_1000", "User"), all_labels=True, shades=(0, 8),
           order=("first_order_month", SOURCES["cohorts"].months)),
-    bar("Return after a review", "repeat_after_review", "How many of 1,000 buy again in 6 months",
-        "review", ("in_1000", "User")),
-    Sheet("Revenue by customer group", "customer_segments", "Where the revenue comes from", mark="Pie",
-          color=("segment", "None"), wedge=("millions", "User"),
-          template=[(("segment", "None"), ""), (("millions", "User"), "")], all_labels=True),
+    Paired("Return after a review", "review_range", "Buyers who return, out of 1,000",
+           "review", ("value", "Sum"), "Line", 3, 22, split="point", words="",
+           order=("review", sorted(set(DERIVED["review_range"]["review"]), reverse=True)),
+           key=[("Best estimate", BLUE), ("Likely range", "#d0d0d0")]),
+    Sheet("Revenue by customer group", "hundred", "Of every R$100 in sales", mark="Circle",
+          rows=[("down", "Sum")], cols=[("across", "Sum")], color=("who", "None"), lod=[("dot", "None")],
+          clean=True, clean_rows=True, size=1.3, key=COLORS["who"].items(),
+          ranges=[(("across", "Sum"), "cols", 0, 11), (("down", "Sum"), "rows", 0, 11)]),
     # 3. Unhappy buyers
     tile("Bad reviews on time", "complaints_by_group", ("on_time_in_3", "User"),
          "Bad reviews on orders that arrived on time"),
@@ -456,40 +604,47 @@ SHEETS = [
          filters={"order_group": ["Late"], "theme": ["Missing part"]}),
     tile("Missing share", "complaints_by_group", ("theme_in_10", "User"),
          "Multi-item complaints about a missing item",
-         filters={"order_group": ["On time, 2+ items"], "theme": ["Missing part"]}),
-    bar("By kind of order", "complaints_by_group", "How often each order type gets a bad review",
+         filters={"order_group": KINDS[1:3], "theme": ["Missing part"]}),
+    Sheet("Where bad reviews come from", "bad_reviews", "All bad reviews, by kind of order",
+          rows=[("share", "User")], color=("order_kind", "None"), clean_rows=True, all_labels=True,
+          template=[(("note", "Max"), "")], size=1.6,
+          order=("order_kind", KINDS)),
+    bar("By kind of order", "complaints_by_group", "How often each kind gets a bad review",
         "order_group", ("low_rate", "User"), filters={"theme": ["Missing part"]},
-        order=("order_group", KINDS)),
-    dots("Missing by kind", "complaints_by_group", "How often a complaint says an item is missing",
-        "order_group", ("theme_share", "User"), filters={"theme": ["Missing part"]},
-        order=("order_group", KINDS)),
-    bar("One item themes", "complaints_by_group", "What people say about one-item orders", "theme",
-        ("theme_share", "User"), filters={"order_group": ["On time, one item"]},
-        sort=(("theme", "None"), ("theme_share", "User"), "DESC")),
+        order=("order_group", KINDS), size=THIN, wide=(("order_group", "None"), 130)),
+    Paired("Complaints compared", "complaint_pairs", "What on-time buyers complain about", "theme",
+           ("value", "Sum"), "Line", 1, 0.85, split="kind", words="note", start=-0.03, color=("kind", "None"),
+           key=[*COLORS["kind"].items()][::-1],
+           order=("theme", ["Item missing", "Not received", "Wrong or not as shown",
+                            "No help or refund", "Damaged or poor quality", "Slow or late"])),
     # 4. Delivery
     tile("Days far", "state_performance", ("day_count", "User"), "Average delivery, Northeast",
          filters={"region": ["Northeast"]}),
     tile("Days near", "state_performance", ("day_count", "User"), "Average delivery, São Paulo",
          filters={"region": ["São Paulo"]}),
     tile("Seller on time", "late_handoff", ("in_10", "User"), "Late orders the seller had sent on time"),
-    MapSheet("Late share by state", "state_performance", "Where orders arrive late most often",
-             color=("late_rate", "User")),
-    dots("Days by region", "state_performance", "Average days to deliver", "region",
-        ("day_count", "User"), order=("region", REGIONS)),
+    MapSheet("Days by state", "state_performance", "Average days to deliver, by state",
+             color=("day_count", "User")),
+    Sheet("Who was late", "who_was_late", "Late orders: did the seller send them on time?",
+          rows=[("region", "None")], cols=[("share", "User")], color=("sent", "None"),
+          label=("share", "User"), all_labels=True, clean=True, size=0.7,
+          order=("region", REGIONS[::-1]), key=COLORS["sent"].items()),
     bar("Seller watch list", "seller_watch", "Shipping deadlines missed in 2018",
-        "seller_group", ("missed_rate", "User"), filters={"sellers_with": ["30+ orders a year"]}),
+        "seller_group", ("missed_rate", "User"), filters={"sellers_with": ["30+ orders a year"]}, size=THIN),
     # 5. Sellers
     tile("Leads", "channel_funnel", ("leads", "Sum"), "Businesses interested in selling"),
     tile("Signed", "channel_funnel", ("signed", "Sum"), "Businesses that signed up"),
     tile("Sign rate", "channel_funnel", ("in_10", "User"), "How many sign up"),
-    dots("Sign-up by channel", "channel_funnel", "Share that signed up, by how they found Olist (2018)",
-        "channel", ("sign_rate", "User"),
-        filters={"contact_year": [2018], "channel": [c for c in channels_by_sign_up_rate()
-                                                     if c != "Unknown or blank"]},
-        order=("channel", channels_by_sign_up_rate())),
-    bar("Landing pages", "landing_pages", "Share that signed up, by landing page (March-May 2018)",
-        "pages", ("page_rate", "User"), filters={"scope": ["All channels"]},
-        order=("pages", ["Best landing pages", "Other landing pages"])),
+    Paired("Sign-up by channel", "channel_rates", "Share that signed up, by how they found Olist (2018)",
+           "channel", ("value", "Sum"), "Bar", 0.15, 0.18,
+           order=("channel", list(SOURCES["channel_rates"].frame["channel"]))),
+    Sheet("Landing pages", "landing_pages", "Signed up, by landing page",
+          rows=[("page_rate", "User")], cols=[("pages", "None")], label=("page_rate", "User"),
+          filters={"scope": ["All channels"]}, all_labels=True, clean_rows=True, size=THIN,
+          order=("pages", ["Best landing pages", "Other landing pages"])),
+    Sheet("Seller steps", "seller_steps", "From interested to selling",
+          rows=[("stage", "None")], cols=[("half", "Sum")], lod=[("side", "None")], clean=True, size=0.9, whole=True,
+          order=("stage", list(dict.fromkeys(DERIVED["seller_steps"]["stage"]))), wide=(("stage", "None"), 110)),
 ]
 BY_NAME = {sheet.name: sheet for sheet in SHEETS}
 
@@ -576,20 +731,18 @@ class Page:
 PAGES = [
     Page("1. Revenue",
          "Sales grew because more new customers bought",
-         "In 2018, 97 in 100 orders came on a customer's first day of buying. The average order barely changed.",
-         "Delivered orders, January 2017 to August 2018. R$ = Brazilian reais. The state filter does not "
-         "move the two right-hand charts.",
+         "January to August revenue grew from R$3.5M in 2017 to R$8.5M in 2018. The average order barely changed.",
+         "Delivered orders, January 2017 to August 2018. R$ = Brazilian reais. New = a customer's first day of buying.",
          ["Revenue", "Orders delivered", "Average order"],
-         [("Revenue by month", 0, 32, 42, 48), ("Same months compared", 43, 32, 25, 48),
+         [("Revenue by month", 0, 32, 42, 48), ("New and repeat orders", 43, 32, 25, 48),
           ("Top categories", 69, 32, 31, 48)],
          ("What this means",
-          "Growth depends on finding new customers all the time. Next: do they come back?"),
-         [("filter", "Revenue by month", "customer_state", "checkdropdown", 80, 10.5, 20, 6)]),
+          "Growth depends on finding new customers all the time. Next: do they come back?")),
     Page("2. Customers",
          "Very few customers buy a second time",
          "So the first order has to go right.",
-         "Canceled orders excluded. The review chart shows a link, not proof that bad reviews drive "
-         "customers away.",
+         "Canceled orders excluded. Review chart: bought again within 6 months. It shows a link, not proof that bad "
+         "reviews drive customers away.",
          ["Customers", "Came back", "Repeat rate"],
          [("Return by month", 0, 32, 50, 49), ("Return after a review", 51, 32, 25, 49),
           ("Revenue by customer group", 77, 32, 23, 49)],
@@ -600,29 +753,31 @@ PAGES = [
          "A bad review is 1 or 2 stars. A complaint is a bad review with a written comment.",
          "Complaints were sorted by word rules on Portuguese comments, which miss some mentions.",
          ["Bad reviews on time", "Late bad reviews", "Missing share"],
-         [("By kind of order", 0, 32, 33, 48), ("Missing by kind", 34, 32, 33, 48),
-          ("One item themes", 68, 32, 32, 48)],
+         [("Where bad reviews come from", 0, 32, 25, 48), ("By kind of order", 27, 32, 32, 48),
+          ("Complaints compared", 61, 32, 39, 48)],
          ("What to do",
           "Check that every item is packed, tell buyers when items ship separately, and ask for the "
           "review after delivery. Next: why are orders late?")),
     Page("4. Delivery",
          "Customers in northern Brazil wait twice as long as those in São Paulo",
          "Most late orders had left the seller on time, so look at delivery routes first.",
-         "Delivered orders. Seller chart: the slowest tenth of sellers in 2017, with 30+ orders a year.",
+         "Delivered orders. Seller chart: the slowest tenth of sellers in 2017, with 30+ orders a year. "
+         "Acre, Amapá and Roraima have under 100 orders each.",
          ["Days far", "Days near", "Seller on time"],
-         [("Late share by state", 0, 32, 44, 42), ("Days by region", 45, 32, 27, 48),
-          ("Seller watch list", 73, 32, 27, 48)],
+         [("Days by state", 0, 32, 41, 42), ("Who was late", 42, 32, 33, 48),
+          ("Seller watch list", 76, 32, 24, 48)],
          ("What to do",
           "Fix delivery routes, show distant customers realistic dates, and watch the slowest sellers. "
           "Next: where do new sellers come from?"),
-         [("color", "Late share by state", "late_rate", "", 0, 74, 25, 7)]),
+         [("color", "Days by state", "day_count", "", 0, 74, 25, 7)]),
     Page("5. Sellers",
-         "Businesses that find Olist through search sign up most often",
+         "Search brings in the most new sellers",
          "This page is about businesses joining Olist to sell, not shoppers.",
-         "A sample of businesses, June 2017 to May 2018. Best pages were picked on January-February. "
-         "Unrecorded channels left out.",
+         "A sample of businesses, June 2017 to May 2018. Brackets = interested businesses. Unrecorded channels "
+         "left out. Best pages picked on January-February, measured March-May. Late sign-ups had little time to sell.",
          ["Leads", "Signed", "Sign rate"],
-         [("Sign-up by channel", 0, 32, 50, 48), ("Landing pages", 52, 32, 48, 48)],
+         [("Sign-up by channel", 0, 32, 42, 48), ("Landing pages", 44, 32, 22, 48),
+          ("Seller steps", 68, 32, 32, 48)],
          ("What to do",
           "Test the best landing pages against the weak ones. Check costs, then test moving some social "
           "budget to search.")),

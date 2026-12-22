@@ -6,7 +6,7 @@ Each page has a headline that states the finding, three headline numbers, up to 
 
 | Page | Question | Files | Control |
 |---|---|---|---|
-| 1. Revenue | Where does growth come from? | `growth`, `monthly_revenue`, `top_categories` | Buyer's state (monthly chart) |
+| 1. Revenue | Where does growth come from? | `growth`, `monthly_revenue`, `top_categories` | None |
 | 2. Customers | Do buyers come back? | `repeat_summary`, `cohorts`, `repeat_after_review`, `customer_segments` | None |
 | 3. Unhappy buyers | What goes wrong on an order? | `complaints_by_group` | None |
 | 4. Delivery | Where does lateness come from? | `late_handoff`, `state_performance`, `seller_watch` | None |
