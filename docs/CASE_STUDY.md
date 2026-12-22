@@ -165,6 +165,6 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 
 ## See the work
 
-[Interactive dashboards](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/Revenue) · [SQL](../sql) · [Python](../python) · [Results](results) · [Complaint themes](complaint_themes.md) · [Data dictionary](data_dictionary.md) · [Full limitations register](LIMITATIONS.md)
+[Interactive dashboards](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue) · [SQL](../sql) · [Python](../python) · [Results](results) · [Complaint themes](complaint_themes.md) · [Data dictionary](data_dictionary.md) · [Full limitations register](LIMITATIONS.md)
 
 *Data: Olist, via Kaggle: [Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and [Marketing Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist). CC BY-NC-SA 4.0.*
