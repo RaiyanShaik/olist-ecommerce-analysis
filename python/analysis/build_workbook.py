@@ -1,4 +1,4 @@
-"""Build the Olist Tableau workbook (four dashboard pages) from tableau/exports/.
+"""Build the Olist Tableau workbook (five dashboard pages) from tableau/exports/.
 
 A .twbx file is a zip holding one XML workbook and its data files. Tableau Public accepts only
 its own extract format (.hyper), so each CSV is converted first. Writing it here keeps the
@@ -39,7 +39,7 @@ DIMENSIONS = {"customer_state", "category", "segment", "first_order_month", "mon
               "year", "order_group", "theme", "delivery_bucket", "asked", "channel",
               "contact_quarter", "contact_year", "purchase_month",
               "state_name", "region", "country",
-              "review", "pages", "scope", "sellers_with", "seller_group"}
+              "review", "pages", "scope", "period", "sellers_with", "seller_group"}
 GEOGRAPHY = {"state_name": "[State].[Name]", "country": "[Country].[ISO3166_2]"}
 CONTINUOUS: set = set()
 CAPTIONS = {"customer_state": "Buyer's state", "year": "Year", "order_group": "Kind of order", "theme": "Complaint theme", "contact_quarter": "Lead contacted",
@@ -67,33 +67,61 @@ CALCULATIONS = {
     "delay_reviews": {"delay_low_rate": ("Orders with a 1-2 star review",
                                          "SUM([low_reviews]) / SUM([reviewed_orders])", "p0%")},
     "channel_funnel": {
-        "sign_rate": ("Leads that signed up", "SUM([signed]) / SUM([leads])", RATE),
+        "sign_rate": ("Businesses that signed up", "SUM([signed]) / SUM([leads])", "p0%"),
         "sold_rate": ("Sellers selling within 90 days",
                       "SUM([sold_within_90d]) / SUM([signed_with_90d])", "p0%")},
 }
 CALCULATIONS["state_performance"] = {
-    "late_rate": ("Orders delivered late", "SUM([late_orders]) / SUM([dated_orders])", RATE),
+    "late_rate": ("Orders delivered late", "SUM([late_orders]) / SUM([dated_orders])", "p0%"),
     "days": ("Days to deliver", "SUM([delivery_days_total]) / SUM([dated_orders])", "n#,##0.0"),
     "freight_share": ("Freight as a share of item price", "SUM([freight_value]) / SUM([item_value])", "p0%"),
     "state_low": ("Orders with a 1-2 star review", "SUM([low_reviews]) / SUM([reviewed_orders])", RATE)}
 CALCULATIONS.update({
     "repeat_after_review": {"back_rate": ("Bought again within 180 days",
                                           "SUM([returned]) / SUM([buyers])", "p0.0%")},
-    "landing_pages": {"page_rate": ("Leads that signed up", "SUM([signed]) / SUM([leads])", RATE)},
+    "landing_pages": {"page_rate": ("Businesses that signed up", "SUM([signed]) / SUM([leads])", "p0%")},
     "late_handoff": {"handoff_rate": ("Seller had shipped on time",
                                       "SUM([seller_on_time]) / SUM([late_orders])", "p0%")},
     "seller_watch": {"missed_rate": ("Ship-by dates missed in 2018",
-                                     "SUM([missed]) / SUM([orders])", RATE)}})
-CALCULATIONS["growth"] = {
-    "times": ("Times as large", "SUM(IF [year] = 2018 THEN [revenue] END) / "
-              "SUM(IF [year] = 2017 THEN [revenue] END)", "n#,##0.0\u00d7"),
-    "new_share": ("From a first day of buying", "SUM(IF [year] = 2018 THEN [first_day_orders] END) / "
-                  "SUM(IF [year] = 2018 THEN [orders] END)", "p0%"),
-    "average_2018": ("Average order 2018", "SUM(IF [year] = 2018 THEN [revenue] END) / "
-                     "SUM(IF [year] = 2018 THEN [orders] END)", MONEY)}
+                                     "SUM([missed]) / SUM([orders])", "p0%")}})
+# Numbers written the way a person would say them.
+MILLIONS = 'nR$0.0"M"'
+CALCULATIONS["growth"] = {"millions": ("Revenue, millions", "SUM([revenue]) / 1000000", MILLIONS)}
+CALCULATIONS["top_categories"] = {"millions": ("Revenue, millions", "SUM([revenue]) / 1000000", MILLIONS)}
+CALCULATIONS["customer_segments"] = {"millions": ("Revenue, millions", "SUM([revenue]) / 1000000", MILLIONS)}
+CALCULATIONS["monthly_revenue"]["millions"] = ("Revenue, millions", "SUM([revenue]) / 1000000", MILLIONS)
+CALCULATIONS["repeat_summary"]["in_100"] = (
+    "Out of 100 customers", "100 * SUM([repeat_customers]) / SUM([customers])", 'n0" in 100"')
+CALCULATIONS["cohorts"]["in_1000"] = (
+    "Out of 1,000 customers", "1000 * SUM([active_customers]) / SUM([cohort_size])", "n0")
+CALCULATIONS["repeat_after_review"]["in_1000"] = (
+    "Out of 1,000 customers", "1000 * SUM([returned]) / SUM([buyers])", "n0")
+CALCULATIONS["complaints_by_group"].update({
+    "on_time_in_3": ("Out of 3 bad reviews", "3 * SUM(IF [order_group] <> 'Late' THEN [low_reviews] "
+                     "ELSE 0 END) / SUM([low_reviews])", 'n0" in 3"'),
+    "low_in_10": ("Out of 10 orders", "10 * SUM([low_reviews]) / SUM([reviewed_orders])", 'n0" in 10"'),
+    "theme_in_10": ("Out of 10 complaints", "10 * SUM([mentions]) / SUM([written_low_reviews])",
+                    'n0" in 10"')})
+CALCULATIONS["late_handoff"]["in_10"] = (
+    "Out of 10 late orders", "10 * SUM([seller_on_time]) / SUM([late_orders])", 'n0" in 10"')
+CALCULATIONS["state_performance"]["day_count"] = (
+    "Average days", "SUM([delivery_days_total]) / SUM([dated_orders])", 'n0" days"')
+CALCULATIONS["channel_funnel"]["in_10"] = (
+    "Out of 10 businesses", "10 * SUM([signed]) / SUM([leads])", 'n0" in 10"')
+# Everyday names for values that appear on charts: file -> column -> old name -> new name.
+PLAIN = {
+    "top_categories": {"category": {
+        "health beauty": "Health & beauty", "watches gifts": "Watches & gifts",
+        "bed bath table": "Bed, bath & table", "sports leisure": "Sports & leisure",
+        "computers accessories": "Computer accessories", "furniture decor": "Furniture & decor",
+        "auto": "Car accessories"}},
+    "repeat_after_review": {"review": {"1-2 stars": "After 1-2 stars", "3-5 stars": "After 3-5 stars"}},
+    "seller_watch": {"seller_group": {"Worst tenth in 2017": "Slowest sellers in 2017"}},
+    "landing_pages": {"pages": {"Pages that ranked top": "Best landing pages",
+                                "Other large pages": "Other landing pages"}}}
 # Names read better with a capital letter.
-CAPITALIZE = ("segment", "category", "channel")
-COLORS = {"asked": {"All reviews": BLUE, "After arrival": ORANGE}}
+CAPITALIZE = ("category", "channel")
+COLORS = {"segment": {"Bought once": "#b8b8b8", "Bought again": BLUE}}
 PREFIX = {"None": "none", "Sum": "sum", "Avg": "avg", "User": "usr", "Month-Trunc": "tmn"}
 
 
@@ -108,8 +136,22 @@ class Source:
         self.name, self.id = name, f"federated.{name}"
         self.frame = pd.read_csv(EXPORTS / f"{name}.csv").rename(
             columns=RENAMED.get(name, {}))
+        for column, names in PLAIN.get(name, {}).items():
+            missing = set(names) - set(self.frame[column])
+            assert not missing, f"{name}.{column} has no {missing}"
+            self.frame[column] = self.frame[column].replace(names)
+        if name == "growth":
+            self.frame["period"] = "Jan-Aug " + self.frame["year"].astype(str)
+        if name == "customer_segments":  # two groups are enough to make the point
+            again = self.frame["segment"].str.lower().str.startswith("repeat")
+            assert again.sum() == 1
+            self.frame["segment"] = again.map({True: "Bought again", False: "Bought once"})
+        if name == "cohorts":  # "2017-01" reads better as "Jan 2017"
+            months = pd.to_datetime(self.frame["first_order_month"])
+            self.months = [f"{m:%b %Y}" for m in sorted(months.unique())]
+            self.frame["first_order_month"] = months.dt.strftime("%b %Y")
         for column in set(CAPITALIZE) & set(self.frame.columns):
-            self.frame[column] = self.frame[column].str.capitalize()
+            self.frame[column] = self.frame[column].map(lambda v: v[:1].upper() + v[1:])
         self.calculations = CALCULATIONS.get(name, {})
 
     def datatype(self, column: str) -> str:
@@ -186,7 +228,7 @@ class Sheet:
     def __init__(self, name, source, title="", rows=(), cols=(), mark="Bar", color=None,
                  label=None, lod=(), tooltip=(), filters=None, shared=(), sort=None, line_at=None,
                  paint=BLUE, big=False, ranges=None, template=None, axis=None,
-                 wide=None, markers=False, order=None, all_labels=False, clean=False, clean_rows=False):
+                 wide=None, markers=False, order=None, all_labels=False, clean=False, clean_rows=False, wedge=None):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.data = SOURCES[source]
         self.filters = filters or {}
@@ -221,7 +263,7 @@ class Sheet:
         filtered = [*self.shared, *self.filters]
         fields = {*self.rows, *self.cols, *self.lod, *self.tooltip, *((c, "None") for c in filtered),
                   *(f for f, _ in self.template or ())}
-        fields |= {f for f in (self.color, self.label, self.sort and self.sort[0],
+        fields |= {f for f in (self.color, self.label, self.wedge, self.sort and self.sort[0],
                                self.sort and self.sort[1]) if f}
         needed = {f[0] for f in fields}
         if any(how == "User" for _, how in fields):  # calculations need their inputs declared
@@ -242,7 +284,7 @@ class Sheet:
         slices = f"<slices>{slices}</slices>" if slices else ""
         encodings = "".join(
             f"<{tag} column='{self.ref(field)}' />"
-            for tag, field in [("color", self.color), ("text", self.label),
+            for tag, field in [("color", self.color), ("wedge-size", self.wedge), ("text", self.label),
                                *(("text", f) for f, _ in self.template or ()),
                                *(("lod", f) for f in self.lod),
                                *(("tooltip", f) for f in self.tooltip)] if field)
@@ -357,6 +399,12 @@ def tile(name: str, source: str, field: tuple[str, str], label: str, **options) 
     return Sheet(name, source, label, mark="Text", label=field, big=True, **options)
 
 
+def dots(name: str, source: str, title: str, row: str, field: tuple[str, str], **options) -> Sheet:
+    """Labelled dots on a line: compares rates without another block of bars."""
+    return Sheet(name, source, title, rows=[(row, "None")], cols=[field], label=field, mark="Circle",
+                 all_labels=True, clean=True, **options)
+
+
 def bar(name: str, source: str, title: str, row: str, field: tuple[str, str], **options) -> Sheet:
     """Labelled horizontal bars. The labels carry the values, so the axis is hidden."""
     return Sheet(name, source, title, rows=[(row, "None")], cols=[field], label=field,
@@ -368,64 +416,72 @@ REGIONS = ["São Paulo", "Rest of Southeast", "South", "Centre-West", "Northeast
 
 SHEETS = [
     # 1. Revenue
-    tile("Growth", "growth", ("times", "User"), "Revenue, Jan-Aug 2018 compared with 2017"),
-    tile("New buyer share", "growth", ("new_share", "User"), "2018 orders from a buyer's first day"),
-    tile("Average order", "growth", ("average_2018", "User"), "Average order in 2018 (2017: R$158)"),
-    Sheet("Revenue by month", "monthly_revenue", "Monthly revenue climbed, then held near R$1M",
-          rows=[("revenue", "Sum")], cols=[MONTH], shared=("customer_state",), axis=[(MONTH, "cols", "")]),
-    bar("Top categories", "top_categories", "Health, gifts and home goods lead", "category",
-        ("revenue", "Sum"), sort=(("category", "None"), ("revenue", "Sum"), "DESC")),
+    tile("Revenue", "monthly_revenue", ("millions", "User"), "Revenue (price plus freight)",
+         shared=("customer_state",)),
+    tile("Orders delivered", "monthly_revenue", ("orders", "Sum"), "Orders delivered",
+         shared=("customer_state",)),
+    tile("Average order", "monthly_revenue", ("aov", "User"), "Average order", shared=("customer_state",)),
+    Sheet("Revenue by month", "monthly_revenue", "Revenue each month", mark="Line", markers=True,
+          rows=[("millions", "User")], cols=[MONTH], shared=("customer_state",),
+          axis=[(MONTH, "cols", ""), (("millions", "User"), "rows", "")]),
+    bar("Same months compared", "growth", "Same eight months, one year apart", "period", ("millions", "User")),
+    bar("Top categories", "top_categories", "Best-selling categories", "category",
+        ("millions", "User"), sort=(("category", "None"), ("millions", "User"), "DESC")),
     # 2. Customers
-    tile("Customers", "repeat_summary", ("customers", "Sum"), "Buyers"),
-    tile("Came back", "repeat_summary", ("repeat_customers", "Sum"), "Bought again on another day"),
-    tile("Repeat rate", "repeat_summary", ("repeat_rate", "User"), "Share who came back"),
-    Sheet("Return by month", "cohorts", "Under 1 in 100 return in any later month",
-          rows=[("active_rate", "User")], cols=[("months_since_first", "None")],
-          label=("active_rate", "User"), all_labels=True, clean_rows=True,
-          axis=[(("months_since_first", "None"), "cols", "Months after first order")]),
-    bar("Return after a review", "repeat_after_review", "A bad review goes with fewer return purchases",
-        "review", ("back_rate", "User")),
-    bar("Revenue by customer group", "customer_segments", "One-time buyers bring almost all revenue",
-        "segment", ("revenue", "Sum"), sort=(("segment", "None"), ("revenue", "Sum"), "DESC")),
+    tile("Customers", "repeat_summary", ("customers", "Sum"), "Customers"),
+    tile("Came back", "repeat_summary", ("repeat_customers", "Sum"), "Customers who bought again"),
+    tile("Repeat rate", "repeat_summary", ("in_100", "User"), "How many come back"),
+    Sheet("Return by month", "cohorts",
+          "Out of 1,000 new customers, how many bought again in each later month",
+          rows=[("first_order_month", "None")], cols=[("months_since_first", "None")], mark="Square",
+          color=("in_1000", "User"), label=("in_1000", "User"), all_labels=True,
+          order=("first_order_month", SOURCES["cohorts"].months)),
+    bar("Return after a review", "repeat_after_review", "How many of 1,000 buy again in 6 months",
+        "review", ("in_1000", "User")),
+    Sheet("Revenue by customer group", "customer_segments", "Where the revenue comes from", mark="Pie",
+          color=("segment", "None"), wedge=("millions", "User"),
+          template=[(("segment", "None"), ""), (("millions", "User"), "")], all_labels=True),
     # 3. Unhappy buyers
-    tile("Bad reviews on time", "complaints_by_group", ("on_time_share", "User"),
+    tile("Bad reviews on time", "complaints_by_group", ("on_time_in_3", "User"),
          "Bad reviews on orders that arrived on time"),
-    tile("Late bad reviews", "complaints_by_group", ("low_rate", "User"), "Late orders with a bad review",
+    tile("Late bad reviews", "complaints_by_group", ("low_in_10", "User"), "Late orders that got a bad review",
          filters={"order_group": ["Late"], "theme": ["Missing part"]}),
-    tile("Missing share", "complaints_by_group", ("theme_share", "User"),
-         "Complaints saying something is missing (2+ items)",
+    tile("Missing share", "complaints_by_group", ("theme_in_10", "User"),
+         "Multi-item complaints about a missing item",
          filters={"order_group": ["On time, 2+ items"], "theme": ["Missing part"]}),
-    bar("By kind of order", "complaints_by_group", "Late and multi-seller orders fare worst", "order_group",
-        ("low_rate", "User"), filters={"theme": ["Missing part"]}, order=("order_group", KINDS)),
-    bar("Missing by kind", "complaints_by_group", "Multi-item buyers report missing items",
+    bar("By kind of order", "complaints_by_group", "How often each order type gets a bad review",
+        "order_group", ("low_rate", "User"), filters={"theme": ["Missing part"]},
+        order=("order_group", KINDS)),
+    dots("Missing by kind", "complaints_by_group", "How often a complaint says an item is missing",
         "order_group", ("theme_share", "User"), filters={"theme": ["Missing part"]},
         order=("order_group", KINDS)),
-    bar("One item themes", "complaints_by_group", "One item: wrong or damaged goods", "theme",
+    bar("One item themes", "complaints_by_group", "What people say about one-item orders", "theme",
         ("theme_share", "User"), filters={"order_group": ["On time, one item"]},
         sort=(("theme", "None"), ("theme_share", "User"), "DESC")),
     # 4. Delivery
-    tile("Seller on time", "late_handoff", ("handoff_rate", "User"), "Late orders the seller shipped on time"),
-    tile("Days far", "state_performance", ("days", "User"), "Days to deliver: Northeast",
+    tile("Days far", "state_performance", ("day_count", "User"), "Average delivery, Northeast",
          filters={"region": ["Northeast"]}),
-    tile("Days near", "state_performance", ("days", "User"), "Days to deliver: São Paulo",
+    tile("Days near", "state_performance", ("day_count", "User"), "Average delivery, São Paulo",
          filters={"region": ["São Paulo"]}),
-    MapSheet("Late share by state", "state_performance", "Late orders are most common in the north-east",
+    tile("Seller on time", "late_handoff", ("in_10", "User"), "Late orders the seller had sent on time"),
+    MapSheet("Late share by state", "state_performance", "Where orders arrive late most often",
              color=("late_rate", "User")),
-    bar("Days by region", "state_performance", "Days to deliver rise with distance", "region",
-        ("days", "User"), order=("region", REGIONS)),
-    bar("Seller watch list", "seller_watch", "Ship-by dates missed: slow sellers stay slow",
+    dots("Days by region", "state_performance", "Average days to deliver", "region",
+        ("day_count", "User"), order=("region", REGIONS)),
+    bar("Seller watch list", "seller_watch", "Shipping deadlines missed in 2018",
         "seller_group", ("missed_rate", "User"), filters={"sellers_with": ["30+ orders a year"]}),
     # 5. Sellers
-    tile("Leads", "channel_funnel", ("leads", "Sum"), "Seller leads"),
-    tile("Signed", "channel_funnel", ("signed", "Sum"), "Signed up"),
-    tile("Sign rate", "channel_funnel", ("sign_rate", "User"), "Share who signed up"),
-    bar("Sign-up by channel", "channel_funnel", "Search leads sign up most (2018)", "channel",
-        ("sign_rate", "User"), filters={"contact_year": [2018], "channel": [c for c in channels_by_sign_up_rate()
-                                                             if c != "Unknown or blank"]},
+    tile("Leads", "channel_funnel", ("leads", "Sum"), "Businesses interested in selling"),
+    tile("Signed", "channel_funnel", ("signed", "Sum"), "Businesses that signed up"),
+    tile("Sign rate", "channel_funnel", ("in_10", "User"), "How many sign up"),
+    dots("Sign-up by channel", "channel_funnel", "Share that signed up, by how they found Olist (2018)",
+        "channel", ("sign_rate", "User"),
+        filters={"contact_year": [2018], "channel": [c for c in channels_by_sign_up_rate()
+                                                     if c != "Unknown or blank"]},
         order=("channel", channels_by_sign_up_rate())),
-    Sheet("Landing pages", "landing_pages", "Early-winning pages kept winning (Mar-May 2018)",
-          rows=[("scope", "None"), ("pages", "None")], cols=[("page_rate", "User")],
-          label=("page_rate", "User"), all_labels=True, clean=True),
+    bar("Landing pages", "landing_pages", "Share that signed up, by landing page (March-May 2018)",
+        "pages", ("page_rate", "User"), filters={"scope": ["All channels"]},
+        order=("pages", ["Best landing pages", "Other landing pages"])),
 ]
 BY_NAME = {sheet.name: sheet for sheet in SHEETS}
 
@@ -511,57 +567,56 @@ class Page:
 
 PAGES = [
     Page("1. Revenue",
-         "Sales more than doubled because many more new buyers ordered",
-         "January to August 2018 against the same months of 2017. More orders, not bigger ones.",
-         "Delivered orders. Revenue is item price plus freight paid by buyers, not Olist's income. The "
-         "state filter moves the monthly chart only.",
-         ["Growth", "New buyer share", "Average order"],
-         [("Revenue by month", 0, 32, 60, 48), ("Top categories", 62, 32, 38, 48)],
-         ("So what",
-          "Growth depends on winning new buyers all the time. Next: do those buyers come back?"),
+         "Sales grew because more new customers bought",
+         "In 2018, 97 in 100 orders came on a customer's first day of buying. The average order barely changed.",
+         "Delivered orders, January 2017 to August 2018. R$ = Brazilian reais. The state filter does not "
+         "move the two right-hand charts.",
+         ["Revenue", "Orders delivered", "Average order"],
+         [("Revenue by month", 0, 32, 42, 48), ("Same months compared", 43, 32, 25, 48),
+          ("Top categories", 69, 32, 31, 48)],
+         ("What this means",
+          "Growth depends on finding new customers all the time. Next: do they come back?"),
          [("filter", "Revenue by month", "customer_state", "checkdropdown", 80, 10.5, 20, 6)]),
     Page("2. Customers",
-         "But only 2 in 100 buyers come back",
-         "So each first order has to count.",
-         "Canceled orders excluded. Customer groups use delivered orders. The review chart counts first "
-         "orders, from the day of the review; an association, not proof of cause.",
+         "Very few customers buy a second time",
+         "So the first order has to go right.",
+         "Canceled orders excluded. The review chart shows a link, not proof that bad reviews drive "
+         "customers away.",
          ["Customers", "Came back", "Repeat rate"],
-         [("Return by month", 0, 32, 40, 48), ("Return after a review", 42, 32, 28, 48),
-          ("Revenue by customer group", 72, 32, 28, 48)],
-         ("So what",
-          "Test a recovery offer for buyers who leave a bad review. Next: what goes wrong on an order?")),
+         [("Return by month", 0, 32, 50, 49), ("Return after a review", 51, 32, 25, 49),
+          ("Revenue by customer group", 77, 32, 23, 49)],
+         ("What to do",
+          "Contact customers who leave 1-2 stars and test an offer to win them back. Next: what goes wrong?")),
     Page("3. Unhappy buyers",
-         "Orders go wrong even when they arrive on time",
-         "A bad review means 1 or 2 stars.",
-         "Complaint types come from word rules on Portuguese comments. They miss some mentions, and only "
-         "some buyers write. Associations, not proof of cause.",
+         "Most bad reviews come from orders that arrived on time",
+         "A bad review is 1 or 2 stars. A complaint is a bad review with a written comment.",
+         "Complaints were sorted by word rules on Portuguese comments, which miss some mentions.",
          ["Bad reviews on time", "Late bad reviews", "Missing share"],
          [("By kind of order", 0, 32, 33, 48), ("Missing by kind", 34, 32, 33, 48),
           ("One item themes", 68, 32, 32, 48)],
          ("What to do",
-          "Check every item is packed, tell buyers when items ship separately, and ask for the review "
-          "after delivery. Test each change first. Next: why are orders late?")),
+          "Check that every item is packed, tell buyers when items ship separately, and ask for the "
+          "review after delivery. Next: why are orders late?")),
     Page("4. Delivery",
-         "Far buyers wait longer, and most late orders left the seller on time",
-         "So the carrier's side of delivery comes first.",
-         "Delivered orders. 71% of items are sold by sellers in São Paulo state. Seller comparison: "
-         "single-seller orders, ranked on 2017, measured in 2018, 30+ orders a year.",
-         ["Seller on time", "Days far", "Days near"],
+         "Customers in northern Brazil wait twice as long as those in São Paulo",
+         "Most late orders had left the seller on time, so look at delivery routes first.",
+         "Delivered orders. Seller chart: the slowest tenth of sellers in 2017, with 30+ orders a year.",
+         ["Days far", "Days near", "Seller on time"],
          [("Late share by state", 0, 32, 38, 48), ("Days by region", 39, 32, 30, 48),
           ("Seller watch list", 70, 32, 30, 48)],
          ("What to do",
-          "Fix delivery routes first, show far buyers realistic dates, and keep a watch list of slow "
-          "sellers. Next: where do new sellers come from?"),
+          "Fix delivery routes, show distant customers realistic dates, and watch the slowest sellers. "
+          "Next: where do new sellers come from?"),
          [("color", "Late share by state", "late_rate", "", 24, 36, 13, 9)]),
     Page("5. Sellers",
-         "Search and stronger landing pages sign up more sellers",
-         "These are businesses joining Olist to sell, not shoppers.",
-         "A random sample of leads, June 2017 to May 2018. No ad spend, so no cost per seller. Rates by "
-         "channel use 2018 leads and leave out leads with no recorded channel. Landing pages were ranked on January-February, then measured.",
+         "Businesses that find Olist through search sign up most often",
+         "This page is about businesses joining Olist to sell, not shoppers.",
+         "A sample of businesses, June 2017 to May 2018. Best pages were picked on January-February. "
+         "Unrecorded channels left out.",
          ["Leads", "Signed", "Sign rate"],
-         [("Sign-up by channel", 0, 32, 48, 48), ("Landing pages", 50, 32, 50, 48)],
+         [("Sign-up by channel", 0, 32, 50, 48), ("Landing pages", 52, 32, 48, 48)],
          ("What to do",
-          "Test the winning landing pages against weak ones. Check costs, then test moving some social "
+          "Test the best landing pages against the weak ones. Check costs, then test moving some social "
           "budget to search.")),
 ]
 
