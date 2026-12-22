@@ -1,0 +1,6 @@
+segment,customers,revenue,median_spend,revenue_pct
+"older, higher spend",21178,6336340.6,207.275,41.1
+"older, lower spend",33883,2459492.96,69.73,16.0
+"recent, higher spend",14514,4389865.24,204.405,28.5
+"recent, lower spend",21768,1587779.91,69.735,10.3
+repeat buyer,2015,646295.04,238.55,4.2

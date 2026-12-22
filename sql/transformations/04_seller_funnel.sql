@@ -42,3 +42,6 @@ SELECT channel, contact_quarter,
 FROM analytics.fct_seller_leads
 GROUP BY channel, contact_quarter;
 ALTER TABLE analytics.mart_channel_funnel ADD PRIMARY KEY (channel, contact_quarter);
+
+-- Collect statistics now, so queries run right after a rebuild get sensible plans.
+ANALYZE;

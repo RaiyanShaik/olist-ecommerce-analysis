@@ -1,0 +1,23 @@
+Spend per customer (R$): mean 165.17, median 107.78, 75th 182.51, 90th 317.99, 99th 1097.06, max 13664.08; skew 9.2
+
+Rule-based groups
+                      customers     revenue  median_spend  revenue_pct
+segment                                                               
+older, higher spend       21178  6336340.60        207.28         41.1
+older, lower spend        33883  2459492.96         69.73         16.0
+recent, higher spend      14514  4389865.24        204.40         28.5
+recent, lower spend       21768  1587779.91         69.74         10.3
+repeat buyer               2015   646295.04        238.55          4.2
+
+k-means silhouette by number of groups: 2: 0.752, 3: 0.412, 4: 0.392, 5: 0.352, 6: 0.350
+Best k = 2
+         customers  median_recency_days  repeat_pct  median_spend
+cluster                                                          
+0            91343                219.0         0.0        106.17
+1             2015                166.0       100.0        238.55
+Agreement with the rules (adjusted Rand, 0 = chance, 1 = identical): 0.031
+
+All reviewed orders (n=95,824): Spearman rho -0.176; Kruskal-Wallis H 10,348, p < 0.001, epsilon-squared 0.108
+Surveys sent after arrival only (n=90,848): Spearman rho -0.065; Kruskal-Wallis H 855, p < 0.001, epsilon-squared 0.009
+
+Highest monthly return rate in any group of 500+: 0.72%

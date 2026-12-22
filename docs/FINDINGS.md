@@ -12,6 +12,19 @@ All are observed associations, not proof of cause. Numbers: [results/sql_results
 6. **Late deliveries bunch in three months.** November 2017 and February and March 2018 hold 48.3% of late orders and 21.6% of all orders.
 7. **Rio de Janeiro is late more often than São Paulo** (12.1% vs 4.5%), but much of that gap comes from those three months: without them it is 6.6% vs 3.6%.
 
+## What unhappy buyers write (2026-12-22)
+
+Numbers: [results/complaints.txt](results/complaints.txt), [results/eda.txt](results/eda.txt). Theme shares are of written 1-2 star reviews and are undercounts.
+
+8. **Orders with two or more items: the main complaint is that something is missing.** 61% of written low reviews on on-time orders, against 7% for one-item orders.
+9. **This explains most of the several-seller gap.** Comparing on-time orders with 2+ items, several sellers get 25.9 more low reviews per 100 than one seller; 21.2 of those mention missing or unreceived items, and only 0.3 is about anything else (the rest have no comment). Holds in 2017 and 2018.
+   - *Do:* mark an order delivered only when every parcel has arrived, and tell buyers when items ship separately. Test it first.
+   - *Worth:* at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, sit on on-time multi-item orders with this complaint.
+10. **One-item orders complain about different things:** wrong or not as shown (22%), damaged or poor quality (20%).
+11. **Black Friday 2017 first-time buyers may return less:** within 270 days 1.56% vs 2.65% (interval of the gap -1.63 to -0.40). Not clear at 90 or 180 days. **One event, and the window was chosen after seeing three: an idea to test.**
+12. **Ask for reviews after delivery.** Among surveys sent after arrival, delay explains far less of the score (epsilon-squared 0.009 vs 0.108). This measures satisfaction more fairly; it does not improve delivery.
+13. **k-means adds nothing to simple customer groups:** its best answer just separates repeat from one-time buyers. Use the rule-based groups.
+
 ## Not supported
 
 | Idea | Result |

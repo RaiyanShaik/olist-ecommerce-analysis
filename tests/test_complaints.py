@@ -1,0 +1,47 @@
+"""Theme rules (artificial example sentences, used only here), their accuracy on the
+hand-labelled real comments, and the exported counts."""
+
+import pandas as pd
+import pytest
+
+from complaint_themes import THEMES, themes
+from config import ROOT, get_engine
+
+EXAMPLES = pd.read_csv(ROOT / "tests/fixtures/complaint_examples.csv").fillna("")
+
+
+@pytest.mark.parametrize("comment,expected", list(EXAMPLES.itertuples(index=False)))
+def test_rules_on_examples(comment, expected):
+    assert themes(comment) == set(filter(None, expected.split(";")))
+
+
+@pytest.fixture(scope="module")
+def engine():
+    connection = get_engine()
+    yield connection
+    connection.dispose()
+
+
+def test_rules_keep_their_checked_accuracy(engine):
+    labels = pd.read_csv(ROOT / "docs/results/complaint_check_labels.csv").fillna("")
+    comments = pd.read_sql("SELECT review_id, order_id, review_comment_message AS comment "
+                           "FROM raw.order_reviews", engine)
+    checked = labels.merge(comments, on=["review_id", "order_id"], validate="one_to_one")
+    assert len(checked) == 100
+    found = checked["comment"].map(themes)
+    truth = checked["themes"].map(lambda t: set(filter(None, t.split(";"))))
+    for theme in THEMES:
+        said = found.map(lambda s: theme in s)
+        real = truth.map(lambda s: theme in s)
+        assert (said & real).sum() / said.sum() >= 0.80, theme
+        assert (said & real).sum() / real.sum() >= 0.60, theme
+
+
+def test_exported_counts_match_the_database(engine):
+    exported = pd.read_csv(ROOT / "tableau/exports/order_groups.csv")
+    expected = pd.read_sql(
+        "SELECT COUNT(review_score) AS reviewed, "
+        "COUNT(*) FILTER (WHERE review_score <= 2) AS low FROM analytics.fct_orders "
+        "WHERE is_delivered AND days_late IS NOT NULL", engine).iloc[0]
+    assert exported["reviewed_orders"].sum() == expected["reviewed"]
+    assert exported["low_reviews"].sum() == expected["low"]

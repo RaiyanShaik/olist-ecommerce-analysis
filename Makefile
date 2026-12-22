@@ -12,7 +12,7 @@ db-up: .env
 
 # Runs SQL files inside the database container, so psql is not needed on the host.
 PSQL = docker compose exec -T db sh -c 'psql -X -q -v ON_ERROR_STOP=1 -P pager=off -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
-PYTHON = PYTHONPATH=python .venv/bin/python
+PYTHON = PYTHONPATH=python:python/features .venv/bin/python
 
 load:
 	$(PYTHON) python/ingestion/load_raw.py
@@ -27,12 +27,18 @@ analyze:
 	cat sql/analysis/*.sql | $(PSQL) > docs/results/sql_results.txt
 	@echo "Saved docs/results/sql_results.txt"
 	$(PYTHON) python/analysis/intervals.py > docs/results/intervals.txt
+	$(PYTHON) python/analysis/complaints.py > /dev/null
+	$(PYTHON) python/analysis/olist_eda.py > /dev/null
 
 test:
 	.venv/bin/pytest -q
 
-# Not built yet: these fail on purpose until each step exists.
-model export:
-	@echo "make $@: not implemented yet" && exit 1
+# Counts for the Tableau dashboards.
+export:
+	$(PYTHON) python/analysis/export_tableau.py
 
-all: setup db-up load transform validate analyze test
+# No model in this project.
+model:
+	@echo "Study 1 has no predictive model (PRD section 9)"
+
+all: setup db-up load transform validate analyze export test

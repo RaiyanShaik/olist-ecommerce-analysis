@@ -1,6 +1,6 @@
 # E-commerce Customer and Funnel Analysis
 
-**Status:** Study 1 data pipeline and SQL analyses are built. Python analyses, dashboards and case study are next. Study 2 has not started.
+**Status:** Study 1 data pipeline and SQL analyses are built. Python analyses are built; dashboards and case study are next. Study 2 has not started.
 
 Two separate studies of two different companies. Their customers and results are never combined.
 
@@ -14,7 +14,7 @@ Two separate studies of two different companies. Their customers and results are
 ```bash
 cp .env.example .env   # then set a local password
 make setup db-up
-make load transform validate analyze test
+make load transform validate analyze export test
 ```
 
 Download the data first: [data/README.md](data/README.md). Results land in [docs/results/](docs/results/).

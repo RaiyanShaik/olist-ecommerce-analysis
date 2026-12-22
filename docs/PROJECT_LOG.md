@@ -32,3 +32,10 @@
 - Agrees with ours: about 2% repeat; 62% vs 9% low reviews for late orders; most late reviews precede arrival; late first order shows no clear effect on return.
 - Owner decision: build on the topic with our own tests and analysis; nothing of theirs is copied and no project credit is added. To test: missing-item complaints and the several-sellers gap; whether Black Friday buyers return less; review requests after delivery; size of each action; seller activation.
 - Not copied: forecasting, lifetime value and repeat-purchase models.
+
+## Day 6: 2026-12-22, Olist Python analyses
+- **Built** (branch `feat/olist-python`): complaint theme rules with a hand-labelled check, missing-item and Black Friday tests, revenue, customer groups vs k-means, cohort heatmap, delay vs score, dashboard export files and the Delivery and Satisfaction page spec (`tableau/README.md`).
+- **Theme accuracy** on 100 unseen comments: precision 80-100%, recall 60-84%. Rules were widened once after a first check of 120 comments, so that set is not used for the figures.
+- **Findings:** 8-13 in FINDINGS.md. Rejected: k-means groups as more useful than rules.
+- **Left for later:** why one-item orders arrive wrong or damaged, by category and seller.
+- **Next, Day 7:** Olist workbook (4 pages), case study, README; owner publishes.

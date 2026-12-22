@@ -24,6 +24,9 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 14 | A few people ordered from more than one state (39 IDs) | Latest state is used | Handled |
 | 15 | Geolocation file not loaded | No distance analysis | Open |
 | 29 | Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders) | State and delay comparisons partly reflect those months; check with and without them | Open |
+| 31 | Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions | Shares are undercounts | Open |
+| 32 | The hand-checked comments were labelled by one reader (the AI assistant), not by a second person | Accuracy figures are not independently verified | Open |
+| 33 | An order marked delivered has one date, though parcels may arrive separately | "Missing item" may mean still in transit | Open |
 
 ## Seller marketing funnel (added to the study 2026-12-21)
 

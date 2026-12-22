@@ -1,0 +1,29 @@
+Share (%) of written 1-2 star reviews mentioning each theme. A review can have several.
+                             1 on time, one item  2 on time, one seller, 2+ items  3 on time, several sellers  4 late     all
+missing_part                                 7.2                             61.0                        61.8     5.6    17.9
+not_received                                11.9                              8.4                        23.3    56.6    25.3
+wrong_or_not_as_shown                       22.0                             11.2                         8.0     2.2    13.7
+damaged_or_poor_quality                     20.0                              5.8                         3.4     1.8    11.5
+slow_or_late                                 5.5                              2.1                         0.8    15.8     7.8
+no_help_or_refund                            9.4                              8.5                         5.8    12.4    10.0
+unsorted                                    36.8                             17.3                        10.3    23.1    28.3
+written low reviews (count)               4567.0                           1423.0                       497.0  2747.0  9234.0
+
+On-time orders with 2+ items: 1,249 with several sellers, 7,787 with one. Rates per 100 orders.
+  any 1-2 star review: several 46.9, one 21.0, gap 25.9; odds ratio at equal item count 3.34 (95% interval 2.95 to 3.78)
+  1-2 stars mentioning missing or unreceived items: several 33.9, one 12.7, gap 21.2; odds ratio at equal item count 3.54 (95% interval 3.09 to 4.05)
+  1-2 stars with a comment about something else: several 5.9, one 5.6, gap 0.3; odds ratio at equal item count 1.07 (95% interval 0.83 to 1.37)
+  1-2 stars with no comment: several 7.1, one 2.7, gap 4.4; odds ratio at equal item count 2.74 (95% interval 2.12 to 3.53)
+
+Insight review: each year on its own.
+  2017: low reviews 42.4 vs 19.8 per 100; of which missing or unreceived 31.0 vs 12.1
+  2018: low reviews 49.6 vs 22.1 per 100; of which missing or unreceived 35.4 vs 13.2
+  What it is worth: 1,411 low reviews on on-time orders with 2+ items mention missing or unreceived items, 11.5% of all 12,272 low reviews on delivered orders. That is a lower bound: low reviews without a comment are not counted.
+
+First-time buyers: Black Friday weekend 2017 vs other first-time buyers, September to December 2017.
+  within 90 days: 1.01% of 1,989 vs 1.38% of 19,107; difference -0.37 points (95% interval -0.77 to +0.19), p = 0.171
+  within 180 days: 1.41% of 1,989 vs 1.98% of 19,107; difference -0.58 points (95% interval -1.06 to +0.07), p = 0.076
+  within 270 days: 1.56% of 1,989 vs 2.65% of 14,135; difference -1.09 points (95% interval -1.63 to -0.40), p = 0.004
+  270 days, first order on time: 1.57% of 1,594 vs 2.71% of 12,956 (95% interval of the difference -1.72 to -0.36)
+  270 days, compared with all other 2017 first-time buyers: 1.56% of 1,989 vs 2.71% of 36,068 (95% interval of the difference -1.65 to -0.49)
+  first order late: Black Friday 18.1%, others 6.7%

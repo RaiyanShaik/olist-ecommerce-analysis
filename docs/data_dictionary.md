@@ -27,6 +27,10 @@ Schemas: `raw` (source files as text, plus `source_row_number` and `loaded_at`),
 | `fct_seller_leads` | seller lead | contact quarter, channel, signed, seller, delivered orders, revenue, `sold_within_90d` (empty if signed under 90 days before the data ends) |
 | `mart_channel_funnel` | channel and contact quarter | leads, signed, sold, sold within 90 days, revenue |
 
+## Complaint themes
+
+Rules: `python/features/complaint_themes.py`. `missing_part`, `not_received`, `wrong_or_not_as_shown`, `damaged_or_poor_quality`, `slow_or_late`, `no_help_or_refund`; `unsorted` matched none. Checked on 100 hand-labelled comments (`results/complaint_check_labels.csv`, IDs and labels only).
+
 ## Known traps
 
 - 547 review rows belong to orders that already have one; `fct_orders` keeps the latest answer.

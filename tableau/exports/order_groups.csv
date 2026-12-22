@@ -1,0 +1,13 @@
+year,order_group,reviewed_orders,low_reviews,written_low_reviews,missing_part,not_received,wrong_or_not_as_shown,damaged_or_poor_quality,slow_or_late,no_help_or_refund,unsorted
+2016,late,3,2,2,0,2,0,0,0,0,0
+2016,"on time, one item",233,33,30,3,3,5,6,4,2,11
+2016,"on time, one seller, 2+ items",25,7,6,2,2,1,0,0,2,1
+2016,"on time, several sellers",3,2,2,2,0,0,0,0,0,0
+2017,late,2384,1467,1009,64,587,21,21,143,124,220
+2017,"on time, one item",36616,2831,2089,155,263,413,426,117,193,787
+2017,"on time, one seller, 2+ items",3631,718,617,380,60,68,41,11,47,94
+2017,"on time, several sellers",467,198,167,108,37,16,6,1,8,16
+2018,late,3994,2514,1736,90,965,40,28,291,217,415
+2018,"on time, one item",43558,3203,2448,169,279,589,482,130,236,883
+2018,"on time, one seller, 2+ items",4131,911,800,486,58,91,41,19,72,151
+2018,"on time, several sellers",779,386,328,197,79,24,11,3,21,35
