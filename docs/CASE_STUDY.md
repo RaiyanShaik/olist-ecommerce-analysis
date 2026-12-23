@@ -1,12 +1,15 @@
-# Case study: what goes wrong on an Olist order?
+# Case study: Olist's customers and sellers
 
 ## In short
 
 Only 2.17% of buyers bought again. Late orders get far more low reviews, yet most low reviews are on orders that arrived on time (67% on delivered orders; 57% if orders with no recorded delivery are counted). On multi-item orders, buyers most often report that something is missing. Check packing, tell buyers about separate parcels, ask for reviews after delivery, and test each change.
 
+On the seller side, paid and organic search sign up leads at about the same rate (14.8% and 14.7% in 2018), against 7.7% for other known channels together.
+
 ## The business question
 
-Which customer and delivery problems should Olist focus on first to increase repeat purchases? A second question uses the seller leads: which channels bring sellers who actually sell?
+- **Customers:** which customer and delivery problems should Olist focus on first to increase repeat purchases?
+- **Sellers:** which channels bring sellers who actually sell: paid search, organic search or others?
 
 The data answers the first only in part. It shows where reviews go wrong, but not that fixing it would bring buyers back.
 
@@ -73,7 +76,7 @@ Shares are of 9,234 written low reviews. "None of the six" means the rules found
 
 ### 5. Search leads sign up most often
 
-In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, against 6.3% for social and 4.0% for email. The search and social gap holds in both quarters. Paid search sellers were also selling within 90 days more often than organic ones (54% against 39%), but there was no gap at 30 days, so this is only a lead to test. Of 842 signed sellers, 376 have a delivered order; late signers had little time to sell.
+In 2018, 14.8% of paid search and 14.7% of organic search leads signed up, against 6.3% for social and 4.0% for email. Other known channels together signed up 7.7%, a mix that includes direct traffic at 14.2%. The search and social gap holds in both quarters. Paid search sellers were also selling within 90 days more often than organic ones (54% against 39%), but there was no gap at 30 days, so this is only a lead to test. Of 842 signed sellers, 376 have a delivered order; late signers had little time to sell.
 
 ### 6. Buyers far from São Paulo pay more and wait longer
 
@@ -159,7 +162,7 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 - Sellers signed late had little time to sell. *Compare equal selling windows.*
 - Some channels have very few signed sellers. *Don't rank small groups.*
 - A tenth of signed sellers bring 78.5% of their revenue. *Don't compare channels by revenue.*
-- Funnel sellers bring 4.9% of delivered revenue in the orders data. *Says little about Olist's sellers as a whole.*
+- Sellers from these leads bring 4.9% of delivered revenue in the orders data. *Says little about Olist's sellers as a whole.*
 - Channel is how the lead was recorded, not proof of what persuaded them. *No credit assigned across several touchpoints.*
 - `declared_monthly_revenue` is filled for 45 of 842 deals, and one entry is 80.9% of the total. *It is not sales; never use it as revenue.*
 

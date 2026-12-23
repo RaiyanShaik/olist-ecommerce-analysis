@@ -1,10 +1,10 @@
 # Limitations register
 
-The running list of what this project can't show. **Check it before writing any finding or recommendation.** Add to it as limits appear. When the case study is finished, every limit still **Open** goes into the README and case study on GitHub.
+The running list of what this project can't show. **Check it before writing any finding or recommendation.** Add to it as limits appear. When the case study is finished, every limit still **Open** goes into the case study, and the main ones into the README.
 
 Status: **Open** (still applies), **Handled** (the analysis works around it), **Closed** (no longer applies; say why).
 
-## Study 1: Olist customers and orders
+## Customers and orders
 
 | # | Limitation | What it means | Status |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 33 | An order marked delivered has one date, though parcels may arrive separately | "Missing item" may mean still in transit | Open |
 | 34 | No population figures | Places can't be compared on purchases per person | Open |
 
-## Seller marketing funnel (added to the study 2026-12-21)
+## Seller leads
 
 | # | Limitation | What it means | Status |
 |---|---|---|---|
@@ -41,14 +41,6 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 21 | Sellers signed late had little time to sell | Compare equal selling windows | Open |
 | 22 | Some channels have very few signed sellers | Don't rank small groups | Open |
 | 26 | A tenth of signed sellers bring 78.5% of their revenue | Don't compare channels by revenue | Open |
-| 27 | Funnel sellers bring 4.9% of delivered revenue in the orders data | Says little about Olist's sellers as a whole | Open |
+| 27 | Sellers from these leads bring 4.9% of delivered revenue in the orders data | Says little about Olist's sellers as a whole | Open |
 | 28 | Channel is how the lead was recorded, not proof of what persuaded them | No credit assigned across several touchpoints | Open |
 | 30 | `declared_monthly_revenue` is filled for 45 of 842 deals, and one entry is 80.9% of the total | It is not sales; never use it as revenue | Open |
-
-## Study 2: GA4 website funnel (expected, to confirm on Day 8)
-
-| # | Limitation | What it means | Status |
-|---|---|---|---|
-| 23 | Google hides some values and warns of limited consistency | Tracking faults and hidden values may look alike | Open |
-| 24 | Three months including the holidays | No yearly claims | Open |
-| 25 | A funnel shows where people leave, not why | Fixes need an A/B test | Open |

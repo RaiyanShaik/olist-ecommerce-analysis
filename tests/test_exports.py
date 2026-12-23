@@ -60,3 +60,15 @@ def test_share_of_items_shipped_from_sao_paulo(engine):
     share = pd.read_sql("SELECT 100.0 * AVG((i.seller_state = 'SP')::INT) FROM analytics.fct_order_items AS i "
                         "JOIN analytics.fct_orders AS o USING (order_id) WHERE o.is_delivered", engine).iloc[0, 0]
     assert round(float(share)) == SHIPPED_FROM_SP
+
+
+def test_readme_seller_table_matches_the_export():
+    frame = pd.read_csv(EXPORTS / "channel_funnel.csv")
+    side = frame["channel"].map({"paid search": "**Paid search**", "organic search": "**Organic search**",
+                                 "unknown or blank": "Unknown or blank"}).fillna("**Other known channels**")
+    year = frame[frame["contact_year"] == 2018].groupby(side)[["leads", "signed"]].sum()
+    sold = frame.groupby(side)[["sold_within_90d", "signed_with_90d"]].sum()
+    readme = (ROOT / "README.md").read_text()
+    for name, row in year.iterrows():
+        in_90 = 100 * sold.loc[name, "sold_within_90d"] / sold.loc[name, "signed_with_90d"]
+        assert f"| {name} | {row.leads:,.0f} | {100 * row.signed / row.leads:.1f}% | {in_90:.0f}% |" in readme, name

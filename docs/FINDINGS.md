@@ -51,7 +51,7 @@ Numbers and pass marks: [results/deeper.txt](results/deeper.txt). Pass marks wer
 | One best moment to win customers back | Returns are spread out: of those back within a year, 151 of 730 within 30 days, 296 within 90 |
 | Installments raise order size | Larger orders plausibly lead people to choose installments; cannot be separated |
 
-## Seller funnel: which channels bring sellers who sell?
+## Seller channels: which bring sellers who sell?
 
 | Finding | Evidence | How far to trust it |
 |---|---|---|
