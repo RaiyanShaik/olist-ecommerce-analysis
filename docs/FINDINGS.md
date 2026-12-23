@@ -46,7 +46,7 @@ Numbers and pass marks: [results/deeper.txt](results/deeper.txt). Pass marks wer
 
 | Idea | Result |
 |---|---|
-| Late first delivery reduces return purchases | 1.60% vs 2.03% within 180 days; interval -0.80 to +0.03 points. Inconclusive, and small even if real (about 16 of 3,819 late customers) |
+| Late first delivery reduces return purchases | 1.60% vs 2.03% within 180 days; interval -0.80 to +0.03 points. Borderline (p = 0.066), so neither shown nor ruled out, and small even if real (about 16 of 3,819 late customers) |
 | Target repeat buyers by first category | All large categories return at 1-3%, and the order changes between years |
 | One best moment to win customers back | Returns are spread out: of those back within a year, 151 of 730 within 30 days, 296 within 90 |
 | Installments raise order size | Larger orders plausibly lead people to choose installments; cannot be separated |

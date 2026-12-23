@@ -25,9 +25,10 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 15 | Geolocation file not loaded | No distance analysis; location is compared by state and region only | Open |
 | 29 | Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders) | State and delay comparisons partly reflect those months; check with and without them | Open |
 | 31 | Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions | Shares are undercounts | Open |
-| 32 | The hand-checked comments were labelled by one reader (the AI assistant), not by a second person | Accuracy figures are not independently verified | Open |
+| 32 | The 100 comments used to check the rules were labelled by the AI assistant, and no person has checked them | Accuracy figures are not independently verified | Open |
 | 33 | An order marked delivered has one date, though parcels may arrive separately | "Missing item" may mean still in transit | Open |
 | 34 | No population figures | Places can't be compared on purchases per person | Open |
+| 35 | Late first orders and repeat buying: the result is borderline (1.60% against 2.03%, p = 0.066) | A link is neither shown nor ruled out | Open |
 
 ## Seller leads
 

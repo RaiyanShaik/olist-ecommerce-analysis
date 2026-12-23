@@ -124,7 +124,7 @@ Each finding had a pass mark written into [deeper_tests.py](../python/analysis/d
 
 ## What did not hold up
 
-- **Late first orders reduce return visits.** 1.60% against 2.03% within 180 days; the interval includes no difference.
+- **Late first orders reduce return visits.** 1.60% against 2.03% within 180 days. This is borderline (p = 0.066), so a link is neither shown nor ruled out.
 - **Target repeat buyers by first category.** All large categories return at 1-3%, and the order changes between years.
 - **One best moment to win buyers back.** Returns are spread across the year.
 - **Installments raise order size.** Large orders may simply lead people to pay in installments.
@@ -147,10 +147,10 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 - Geolocation file not loaded. *No distance analysis.*
 - Late deliveries bunch in November 2017 and February-March 2018 (48% of late orders). *State and delay comparisons partly reflect those months; check with and without them.*
 - Complaint themes come from word rules: right 80-100% of the time, but they catch only 60-84% of mentions. *Shares are undercounts.*
-- The hand-checked comments were labelled by one reader (the AI assistant), not by a second person. *Accuracy figures are not independently verified.*
+- The 100 comments used to check the rules were labelled by the AI assistant, and no person has checked them. *Accuracy figures are not independently verified.*
 - An order marked delivered has one date, though parcels may arrive separately. *"Missing item" may mean still in transit.*
-
 - No population figures, so places can't be compared on purchases per person. *Don't call a state under-served on order counts alone.*
+- Late first orders and repeat buying: the result is borderline (1.60% against 2.03%, p = 0.066). *A link is neither shown nor ruled out.*
 
 ### Seller leads
 
