@@ -1,7 +1,7 @@
 """Sort Portuguese complaint comments into themes with plain, readable rules.
 
 A comment can have several themes. A comment that matches none is left unsorted and counted.
-Rules were written from a 90-comment sample and checked on a separate sample of 100 hand-labelled comments
+Rules were written from a 90-comment sample and checked on a separate sample of 100 comments labelled by the AI assistant
 (docs/results/complaint_check_labels.csv).
 """
 

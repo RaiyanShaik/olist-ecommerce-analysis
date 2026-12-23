@@ -1,5 +1,5 @@
 """Theme rules (artificial example sentences, used only here), their accuracy on the
-hand-labelled real comments, and the exported counts."""
+real comments labelled by the AI assistant, and the exported counts."""
 
 import pandas as pd
 import pytest

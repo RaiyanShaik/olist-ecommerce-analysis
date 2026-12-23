@@ -64,7 +64,7 @@ def test_page_5_claims():
     assert (sold["paid search"], sold["organic search"]) == (54, 39)
     pages = load("landing_pages").query("scope == 'All channels'").set_index("pages")
     rates = pages["signed"] / pages["leads"]
-    assert (100 * rates).round(1).to_dict() == {"Pages that ranked top": 21.2, "Other large pages": 6.6}
+    assert (100 * rates).round(1).to_dict() == {"Pages that ranked top": 21.1, "Other large pages": 7.9}
 
 
 def test_charts_fit_their_page():

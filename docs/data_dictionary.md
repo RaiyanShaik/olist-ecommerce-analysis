@@ -29,7 +29,7 @@ Schemas: `raw` (source files as text, plus `source_row_number` and `loaded_at`),
 
 ## Complaint themes
 
-Rules: `python/features/complaint_themes.py`. `missing_part`, `not_received`, `wrong_or_not_as_shown`, `damaged_or_poor_quality`, `slow_or_late`, `no_help_or_refund`; `unsorted` matched none. Checked on 100 hand-labelled comments (`results/complaint_check_labels.csv`, IDs and labels only).
+Rules: `python/features/complaint_themes.py`. `missing_part`, `not_received`, `wrong_or_not_as_shown`, `damaged_or_poor_quality`, `slow_or_late`, `no_help_or_refund`; `unsorted` matched none. Checked on 100 comments labelled by the AI assistant (`results/complaint_check_labels.csv`, IDs and labels only).
 
 ## Known traps
 
@@ -37,7 +37,7 @@ Rules: `python/features/complaint_themes.py`. `missing_part`, `not_received`, `w
 - 547 review rows belong to orders that already have one; `fct_orders` keeps the latest answer.
 - 303 orders where payments differ from price plus freight by more than 1 cent. Both are kept.
 - An order with two categories counts once in each category.
-- 7,992 review surveys were sent before the parcel arrived.
+- 5,127 review surveys were sent before the parcel arrived, and 2,865 belong to orders with no recorded delivery (all review rows).
 - One review and one delivery date cover the whole order, even with several sellers.
 - Data ends in August 2018; September and October 2018 hold 20 orders.
 - 610 products have no category (`unknown`); two categories have no English translation.

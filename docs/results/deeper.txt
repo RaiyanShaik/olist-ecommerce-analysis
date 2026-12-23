@@ -6,9 +6,9 @@ A. Bought again within 180 days after leaving the review
   all: 1-2 star 1.38% of 6148, 3-5 star 1.79% of 44644
   adjusted odds ratio 0.76 (95% interval 0.60 to 0.97)
 B. Landing pages, 2018 seller leads
-  10 pages with 100+ leads, 3604 leads; ranked on Jan-Feb
-  Mar-May, all channels: top pages 21.2% of 1252, others 6.6% of 895; odds ratio 2.60 (1.77 to 3.82)
-  Mar-May, organic search: top pages 22.8% of 456, others 10.1% of 178; odds ratio 2.63 (1.54 to 4.48)
+  10 pages with 100+ leads; 9 had leads in Jan-Feb and were ranked, top 4 against the other 5
+  Mar-May, all channels: top pages 21.1% of 1262, others 7.9% of 407; odds ratio 2.67 (1.76 to 4.05)
+  Mar-May, organic search: top pages 22.8% of 456, others 10.1% of 169; odds ratio 2.64 (1.53 to 4.56)
 C. Late orders that the seller handed to the carrier on time
   all: 72.3% of 6530
   without peak months: 67.3% of 3372
@@ -20,6 +20,9 @@ C. Late orders that the seller handed to the carrier on time
   Rest of Southeast: 75.9% of 2228
   South: 75.1% of 815
   São Paulo: 59.1% of 1816
+  arrived late, all: 21.1% when the seller missed the ship-by date, 5.4% when it was met
+  arrived late, 2017: 19.6% when the seller missed the ship-by date, 4.2% when it was met
+  arrived late, 2018: 22.4% when the seller missed the ship-by date, 6.4% when it was met
 D. Sellers in the 2017 worst tenth for missed ship-by dates, seen again in 2018
   20+ orders each year: 266 sellers, worst 27 missed 21.6% in 2018, others 6.3%, p = 0.0002
   30+ orders each year: 172 sellers, worst 17 missed 21.3% in 2018, others 6.4%, p = 0.0002

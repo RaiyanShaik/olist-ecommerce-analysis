@@ -35,4 +35,4 @@ The word rules found no match. **It does not mean the buyer had no complaint.** 
 
 Because of the last group, every theme share is an undercount.
 
-Shares are for delivered orders and are undercounts: on 100 hand-labelled comments the rules were right 80-100% of the time but caught only 60-84% of mentions.
+Shares are for delivered orders and are undercounts: on 100 comments labelled by the AI assistant the rules were right 80-100% of the time but caught only 60-84% of mentions.

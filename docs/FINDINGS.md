@@ -20,7 +20,7 @@ Numbers: [results/complaints.txt](results/complaints.txt), [results/eda.txt](res
 9. **Orders with two or more items: the main complaint is that something is missing.** 61% of written low reviews on on-time orders, against 7% for one-item orders.
 10. **This explains most of the several-seller gap.** Comparing on-time orders with 2+ items, several sellers get 25.9 more low reviews per 100 than one seller; 21.2 of those mention missing or unreceived items, and only 0.3 is about anything else (the rest have no comment). Holds in 2017 and 2018.
    - *Do:* check that every unit is packed (one-seller orders have this complaint too: 61%), tell buyers when items ship separately, and mark an order delivered only when every parcel has arrived. Test first: the data does not show which of these is the cause.
-   - *At stake:* at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on-time multi-item orders with this complaint. A fix would not necessarily remove all of them.
+   - *At stake:* at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on-time multi-item orders that say something is missing (1,175) or not received (236). A fix would not necessarily remove all of them.
 11. **One-item orders complain about different things:** wrong or not as shown (22%), damaged or poor quality (20%).
 12. **Black Friday 2017 first-time buyers may return less:** within 270 days 1.56% vs 2.65% (interval of the gap -1.63 to -0.40). Not clear at 90 or 180 days. **One event, and the window was chosen after seeing three: an idea to test.**
 13. **Ask for reviews after delivery.** Among surveys sent after arrival, delay explains far less of the score (epsilon-squared 0.009 vs 0.108). This measures satisfaction more fairly; it does not improve delivery.
@@ -38,8 +38,8 @@ Numbers: query S12 in [results/sql_results.txt](results/sql_results.txt).
 Numbers and pass marks: [results/deeper.txt](results/deeper.txt). Pass marks were set after a first exploration, so these are not blind tests.
 
 17. **1-2 star first orders are followed by less return buying:** 1.38% vs 1.79% within 180 days of the review; adjusted odds ratio 0.76 (0.60 to 0.97).
-18. **Some seller landing pages keep signing up more:** ranked on Jan-Feb 2018, then 21.2% vs 6.6% in Mar-May.
-19. **Sellers had shipped 72.3% of late orders on time.**
+18. **Some seller landing pages keep signing up more:** ranked on Jan-Feb 2018, then 21.1% vs 7.9% in Mar-May (nine pages with leads in both periods; corrected 2026-12-22).
+19. **Sellers had shipped 72.3% of late orders on time.** Most orders leave on time, so read it with the risk: 21.1% of orders arrived late when the seller missed the ship-by date, 5.4% when it was met.
 20. **Slow sellers stay slow:** 2017 worst tenth 21.3% vs 6.4% missed ship-by dates in 2018 (30+ orders a year).
 
 ## Not supported

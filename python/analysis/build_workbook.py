@@ -917,7 +917,7 @@ PAGES = [
           "1. Check that every unit is packed, and tell buyers when items ship separately.\n"
           "2. Ask for the review after the parcel arrives.\n"
           "3. Test both first: the data does not show which change would help.\n"
-          "At stake: at least 1,411 bad reviews (11.5% of all)."),
+          "At stake: 1,411+ bad reviews (11.5%) about missing or unreceived items."),
          [("filter", "By kind of order", "year", "radiolist", 90, 0, 10, 13)],
          rules=(17.8, 35.3, 63), untitled=("Complaint themes",),
          notes=[("What unhappy buyers write (share of written 1-2 star reviews)", 12, INK, 0, 36, 48, 4),
@@ -926,7 +926,8 @@ PAGES = [
     Page("4. Shipping",
          "Customers in northern Brazil wait twice as long as those in São Paulo",
          "Most late orders left the seller on time, so investigate delivery routes first.",
-         "Delivered orders. Seller chart: 2018 results for the slowest tenth of sellers in 2017, with 30+ orders a year. "
+         "Delivered orders. When the seller missed the ship-by date, 21% of orders arrived late, against 5% when it was met. "
+         "Seller chart: 2018 results for the slowest tenth of sellers in 2017, with 30+ orders a year. "
          "Acre, Amapá and Roraima have under 100 orders each.",
          ["Seller on time", "Days far", "Days near"],
          [("Days by state", 0, 33.5, 34, 41), ("Who was late", 35, 33.5, 30, 47),
@@ -939,7 +940,7 @@ PAGES = [
          "Search and stronger landing pages bring the most sellers",
          "This page is about businesses joining Olist to sell, not shoppers.",
          "Lead = a business interested in selling. A random sample of leads; no ad spend, so no cost per seller. Landing "
-         "pages: the 10 with 100+ leads, ranked on January-February, then measured in March-May.",
+         "pages: the 9 with 100+ leads that had leads in January-February, ranked then and measured in March-May.",
          [],
          [("Leads that signed up", 0, 18.5, 48, 25), ("Leads by channel", 52, 18.5, 48, 25),
           ("Selling within 90 days", 0, 44.5, 48, 25), ("Landing pages", 52, 44.5, 48, 25)],
@@ -948,7 +949,7 @@ PAGES = [
           "Paid search sellers were selling within 90 days more often (54% against 39% for organic). "
           "A lead to test: there was no gap at 30 days.\n"
           "Small channels have few signed sellers, so do not rank them.\n"
-          "The best landing pages keep outperforming weaker ones: 21.2% of their leads signed up, against 6.6%.\n"
+          "The best landing pages keep outperforming weaker ones: 21.1% of their leads signed up, against 7.9%.\n"
           "Unknown or blank is a tracking gap, not a channel."),
          box=(0, 72, 100), rules=(17.8, 70.8)),
 ]

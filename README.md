@@ -50,13 +50,13 @@ A **lead** is a business that showed interest in selling on Olist.
 
 ### 4. A few landing pages sign up far more sellers
 
-The pages that did best in January-February 2018 kept their lead in March-May: 21.2% of their leads signed up, against 6.6% for other large pages.
+The pages that did best in January-February 2018 kept their lead in March-May: 21.1% of their leads signed up, against 7.9% for the other large pages.
 
 ## What to do
 
 | Side | Action | Why | What to check first |
 |---|---|---|---|
-| Customers | Check that every item is packed, and tell buyers when items ship separately | At least 1,411 bad reviews (11.5% of all) report something missing on on-time, multi-item orders | Whether items were left out or still on the way |
+| Customers | Check that every item is packed, and tell buyers when items ship separately | At least 1,411 bad reviews (11.5% of all) report something missing or not received on on-time, multi-item orders | Whether items were left out or still on the way |
 | Customers | Ask for the review after the parcel arrives | Most requests for late orders went out too early, so scores partly rate the wait | Nothing: it makes scores fairer, not deliveries faster |
 | Sellers | Test more budget on paid search and the strongest landing pages | Both sign up more leads | Cost per seller, which the data does not have |
 

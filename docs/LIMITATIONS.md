@@ -16,7 +16,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 6 | Recent customers had little time to return | Compare equal follow-up windows | Handled |
 | 7 | Only one Black Friday (2017) | No yearly pattern for sales events | Open |
 | 8 | One review per order; 547 extra review rows | Latest answer is kept | Handled |
-| 9 | 7,992 review surveys sent before the parcel arrived | Late-order scores partly rate the wait | Open |
+| 9 | 5,127 review surveys sent before the parcel arrived, and 2,865 for orders with no recorded delivery | Late-order scores partly rate the wait | Open |
 | 10 | One review and one delivery date per order, even with several sellers or items | Can't tell which seller or parcel caused a low review | Open |
 | 11 | Only some reviews have written comments, in Portuguese | Complaint themes won't represent every unhappy buyer | Open |
 | 12 | Payments differ from price plus freight on 303 orders | Revenue uses price plus freight; not Olist's own income | Handled |

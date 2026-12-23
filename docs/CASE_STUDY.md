@@ -72,7 +72,7 @@ Comments were not translated. Word rules assign themes, and a comment can have s
 | Slow or late | muita demora | a long delay | 7.8% |
 | None of the six  | | | 28.3% |
 
-Shares are of 9,234 written low reviews. "None of the six" means the rules found no match, not that there was no complaint. On 100 hand-labelled comments the rules were right 80-100% of the time and caught 60-84% of mentions. More in [complaint_themes.md](complaint_themes.md).
+Shares are of 9,234 written low reviews. "None of the six" means the rules found no match, not that there was no complaint. On 100 comments labelled by the AI assistant, not by a second person, the rules were right 80-100% of the time and caught 60-84% of mentions. More in [complaint_themes.md](complaint_themes.md).
 
 ### 5. Search leads sign up most often
 
@@ -103,8 +103,8 @@ Each finding had a pass mark written into [deeper_tests.py](../python/analysis/d
 | Finding | Result | Main caution |
 |---|---|---|
 | Buyers who leave 1-2 stars come back less | 1.38% against 1.79% within 180 days of the review; adjusted odds ratio 0.76 (0.60 to 0.97) | The interval is close to 1, and 2018 alone is weaker |
-| Some seller landing pages sign up more | Ranked on Jan-Feb, then on Mar-May: 21.2% against 6.6%; in organic search 22.8% against 10.1% | Pages are anonymous; their audiences may differ |
-| Most late orders left the seller on time | 72.3% of late orders; more than half in each year and region | São Paulo is lowest at 59.1% |
+| Some seller landing pages sign up more | Ranked on Jan-Feb, then on Mar-May: 21.1% against 7.9%; in organic search 22.8% against 10.1% | Nine large pages with leads in both periods, top four against the other five. Pages are anonymous; their audiences may differ |
+| Most late orders left the seller on time | 72.3% of late orders; more than half in each year and region | Most orders of any kind leave on time. When the seller missed the ship-by date, 21.1% arrived late, against 5.4% when it was met. São Paulo is lowest at 59.1% |
 | Slow sellers stay slow | 2017 worst tenth missed 21.3% of ship-by dates in 2018, against 6.4% (30+ orders a year) | These sellers handle under 5% of orders |
 
 ## Recommendations
@@ -118,9 +118,9 @@ Each finding had a pass mark written into [deeper_tests.py](../python/analysis/d
 | 5 | Show distant buyers realistic delivery dates; test freight discounts or recruiting Northeast sellers before spending more on ads there | The delivery gap is clear; the effect on sales is unknown | Offer the discount to a random half of Northeast buyers |
 | 6 | Contact 1-2 star buyers and test a recovery offer | A small, adjusted association | Offer it to a random half |
 | 7 | Test strong landing pages against weak ones | Held on later months | Split new traffic at random |
-| 8 | Fix delivery routes; keep a seller watch list | Strong pattern; route causes unknown | Trial the list for one quarter |
+| 8 | Fix delivery routes; keep a seller watch list | Routes account for most late orders, but orders shipped late by the seller are about four times as likely to arrive late; route causes unknown | Trial the list for one quarter |
 
-**What is at stake:** at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on on-time multi-item orders with the missing-item complaint. A fix would not necessarily remove all of them.
+**What is at stake:** at least 1,411 low reviews, 11.5% of all low reviews on delivered orders, are on on-time multi-item orders and say something is missing (1,175) or not received (236). A fix would not necessarily remove all of them.
 
 ## What did not hold up
 
@@ -141,7 +141,7 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 - Observed data only, no experiment. *Findings are associations, not causes.*
 - Data is from 2016 to August 2018, one Brazilian company. *May not hold today or elsewhere.*
 - Only one Black Friday (2017). *No yearly pattern for sales events.*
-- 7,992 review surveys sent before the parcel arrived. *Late-order scores partly rate the wait.*
+- 5,127 review surveys sent before the parcel arrived, and 2,865 for orders with no recorded delivery. *Late-order scores partly rate the wait.*
 - One review and one delivery date per order, even with several sellers or items. *Can't tell which seller or parcel caused a low review.*
 - Only some reviews have written comments, in Portuguese. *Complaint themes won't represent every unhappy buyer.*
 - Geolocation file not loaded. *No distance analysis.*

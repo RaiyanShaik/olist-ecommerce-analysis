@@ -6,6 +6,8 @@ A  Buyers who leave a 1-2 star review come back less.
 B  Some landing pages sign up more seller leads.
    Pass: pages ranked on January-February 2018 keep their lead on March-May 2018, both overall
    (allowing for channel) and inside organic search, with 95% intervals above 1.
+   Corrected 2026-12-22: a page with no January-February leads cannot be ranked, so it is left out,
+   and the rates now count every channel. Channels with no sign-ups are left out of the model only.
 C  Most late orders were handed to the carrier on time.
    Pass: more than half in each year, each region, and without the three peak late months.
 D  Sellers who ship late keep shipping late.
@@ -97,16 +99,18 @@ def test_b(leads, say) -> bool:
     leads = leads[leads["landing_page_id"].isin(big[big >= 100].index)].copy()
     early = leads[leads.month <= 2]
     ranked = early.groupby("landing_page_id")["signed"].mean().sort_values(ascending=False)
+    leads = leads[leads["landing_page_id"].isin(ranked.index)]
     leads["top"] = leads["landing_page_id"].isin(ranked.index[:len(ranked) // 2]).astype(int)
     later = leads[leads.month >= 3]
-    say(f"  {len(big[big >= 100])} pages with 100+ leads, {len(leads)} leads; ranked on Jan-Feb")
+    say(f"  {len(big[big >= 100])} pages with 100+ leads; {len(ranked)} had leads in Jan-Feb and were ranked, "
+        f"top {len(ranked) // 2} against the other {len(ranked) - len(ranked) // 2}")
     passed, rows = True, []
     for name, data, formula in [("all channels", later, "signed ~ top + C(channel)"),
                                 ("organic search", later[later.channel == "organic_search"],
                                  "signed ~ top")]:
-        data = data[data.groupby("channel")["signed"].transform("sum") > 0]
         rate = data.groupby("top")["signed"].agg(["size", "mean"])
-        ratio, low, high = interval(smf.logit(formula, data).fit(disp=False), "top")
+        fitted = data[data.groupby("channel")["signed"].transform("sum") > 0]
+        ratio, low, high = interval(smf.logit(formula, fitted).fit(disp=False), "top")
         say(f"  Mar-May, {name}: top pages {100 * rate.loc[1, 'mean']:.1f}% of {rate.loc[1, 'size']},"
             f" others {100 * rate.loc[0, 'mean']:.1f}% of {rate.loc[0, 'size']}; "
             f"odds ratio {ratio:.2f} ({low:.2f} to {high:.2f})")
@@ -142,6 +146,12 @@ def test_c(orders, say) -> bool:
         share = 100 * (1 - group["missed"].mean())
         say(f"  {name}: {share:.1f}% of {len(group)}")
         passed = passed and share > 50
+    everything = shipped(orders)
+    for name, group in [("all", everything), ("2017", everything[everything.year == 2017]),
+                        ("2018", everything[everything.year == 2018])]:
+        risk = 100 * (group["days_late"] > 0).groupby(group["missed"]).mean()
+        say(f"  arrived late, {name}: {risk[1]:.1f}% when the seller missed the ship-by date, "
+            f"{risk[0]:.1f}% when it was met")
     return passed
 
 

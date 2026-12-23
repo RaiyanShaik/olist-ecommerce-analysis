@@ -1,0 +1,81 @@
+"""Published claims recounted from the original files, without the database or the project's SQL."""
+
+import pandas as pd
+import pytest
+
+from complaint_themes import themes
+from config import ROOT
+
+ORDERS, LEADS = ROOT / "data/raw/olist/csv", ROOT / "data/raw/olist_funnel/csv"
+pytestmark = pytest.mark.skipif(not ORDERS.exists(), reason="raw files not downloaded")
+
+
+@pytest.fixture(scope="module")
+def raw():
+    orders = pd.read_csv(ORDERS / "olist_orders_dataset.csv", parse_dates=[
+        "order_purchase_timestamp", "order_delivered_carrier_date", "order_delivered_customer_date",
+        "order_estimated_delivery_date"])
+    items = pd.read_csv(ORDERS / "olist_order_items_dataset.csv", parse_dates=["shipping_limit_date"])
+    reviews = pd.read_csv(ORDERS / "olist_order_reviews_dataset.csv",
+                          parse_dates=["review_creation_date", "review_answer_timestamp"])
+    per_order = items.groupby("order_id").agg(items=("product_id", "size"), ship_by=("shipping_limit_date", "max"))
+    orders = orders.merge(per_order, on="order_id", how="left")
+    orders["arrived"] = orders["order_delivered_customer_date"].dt.normalize()
+    orders["late"] = orders["arrived"] > orders["order_estimated_delivery_date"].dt.normalize()
+    return orders, reviews
+
+
+def text(name: str) -> str:
+    return (ROOT / name).read_text()
+
+
+def test_reviews_about_missing_or_unreceived_items(raw):
+    orders, reviews = raw
+    latest = reviews.sort_values(["review_answer_timestamp", "review_id"], ascending=[False, True])
+    latest = latest.drop_duplicates("order_id")
+    done = orders[(orders["order_status"] == "delivered") & orders["arrived"].notna()].merge(latest, on="order_id")
+    low = done[done["review_score"] <= 2]
+    found = low[~low["late"] & (low["items"] >= 2)]["review_comment_message"].fillna("").map(themes)
+    missing = sum("missing_part" in f for f in found)
+    unreceived_only = sum("not_received" in f and "missing_part" not in f for f in found)
+    assert (missing, unreceived_only, missing + unreceived_only) == (1175, 236, 1411)
+    assert round(100 * 1411 / len(low), 1) == 11.5
+    assert "missing (1,175) or not received (236)" in text("docs/CASE_STUDY.md")
+    assert "missing or not received" in text("README.md")
+
+
+def test_surveys_sent_before_arrival(raw):
+    orders, reviews = raw
+    rows = reviews.merge(orders[["order_id", "arrived"]], on="order_id")
+    early = (rows["review_creation_date"].dt.normalize() < rows["arrived"]).sum()
+    assert (early, rows["arrived"].isna().sum()) == (5127, 2865)
+    for name in ("docs/CASE_STUDY.md", "docs/LIMITATIONS.md", "docs/data_dictionary.md"):
+        assert "5,127" in text(name) and "2,865" in text(name) and "7,992" not in text(name)
+
+
+def test_late_risk_by_ship_by_date(raw):
+    orders, _ = raw
+    d = orders[(orders["order_status"] == "delivered") & orders["arrived"].notna()
+               & orders["order_delivered_carrier_date"].notna()
+               & (orders["order_purchase_timestamp"] >= "2017-01-01")]
+    missed = d["order_delivered_carrier_date"] > d["ship_by"]
+    risk = (100 * d["late"].groupby(missed).mean()).round(1)
+    assert (risk[True], risk[False]) == (21.1, 5.4)
+    assert round(100 * (~missed)[d["late"]].mean(), 1) == 72.3
+    assert "21.1% arrived late, against 5.4%" in text("docs/CASE_STUDY.md")
+
+
+def test_landing_pages_ranked_only_on_early_leads():
+    leads = pd.read_csv(LEADS / "olist_marketing_qualified_leads_dataset.csv", parse_dates=["first_contact_date"])
+    deals = pd.read_csv(LEADS / "olist_closed_deals_dataset.csv")
+    leads["signed"] = leads["mql_id"].isin(deals["mql_id"])
+    leads = leads[leads["first_contact_date"].dt.year == 2018]
+    leads = leads[leads.groupby("landing_page_id")["mql_id"].transform("size") >= 100]
+    early = leads["first_contact_date"].dt.month <= 2
+    rank = leads[early].groupby("landing_page_id")["signed"].mean().sort_values(ascending=False)
+    later = leads[~early & leads["landing_page_id"].isin(rank.index)]
+    assert len(rank) == 9
+    for data, expected in ((later, (21.1, 7.9)), (later[later["origin"] == "organic_search"], (22.8, 10.1))):
+        top = data["landing_page_id"].isin(rank.index[:4])
+        assert (round(100 * data[top]["signed"].mean(), 1), round(100 * data[~top]["signed"].mean(), 1)) == expected
+    assert "21.1% of their leads signed up, against 7.9%" in text("README.md")
