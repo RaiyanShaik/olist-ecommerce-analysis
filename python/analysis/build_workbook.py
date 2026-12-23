@@ -687,7 +687,7 @@ SHEETS = [
          under=("revenue_years", "User"), **BY_MONTH),
     tile("Orders delivered", "revenue_page", ("orders", "Sum"), "Orders delivered",
          under=("orders_years", "User"), **BY_MONTH),
-    tile("Average order", "revenue_page", ("aov", "User"), "Average order",
+    tile("Average order", "revenue_page", ("aov", "User"), "Average order value",
          under=("average_years", "User"), **BY_MONTH),
     LineSheet("Revenue by month", "revenue_page", "Revenue each month", mark="Line", paint=INK,
           tooltip=[("month_name", "User"), ("in_words", "User"), ("orders", "Sum"), ("dot_name", "User"), ("spot", "Max")],
@@ -705,8 +705,8 @@ SHEETS = [
           sort=(("category", "None"), ("revenue", "Sum"), "DESC")),
     # 2. Customers
     tile("Customers", "repeat_summary", ("customers", "Sum"), "Customers"),
-    tile("Came back", "repeat_summary", ("repeat_customers", "Sum"), "Customers who bought again"),
-    tile("Repeat rate", "repeat_summary", ("in_100", "User"), "How many come back"),
+    tile("Came back", "repeat_summary", ("repeat_customers", "Sum"), "Customers bought again"),
+    tile("Repeat rate", "repeat_summary", ("in_100", "User"), "Come back"),
     Sheet("Return by month", "cohorts",
           "Share of new customers who bought again in each later month",
           rows=[("first_order_month", "None")], cols=[("months_since_first", "None")], mark="Square",
@@ -734,7 +734,7 @@ SHEETS = [
           sort=(("delivery_bucket", "None"), ("bucket_order", "Avg"), "ASC"),
           key=[("All reviews", REST), ("Only reviews asked for after the parcel arrived", INK)]),
     # 4. Shipping
-    tile("Seller on time", "late_handoff", ("in_10", "User"), "Late orders the seller shipped on time"),
+    tile("Seller on time", "late_handoff", ("in_10", "User"), "Late orders were shipped on time by the seller"),
     tile("Days far", "state_performance", ("day_count", "User"), "Average delivery, Northeast",
          filters={"region": ["Northeast"]}),
     tile("Days near", "state_performance", ("day_count", "User"), "Average delivery, São Paulo",
@@ -745,7 +745,7 @@ SHEETS = [
           rows=[("region", "None")], cols=[("share", "User")], color=("sent", "None"),
           label=("share", "User"), all_labels=True, clean=True, size=0.7,
           order=[("region", REGIONS[::-1])], key=[("Shipped on time", INK), ("Shipped late", REST)]),
-    bar("Seller watch list", "seller_watch", "Ship-by dates missed: slow sellers stay slow",
+    bar("Seller watch list", "seller_watch", "Ship-by dates missed: slow sellers stay slow (2018)",
         "seller_group", ("missed_rate", "User"), filters={"sellers_with": ["30+ orders a year"]}, size=0.5),
     # 5. Seller channels
     bar("Leads that signed up", "channel_funnel", "Leads that signed up (2018)", "channel",
@@ -774,13 +774,15 @@ class Page:
     """One step of the story: headline, plain-words subtitle, numbers, charts, then what to do."""
 
     def __init__(self, name, title, subtitle, footnote, tiles, charts, so_what, controls=(),
-                 next_slide=None, box=(0, 82, 100), notes=(), rules=(32, 81.2), untitled=()):
+                 next_slide=None, box=(0, 82, 100), notes=(), rules=(32, 81.2), untitled=(), first_tile=None):
         self.name, self.title, self.subtitle, self.footnote = name, title, subtitle, footnote
         self.tiles, self.so_what, self.controls = tiles, so_what, controls
         self.next_slide, self.box = next_slide, box
         self.notes, self.rules, self.untitled = notes, rules, untitled
-        width = 100 / max(len(tiles), 1)
-        self.charts = [(t, i * width, 21, width, 10.5) for i, t in enumerate(tiles)] + charts
+        first = first_tile or 100 / max(len(tiles), 1)  # wider when the first number has a long label
+        rest = (100 - first) / max(len(tiles) - 1, 1)
+        self.charts = [(t, first + (i - 1) * rest if i else 0, 21, rest if i else first, 10.5)
+                       for i, t in enumerate(tiles)] + charts
 
     def xml(self) -> str:
         zones, number = [], 2
@@ -888,7 +890,7 @@ PAGES = [
          ["Revenue", "Orders delivered", "Average order"],
          [("Revenue by month", 0, 33.5, 36, 47), ("New and repeat orders", 37.5, 33.5, 32, 41),
           ("Growth takeaway", 37.5, 75, 33, 5.5), ("Top categories", 71, 33.5, 29, 47)],
-         ("What this means", "Growth depends on finding new customers all the time."),
+         ("What this means", "Growth currently depends on finding new customers."),
          [("filter", "Revenue by month", "customer_state", "checkdropdown", 80, 0, 20, 6.5)],
          untitled=("Growth takeaway",),
          next_slide="Do those buyers come back?"),
@@ -927,12 +929,12 @@ PAGES = [
          "Delivered orders. Seller chart: 2018 results for the slowest tenth of sellers in 2017, with 30+ orders a year. "
          "Acre, Amapá and Roraima have under 100 orders each.",
          ["Seller on time", "Days far", "Days near"],
-         [("Days by state", 0, 33.5, 36, 41), ("Who was late", 38, 33.5, 30, 47),
-          ("Seller watch list", 69, 33.5, 31, 47)],
+         [("Days by state", 0, 33.5, 34, 41), ("Who was late", 35, 33.5, 30, 47),
+          ("Seller watch list", 65.5, 33.5, 34.5, 47)],
          ("What to do",
-          "Fix delivery routes, show distant customers realistic dates, and watch the slowest sellers."),
+          "Fix delivery routes, show distant customers realistic dates, and reach out to repeat slow sellers."),
          [("color", "Days by state", "day_count", "", 0, 74.5, 25, 7)],
-         next_slide="Where do new sellers come from?"),
+         next_slide="Where do new sellers come from?", first_tile=40),
     Page("5. Seller channels",
          "Search and stronger landing pages bring the most sellers",
          "This page is about businesses joining Olist to sell, not shoppers.",
