@@ -1,0 +1,2 @@
+# Count the SQL files in GitHub's language bar, and label them as SQL
+*.sql linguist-language=SQL linguist-detectable
