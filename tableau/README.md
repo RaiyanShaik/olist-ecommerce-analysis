@@ -2,24 +2,36 @@
 
 `olist.twbx` holds five pages that read as one story, built by `make workbook` from the files in `exports/`. The files hold counts only and carry the data's CC BY-NC-SA 4.0 license. **[Published on Tableau Public](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue).**
 
-Each page has a headline that states the finding, its charts, and what to do about it.
+Each page asks a question, answers it in the headline, shows the evidence and says what to do.
 
 | Page | Question | Files | Control |
 |---|---|---|---|
-| 1. Revenue | Where does growth come from? | `monthly_revenue`, `growth`, `top_categories` | Buyer's state (moves every chart) |
-| 2. Customers | Do buyers come back? | `repeat_summary`, `cohorts`, `repeat_after_review`, `customer_segments` | None |
-| 3. Buyer satisfaction | What goes wrong on an order? | `complaints_by_group`, `delay_reviews` | Year (all but the delay chart) |
-| 4. Shipping | Where does lateness come from? | `late_handoff`, `state_performance`, `seller_watch` | None (hover the map for each state) |
-| 5. Seller channels | Which leads sign up? | `channel_funnel`, `landing_pages` | None |
+| 1. Revenue | Where did growth come from? | `monthly_revenue`, `growth` | Buyer's state (moves every number and chart) |
+| 2. Customers | Do buyers come back? | `repeat_summary`, `customer_segments`, `cohorts`, `repeat_after_review` | None |
+| 3. Buyer satisfaction | What goes wrong for buyers? | `complaints_by_group` | Year (moves every number and chart) |
+| 4. Shipping | Does the delay start with the seller or on the way? | `state_performance`, `late_handoff`, `handoff_risk`, `seller_watch` | None (hover the map for each state) |
+| 5. Seller channels | Which channels bring in sellers? | `channel_funnel`, `landing_pages` | None |
+
+The headings describe all the data, so they do not change with a control.
 
 ## Design rules
 
-- White page, Arial, and one layout: page links, headline, key numbers, charts, then what to do.
-- Orange marks the finding a page is about, black a second highlight, grey the comparison. No other colours.
+- White page, Arial, and one layout: page links, question, headline, numbers, charts, then what to do.
+- Orange marks what the headline is about, black a second highlight, grey the comparison. No other colours.
 - Key numbers on page 1 show January to August of both years, because 2018 data ends in August.
-- The orange note on page 1 follows the state filter and disappears where new-customer orders did not grow.
-- "Black Friday" is attached to its dot. Each state uses the nearest side that keeps the name clear of the line, and a test checks all 27. A mix of several states follows the direction of the line instead, which is not tested for every mix.
-- Text sizes: headline 23, key numbers 26 (40 for the single number on page 3), body 12, number labels 11, footnotes 9.
+- "Black Friday" is named only where the line leaves room for it, so some states do not show it.
+- Text sizes: headline 23, key numbers 26, table numbers 16, page links 13, body 12, notes 9 to 11.
+
+## What changed in version 1.1
+
+| Page | Version 1.0 | Version 1.1 |
+|---|---|---|
+| Every page | Headline first, small page links | A question leads into the headline, the key words are orange, the links are bigger and "What to do" has its own box |
+| Revenue | Totals for all months, best-selling categories | January to August 2018 against 2017. Says what Olist is. Categories removed |
+| Customers | Table of return rates for every starting month | 100 dots with 2 in orange, and one line for all months |
+| Buyer satisfaction | "Most negative reviews come from on-time orders", 24 complaint bars, reviews by delay | "6 in 10 complaints about multi-item orders say something is missing", counts for each kind of order, 6 rows of paired dots. Delay chart removed |
+| Shipping | "Customers in northern Brazil wait twice as long" | "7 in 10 late orders left the seller on time", one table by region, the map, and the risk when a seller ships late |
+| Seller channels | Four charts of the same channels | One table. No 90-day rate for channels with under 30 signed sellers |
 
 ## To update the published copy
 

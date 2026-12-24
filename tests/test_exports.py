@@ -29,6 +29,10 @@ def engine():
     ("late_handoff", "late_orders", "SELECT COUNT(*) FROM analytics.fct_orders AS o "
      "JOIN staging.orders AS s USING (order_id) WHERE o.is_delivered AND o.days_late > 0 "
      "AND s.carrier_at IS NOT NULL AND o.purchased_at >= DATE '2017-01-01'"),
+    ("handoff_risk", "late_orders", "SELECT COUNT(*) FROM analytics.fct_orders AS o "
+     "JOIN staging.orders AS s USING (order_id) JOIN (SELECT DISTINCT order_id FROM analytics.fct_order_items) AS i "
+     "USING (order_id) WHERE o.is_delivered AND o.days_late > 0 AND s.carrier_at IS NOT NULL "
+     "AND o.purchased_at >= DATE '2017-01-01'"),
     ("channel_funnel", "leads", "SELECT COUNT(*) FROM raw.marketing_leads"),
     ("channel_funnel", "signed", "SELECT COUNT(*) FROM raw.closed_deals"),
     ("customer_segments", "customers", "SELECT COUNT(*) FROM analytics.mart_customer_rfm"),

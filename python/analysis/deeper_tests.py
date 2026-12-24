@@ -147,6 +147,10 @@ def test_c(orders, say) -> bool:
         say(f"  {name}: {share:.1f}% of {len(group)}")
         passed = passed and share > 50
     everything = shipped(orders)
+    risk = everything.assign(late=(everything["days_late"] > 0).astype(int),
+                             ship_by=np.where(everything["missed"] == 1, "Missed", "Met"))
+    risk.groupby("ship_by")["late"].agg(orders="size", late_orders="sum").reset_index().to_csv(
+        EXPORTS / "handoff_risk.csv", index=False)
     for name, group in [("all", everything), ("2017", everything[everything.year == 2017]),
                         ("2018", everything[everything.year == 2018])]:
         risk = 100 * (group["days_late"] > 0).groupby(group["missed"]).mean()

@@ -79,3 +79,39 @@ def test_landing_pages_ranked_only_on_early_leads():
         top = data["landing_page_id"].isin(rank.index[:4])
         assert (round(100 * data[top]["signed"].mean(), 1), round(100 * data[~top]["signed"].mean(), 1)) == expected
     assert "21.1% of their leads signed up, against 7.9%" in text("README.md")
+
+
+def test_dashboard_headlines(raw):
+    """The numbers behind pages 1 to 3 of the dashboard, from the original files."""
+    orders, reviews = raw
+    people = pd.read_csv(ORDERS / "olist_customers_dataset.csv")[["customer_id", "customer_unique_id"]]
+    placed = orders[~orders["order_status"].isin(["canceled", "unavailable"])].merge(people, on="customer_id")
+    placed["day"] = placed["order_purchase_timestamp"].dt.normalize()
+    days = placed.groupby("customer_unique_id")["day"].nunique()
+    export = pd.read_csv(ROOT / "tableau/exports/repeat_summary.csv").iloc[0]
+    assert (len(days), (days > 1).sum()) == (export["customers"], export["repeat_customers"])
+
+    placed["first"] = placed["day"] == placed.groupby("customer_unique_id")["day"].transform("min")
+    when = placed["order_purchase_timestamp"]
+    done = placed[(placed["order_status"] == "delivered") & (when.dt.month <= 8) & when.dt.year.isin([2017, 2018])]
+    year = done["order_purchase_timestamp"].dt.year
+    gained = {name: rows.groupby(year).size().diff()[2018] for name, rows in (("all", done), ("first", done[done["first"]]))}
+    assert round(100 * gained["first"] / gained["all"]) == 96
+
+
+def test_no_30_day_gap_between_search_channels(raw):
+    """Page 5: paid search sellers are ahead at 90 days, but not at 30."""
+    leads = pd.read_csv(LEADS / "olist_marketing_qualified_leads_dataset.csv")[["mql_id", "origin"]]
+    deals = pd.read_csv(LEADS / "olist_closed_deals_dataset.csv", parse_dates=["won_date"])[["mql_id", "seller_id", "won_date"]]
+    items = pd.read_csv(ORDERS / "olist_order_items_dataset.csv")[["order_id", "seller_id"]]
+    orders, _ = raw
+    done = orders.loc[orders["order_status"] == "delivered", ["order_id", "order_purchase_timestamp"]]
+    full = deals[deals["won_date"] <= done["order_purchase_timestamp"].max() - pd.Timedelta(days=90)]
+    sales = full.merge(leads, on="mql_id").merge(items.merge(done, on="order_id"), on="seller_id", how="left")
+    wait = sales["order_purchase_timestamp"] - sales["won_date"]
+    share = {}
+    for days in (30, 90):
+        sold = wait.between(pd.Timedelta(0), pd.Timedelta(days=days)).groupby([sales["mql_id"], sales["origin"]]).any()
+        share[days] = sold.groupby("origin").mean()
+    assert abs(share[30]["paid_search"] - share[30]["organic_search"]) < 0.02
+    assert [round(100 * share[90][name]) for name in ("paid_search", "organic_search")] == [54, 39]
