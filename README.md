@@ -9,7 +9,7 @@
 - **Customers:** Growth came from new customers, and only **2 in 100** bought again. On on-time orders with several items, the usual complaint is that **something is missing**.
 - **Sellers:** **Paid and organic search** sign up sellers at about the same rate, and nearly twice the rate of other known channels together.
 
-**[Dashboard 1.1, the current version](tableau/olist.twbx)** · **[Read the case study](docs/CASE_STUDY.md)** · [Dashboard 1.0, the first version](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue) · [What changed](tableau/README.md#what-changed-in-version-11)
+**[See the interactive dashboard (version 1.1)](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/Olist-E-commerceCustomerAnalysisv1_1/1_Revenue)** · **[Read the case study](docs/CASE_STUDY.md)** · [Dashboard 1.0, the first version](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue) · [What changed](tableau/README.md#what-changed-in-version-11)
 
 *A portfolio project by Raiyan Shaik, using public data, PostgreSQL, Python and Tableau. Olist was not a client.*
 

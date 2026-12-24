@@ -1,6 +1,6 @@
 # Tableau (Study 1, Olist)
 
-`olist.twbx` is **version 1.1**, the current dashboard. It holds five pages that read as one story, built by `make workbook` from the files in `exports/`. The files hold counts only and carry the data's CC BY-NC-SA 4.0 license. Version 1.0, the first design, is kept in [`v1.0/`](v1.0) and stays [live on Tableau Public](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue).
+`olist.twbx` is **version 1.1**, the current dashboard, **[live on Tableau Public](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/Olist-E-commerceCustomerAnalysisv1_1/1_Revenue)** ([pictures](screenshots)). It holds five pages that read as one story, built by `make workbook` from the files in `exports/`. The files hold counts only and carry the data's CC BY-NC-SA 4.0 license. Version 1.0, the first design, is kept in [`v1.0/`](v1.0) and stays [live on Tableau Public](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue).
 
 Each page asks a question, answers it in the headline, shows the evidence and says what to do.
 
