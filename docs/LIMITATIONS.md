@@ -28,6 +28,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 32 | The 100 comments used to check the rules were labelled by the AI assistant, and no person has checked them | Accuracy figures are not independently verified | Open |
 | 33 | An order marked delivered has one date, though parcels may arrive separately | "Missing item" may mean still in transit | Open |
 | 34 | No population figures | Places can't be compared on purchases per person | Open |
+| 36 | Few customers come back: 258 in the return model's training data, 229 in its test | A weak pattern could be missed | Open |
 | 35 | Late first orders and repeat buying: the result is borderline (1.60% against 2.03%, p = 0.066) | A link is neither shown nor ruled out | Open |
 
 ## Seller leads

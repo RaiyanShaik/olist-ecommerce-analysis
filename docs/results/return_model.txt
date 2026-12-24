@@ -1,0 +1,10 @@
+Bought again between day 31 and day 120 after the first purchase
+  train: first purchases 2017-01-01 to 2017-09-30, 258 of 25,818 came back (1.00%)
+  test:  first purchases 2018-01-01 to 2018-04-30, 229 of 26,767 came back (0.86%)
+  Logistic regression: test AUC 0.530 (95% interval 0.490 to 0.567); top tenth holds 13.5% of those who came back: no better than guessing
+  Gradient boosting: test AUC 0.497 (95% interval 0.460 to 0.536); top tenth holds 12.7% of those who came back: no better than guessing
+Bought again between day 31 and day 210 after the first purchase
+  train: first purchases 2017-01-01 to 2017-04-30, 109 of 7,292 came back (1.49%)
+  test:  first purchases 2017-11-01 to 2018-01-31, 258 of 19,465 came back (1.33%)
+  Logistic regression: test AUC 0.536 (95% interval 0.499 to 0.573); top tenth holds 15.1% of those who came back: no better than guessing
+  Gradient boosting: test AUC 0.545 (95% interval 0.512 to 0.581); top tenth holds 14.3% of those who came back: better than guessing, not useful

@@ -43,8 +43,8 @@ export:
 workbook:
 	$(PYTHON) python/analysis/build_workbook.py
 
-# No model in this project.
+# Can a first order tell which customers will come back?
 model:
-	@echo "Study 1 has no predictive model (PRD section 9)"
+	$(PYTHON) python/modeling/return_model.py
 
-all: setup db-up load transform validate analyze export workbook test
+all: setup db-up load transform validate analyze model export workbook test

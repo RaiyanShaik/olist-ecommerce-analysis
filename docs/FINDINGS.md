@@ -47,6 +47,7 @@ Numbers and pass marks: [results/deeper.txt](results/deeper.txt). Pass marks wer
 | Idea | Result |
 |---|---|
 | Late first delivery reduces return purchases | 1.60% vs 2.03% within 180 days; interval -0.80 to +0.03 points. Borderline (p = 0.066), so neither shown nor ruled out, and small even if real (about 16 of 3,819 late customers) |
+| Predict who comes back from the first order | Test AUC 0.530 (0.490 to 0.567) at 90 days and 0.536 (0.499 to 0.573) at 180 for logistic regression; 0.497 and 0.545 for gradient boosting. Below the 0.60 mark set before the first run ([output](results/return_model.txt)) |
 | Target repeat buyers by first category | All large categories return at 1-3%, and the order changes between years |
 | One best moment to win customers back | Returns are spread out: of those back within a year, 151 of 730 within 30 days, 296 within 90 |
 | Installments raise order size | Larger orders plausibly lead people to choose installments; cannot be separated |

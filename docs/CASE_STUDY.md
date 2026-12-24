@@ -24,6 +24,7 @@ The data answers the first only in part. It shows where reviews go wrong, but no
 1. **PostgreSQL:** raw files loaded unchanged, then cleaned, then organized into one row per order, item, customer and lead. 18 checks confirm counts and money match the source.
 2. **SQL and Python:** comparisons by year, interval estimates, a like-for-like test by number of items, and word rules for Portuguese comments.
 3. **Tableau:** five pages, told as one story, built from files that hold counts only.
+4. **Repeat-purchase model:** trained on earlier customers and tested on later ones.
 
 A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders.
 
@@ -107,6 +108,27 @@ Each finding had a pass mark written into [deeper_tests.py](../python/analysis/d
 | Most late orders left the seller on time | 72.3% of late orders; more than half in each year and region | Most orders of any kind leave on time. When the seller missed the ship-by date, 21.1% arrived late, against 5.4% when it was met. São Paulo is lowest at 59.1% |
 | Slow sellers stay slow | 2017 worst tenth missed 21.3% of ship-by dates in 2018, against 6.4% (30+ orders a year) | These sellers handle under 5% of orders |
 
+### 8. A model cannot tell who will come back
+
+**The question:** 30 days after a first purchase, can we tell which customers will buy again in the next 90 days? If so, Olist could aim its offers at them. Customers have no contract, so "churned" here only means "did not buy again in that time".
+
+**What the model knew:** order value, freight, items, sellers, category, payment, state, delivery and review, as recorded by day 30. It learned from first purchases in January-September 2017 and was tested on January-April 2018, when 229 of 26,767 customers came back.
+
+| Model | Picks the returning customer out of a pair (50% = coin toss) | 95% range |
+|---|---|---|
+| Logistic regression | 53.0% | 49.0% to 56.7% |
+| Gradient boosting | 49.7% | 46.0% to 53.6% |
+
+![Customers who came back, by the model's ranking](results/figures/return_model.png)
+
+If the model worked, the bars would fall from left to right. They do not.
+
+- **It is not proof of "no link".** 1-2 star buyers do return slightly less (section 7). That link is real enough to measure across 50,000 customers, but too weak to sort them one by one.
+- **A longer window barely helps.** Over 180 days the two models scored 53.6% and 54.5%. The second is just above guessing (51.2% to 58.1%) and still short of the 60% set as "useful" before the first run.
+- **What to do:** do not target return offers with this data. Test one offer on a random group instead.
+
+Rules, code and output: [return_model.py](../python/modeling/return_model.py), [results](results/return_model.txt).
+
 ## Recommendations
 
 | Priority | Action | How sure | How to test |
@@ -128,6 +150,7 @@ Each finding had a pass mark written into [deeper_tests.py](../python/analysis/d
 - **Target repeat buyers by first category.** All large categories return at 1-3%, and the order changes between years.
 - **One best moment to win buyers back.** Returns are spread across the year.
 - **Installments raise order size.** Large orders may simply lead people to pay in installments.
+- **Predicting who comes back.** No better than guessing at 90 days (section 8).
 - **Clustering customers (k-means).** It only separated repeat from one-time buyers, so simple rule-based groups are used.
 
 One idea remains open: Black Friday 2017 first-time buyers returned less within 270 days (1.56% against 2.65%), but not clearly at 90 or 180 days.
@@ -150,6 +173,7 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 - The 100 comments used to check the rules were labelled by the AI assistant, and no person has checked them. *Accuracy figures are not independently verified.*
 - An order marked delivered has one date, though parcels may arrive separately. *"Missing item" may mean still in transit.*
 - No population figures, so places can't be compared on purchases per person. *Don't call a state under-served on order counts alone.*
+- The return model had few cases to learn from: 258 customers who came back in training and 229 in the test. *A weak pattern could be missed.*
 - Late first orders and repeat buying: the result is borderline (1.60% against 2.03%, p = 0.066). *A link is neither shown nor ruled out.*
 
 ### Seller leads
@@ -168,6 +192,6 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 
 ## See the work
 
-[Interactive dashboards](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue) · [SQL](../sql) · [Python](../python) · [Results](results) · [Complaint themes](complaint_themes.md) · [Data dictionary](data_dictionary.md) · [Full limitations register](LIMITATIONS.md)
+[Dashboard 1.1, current](../tableau/olist.twbx) · [Dashboard 1.0](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue) · [SQL](../sql) · [Python](../python) · [Results](results) · [Complaint themes](complaint_themes.md) · [Data dictionary](data_dictionary.md) · [Full limitations register](LIMITATIONS.md)
 
 *Data: Olist, via Kaggle: [Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and [Marketing Funnel](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist). CC BY-NC-SA 4.0.*

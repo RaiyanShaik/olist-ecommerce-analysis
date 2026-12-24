@@ -9,7 +9,7 @@
 - **Customers:** Growth came from new customers, and only **2 in 100** bought again. On on-time orders with several items, the usual complaint is that **something is missing**.
 - **Sellers:** **Paid and organic search** sign up sellers at about the same rate, and nearly twice the rate of other known channels together.
 
-**[See the interactive dashboards](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue)** · **[Read the case study](docs/CASE_STUDY.md)**
+**[Dashboard 1.1, the current version](tableau/olist.twbx)** · **[Read the case study](docs/CASE_STUDY.md)** · [Dashboard 1.0, the first version](https://public.tableau.com/app/profile/raiyan.hussain.shaik/viz/olist_17979130271090/1_Revenue) · [What changed](tableau/README.md#what-changed-in-version-11)
 
 *A portfolio project by Raiyan Shaik, using public data, PostgreSQL, Python and Tableau. Olist was not a client.*
 
@@ -25,13 +25,21 @@ A **bad review** means 1 or 2 stars. Late orders are far more likely to get one 
 
 On on-time orders with two or more items, **61% of written complaints** mention something missing, against 7% on one-item orders.
 
-![Buyer satisfaction page of the dashboard](tableau/screenshots/unhappy_buyers.jpg)
+![Buyer satisfaction page of dashboard 1.1](tableau/screenshots/3_buyer_satisfaction.png)
+
+### 3. The first order does not tell you who will come back
+
+I built a repeat-purchase (churn) model to find the customers most likely to return. **It did no better than guessing.** Shown one customer who came back and one who did not, it picked the right one 53% of the time. A coin toss gets 50%, which is inside the model's range of 49% to 57%.
+
+![Customers who came back, by the model's ranking](docs/results/figures/return_model.png)
+
+This does not mean nothing is linked to coming back. Buyers who left 1-2 stars returned slightly less often (1.4% against 1.8%). The link is too weak to pick out individual customers, so do not target return offers with this data.
 
 ## The seller side
 
 A **lead** is a business that showed interest in selling on Olist.
 
-### 3. Paid and organic search sign up sellers equally well
+### 4. Paid and organic search sign up sellers equally well
 
 | Channel, 2018 | Leads | Signed up | Signed sellers with a sale within 90 days* |
 |---|---|---|---|
@@ -48,7 +56,7 @@ A **lead** is a business that showed interest in selling on Olist.
 
 ![Share of 2018 seller leads that signed up, by channel](docs/results/figures/channel_signup.png)
 
-### 4. A few landing pages sign up far more sellers
+### 5. A few landing pages sign up far more sellers
 
 The pages that did best in January-February 2018 kept their lead in March-May: 21.1% of their leads signed up, against 7.9% for the other large pages.
 
@@ -78,7 +86,7 @@ Download the data first ([data/README.md](data/README.md)), then:
 ```bash
 cp .env.example .env   # then set a local password
 make setup db-up
-make load transform validate analyze export workbook test
+make load transform validate analyze model export workbook test
 ```
 
 [SQL](sql) · [Python](python) · [Dashboard files](tableau) · [Results](docs/results) · [Data dictionary](docs/data_dictionary.md)
