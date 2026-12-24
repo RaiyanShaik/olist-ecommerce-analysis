@@ -41,7 +41,11 @@ A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different day
 
 Revenue grew because there were more orders, not bigger ones, and nearly all came from new buyers. 2017 was an early, fast-growing year, so this rate of growth should not be expected to continue.
 
-2,065 of 94,990 (2.17%). Among buyers followed for a full year, 3.33%. The top tenth of buyers by spend bring 38% of revenue, and 93% of them bought on one day only.
+Only 2,065 of 94,990 buyers (2.17%) bought again. Among buyers followed for a full year, 3.33%. The top tenth of buyers by spend bring 38% of revenue, and 93% of them bought on one day only.
+
+![Share of new customers who bought again in each later month, by the month of their first order](results/figures/cohort_retention.png)
+
+Each row is the group of customers who first bought in that month. Read across to see what share bought again one month later, two months later and so on. Darker means more came back. In no group did even 1% buy again in any later month, and the first month after the first order is usually the best. Delivered orders only; blank cells are months the data does not reach.
 
 ### 2. Late delivery hurts reviews
 

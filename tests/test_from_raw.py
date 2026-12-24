@@ -115,3 +115,23 @@ def test_no_30_day_gap_between_search_channels(raw):
         share[days] = sold.groupby("origin").mean()
     assert abs(share[30]["paid_search"] - share[30]["organic_search"]) < 0.02
     assert [round(100 * share[90][name]) for name in ("paid_search", "organic_search")] == [54, 39]
+
+
+def test_return_by_month_chart(raw):
+    """Every count behind the case study's return-by-month chart, and what the text says about it."""
+    people = pd.read_csv(ORDERS / "olist_customers_dataset.csv")[["customer_id", "customer_unique_id"]]
+    orders = raw[0][raw[0]["order_status"] == "delivered"].merge(people, on="customer_id")
+    month = orders["order_purchase_timestamp"].dt.year * 12 + orders["order_purchase_timestamp"].dt.month
+    first = month.groupby(orders["customer_unique_id"]).transform("min")
+    bought = orders["customer_unique_id"].groupby([first, month - first]).nunique()
+    export = pd.read_csv(ROOT / "tableau/exports/cohorts.csv")
+    start = pd.to_datetime(export["first_order_month"])
+    start = start.dt.year * 12 + start.dt.month
+    for row, begin in zip(export.itertuples(), start):
+        assert row.active_customers == bought.get((begin, row.months_since_first), 0)
+        assert row.cohort_size == bought[(begin, 0)]
+    rate = (export["active_customers"] / export["cohort_size"]).groupby(
+        [export["first_order_month"], export["months_since_first"]]).first().unstack()
+    assert rate.max().max() < 0.01 and "In no group did even 1% buy again" in text("docs/CASE_STUDY.md")
+    several = rate[rate[2].notna()]
+    assert (several.idxmax(axis=1) == 1).mean() > 0.5  # "the first month ... is usually the best"

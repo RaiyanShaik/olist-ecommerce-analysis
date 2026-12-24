@@ -117,23 +117,36 @@ def delivery_figure(orders: pd.DataFrame) -> None:
 
 
 def cohort_figure(cohorts: pd.DataFrame) -> None:
+    """The table from dashboard 1.0: one row per starting month, plus all months together."""
     shown = cohorts[(cohorts["cohort_size"] >= 500) & cohorts["months_since_first"].between(1, 12)]
-    rate = 100 * shown["active_customers"] / shown["cohort_size"]
-    grid = shown.assign(rate=rate).pivot(index="cohort_month", columns="months_since_first",
-                                         values="rate")
-    fig, ax = plt.subplots(figsize=(8, 5.6), dpi=150)
-    cmap = LinearSegmentedColormap.from_list("blue", ["#eef5fc", "#86b6ef", "#1c5cab"])
-    image = ax.imshow(grid, aspect="auto", cmap=cmap, vmin=0, vmax=1)
-    ax.set_xticks(range(len(grid.columns)), grid.columns)
-    ax.set_yticks(range(len(grid)), [pd.Timestamp(m).strftime("%b %Y") for m in grid.index])
-    ax.set_xlabel("Months after first order")
-    ax.set_title("In no monthly group did even 1% buy again in a later month", fontsize=10.5,
-                 loc="left")
-    fig.colorbar(image, ax=ax, label="Share of group buying that month (%)")
-    style(ax)
-    fig.tight_layout()
-    fig.savefig(FIGURES / "cohort_retention.png")
-    plt.close(fig)
+    counts = shown.pivot(index="cohort_month", columns="months_since_first",
+                         values=["active_customers", "cohort_size"]).astype(float)
+    counts.loc["All months"] = counts.sum()  # each column holds only groups old enough to count
+    grid = 100 * counts["active_customers"] / counts["cohort_size"]
+    grid = grid.loc[["All months", *grid.index[:-1]]]
+    names = ["All months", *(pd.Timestamp(m).strftime("%b %Y") for m in grid.index[1:])]
+    top = grid.max().max()
+    with plt.rc_context({"font.family": ["Arial", "DejaVu Sans"]}):
+        fig, ax = plt.subplots(figsize=(8, 5.6), dpi=150)
+        cmap = LinearSegmentedColormap.from_list("orange", ["#fbeee8", "#dc9c80", "#b34a22"])
+        ax.imshow(grid, aspect="auto", cmap=cmap, vmin=0, vmax=top)
+        for (row, column), value in np.ndenumerate(grid.to_numpy()):
+            if not np.isnan(value):
+                ax.text(column, row, f"{value:.1f}%", ha="center", va="center", fontsize=8,
+                        color="white" if value > 0.78 * top else INK)
+        ax.set_xticks(range(len(grid.columns)), grid.columns)
+        ax.set_yticks(range(len(grid)), names)
+        ax.get_yticklabels()[0].set_fontweight("bold")
+        ax.xaxis.tick_top()
+        ax.xaxis.set_label_position("top")
+        ax.set_xlabel("Months after first order")
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+        fig.suptitle("Share of new customers who bought again in each later month", x=0.01,
+                     ha="left", fontsize=12, fontweight="bold")
+        fig.tight_layout()
+        fig.savefig(FIGURES / "cohort_retention.png")
+        plt.close(fig)
 
 
 def main() -> None:
