@@ -247,7 +247,7 @@ SOURCES = {s.name: s for s in (
     revenue(), customer_dots(), customers(), returns(), reviews(), satisfaction(), regions(), states(), late_risk(),
     slow_sellers(), channels(), landing_pages())}
 
-EDGE = pd.Timedelta(days=11)  # room for the first and last dots
+ROOM = pd.Timedelta(days=48), pd.Timedelta(days=22)  # so the first and last dates sit under their dots
 MONTH, STATE, ALL_YEARS = ("purchase_month", "Month-Trunc"), ("customer_state",), {"years": "2017 and 2018"}
 FIRST, LAST = pd.Timestamp("2017-01-01"), pd.Timestamp("2018-08-01")
 SHARE = ("share", "Avg")
@@ -280,7 +280,7 @@ SHEETS = [
              filters={"view": "month"}) for name, field in (("Revenue", "revenue"), ("Orders", "orders"), ("Average order", "average"))),
     MonthLine("Revenue by month", SOURCES["revenue"], rows=[("thousands", "User"), ("name_height", "User")], cols=[MONTH],
               label=("dot", "User"), beside=("dot_name", "User"), tooltip=[("orders", "Sum")], shared=STATE, filters={"view": "month"},
-              show=[("thousands", "User"), MONTH], scales=[(MONTH, "cols", f"#{FIRST - EDGE:%Y-%m-%d}#", f"#{LAST + EDGE:%Y-%m-%d}#")]),
+              show=[("thousands", "User"), MONTH], scales=[(MONTH, "cols", f"#{FIRST - ROOM[0]:%Y-%m-%d}#", f"#{LAST + ROOM[1]:%Y-%m-%d}#")]),
     Sheet("New and repeat orders", SOURCES["revenue"], rows=[("buyers", "None")], cols=[("orders", "Sum")], label=("orders", "Sum"),
           color=("buyers", "None"), shared=STATE, filters={"view": "new or repeat"}, size=0.65),
     Sheet("Customer dots", SOURCES["customer_dots"], rows=[("dot_row", "None")], cols=[("dot_column", "None")], mark="Circle",
@@ -344,10 +344,8 @@ def revenue_page() -> Page:
         page.titled(x, 184, 380, f"{name}, January to August 2018", detail)
         page.chart(f"{name}, 2018", x, 230, 390, 56)
     page.rule(300)
-    page.titled(LEFT, 312, 400, "Revenue rose through 2017, then leveled off", "Revenue each month, R$ thousands")
-    page.chart("Revenue by month", LEFT, 366, 390, 362)
-    for year, x in (("2017", 104), ("2018", 301)):  # under each January
-        page.text(x, 730, 50, 22, (year, FOOTNOTE, MUTED, False))
+    page.titled(LEFT, 312, 400, "Revenue rose through 2017, then leveled off", "R$ thousands, one dot per month")
+    page.chart("Revenue by month", LEFT, 366, 390, 380)
     page.titled(476, 312, 380, "Nearly every order is a first order", "Orders delivered, January to August")
     for i, (who, color) in enumerate((("New\ncustomers", ACCENT), ("Repeat\ncustomers", INK))):
         page.text(476, 382 + 160 * i, 90, 44, (who, LABEL, color, True))
