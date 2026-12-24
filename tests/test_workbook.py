@@ -217,3 +217,15 @@ def test_saved_workbook_matches_the_code():
     assert all(run.get("fontsize", "9").isdigit() for run in root.iter("run"))
     for page in PAGES:
         assert page.xml() in saved, page.name
+
+
+def test_hover_text_shows_only_named_fields_that_are_on_the_chart():
+    """Tableau adds every field to its automatic hover text, including the ones that only place labels."""
+    helpers = {"dot_name", "name_height", "height", "above", "below", "place", "problem", "side", "view"}
+    for sheet in SHEETS:
+        fields = {field for _, field in sheet.hover}
+        on_chart = {*sheet.rows, *sheet.cols, *sheet.lod, *sheet.tooltip, sheet.label, sheet.beside, sheet.color}
+        assert fields and fields <= on_chart, sheet.name
+        assert not {name for name, _ in fields} & helpers, sheet.name
+        panes = ET.fromstring(f"<x>{sheet.panes()}</x>")
+        assert all(pane.find("customized-tooltip") is not None for pane in panes.iter("pane")), sheet.name

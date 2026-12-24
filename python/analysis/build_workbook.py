@@ -247,7 +247,7 @@ SOURCES = {s.name: s for s in (
     revenue(), customer_dots(), customers(), returns(), reviews(), satisfaction(), regions(), states(), late_risk(),
     slow_sellers(), channels(), landing_pages())}
 
-ROOM = pd.Timedelta(days=48), pd.Timedelta(days=22)  # so the first and last dates sit under their dots
+MARGINS = pd.Timedelta(days=48), pd.Timedelta(days=22)  # so the first and last dates sit under their dots
 MONTH, STATE, ALL_YEARS = ("purchase_month", "Month-Trunc"), ("customer_state",), {"years": "2017 and 2018"}
 FIRST, LAST = pd.Timestamp("2017-01-01"), pd.Timestamp("2018-08-01")
 SHARE = ("share", "Avg")
@@ -280,7 +280,7 @@ SHEETS = [
              filters={"view": "month"}) for name, field in (("Revenue", "revenue"), ("Orders", "orders"), ("Average order", "average"))),
     MonthLine("Revenue by month", SOURCES["revenue"], rows=[("thousands", "User"), ("name_height", "User")], cols=[MONTH],
               label=("dot", "User"), beside=("dot_name", "User"), tooltip=[("orders", "Sum")], shared=STATE, filters={"view": "month"},
-              show=[("thousands", "User"), MONTH], scales=[(MONTH, "cols", f"#{FIRST - ROOM[0]:%Y-%m-%d}#", f"#{LAST + ROOM[1]:%Y-%m-%d}#")]),
+              show=[("thousands", "User"), MONTH], scales=[(MONTH, "cols", f"#{FIRST - MARGINS[0]:%Y-%m-%d}#", f"#{LAST + MARGINS[1]:%Y-%m-%d}#")]),
     Sheet("New and repeat orders", SOURCES["revenue"], rows=[("buyers", "None")], cols=[("orders", "Sum")], label=("orders", "Sum"),
           color=("buyers", "None"), shared=STATE, filters={"view": "new or repeat"}, size=0.65),
     Sheet("Customer dots", SOURCES["customer_dots"], rows=[("dot_row", "None")], cols=[("dot_column", "None")], mark="Circle",
@@ -316,6 +316,44 @@ SHEETS = [
 for name in ("channels", "landing_pages"):  # one decimal, because the search channels are 0.1 points apart
     SOURCES[name].calculations["share_1"] = ("Sign-up rate", "AVG([share])", "p0.0%")
 BY_NAME = {sheet.name: sheet for sheet in SHEETS}
+
+KIND, REGION, CHANNEL, RATE = ("kind", "None"), ("region", "None"), ("channel", "None"), ("share_1", "User")
+PROBLEM = [("", ("theme", "None")), ("", KIND), ("Share of written complaints: ", SHARE)]
+# What a reader sees when pointing at each chart: (words, field) on each line.
+HOVER = {
+    "Revenue, 2018": [("Revenue, January to August 2018: ", ("revenue_2018", "User"))],
+    "Orders, 2018": [("Orders, January to August 2018: ", ("orders_2018", "User"))],
+    "Average order, 2018": [("Average order, January to August 2018: ", ("average_2018", "User"))],
+    "Revenue by month": [("", MONTH), ("Revenue, R$ thousands: ", ("thousands", "User")), ("Orders: ", ("orders", "Sum"))],
+    "New and repeat orders": [("", ("buyers", "None")), ("Orders, January to August: ", ("orders", "Sum"))],
+    "Customer dots": [("", ("dot", "None"))],
+    "Customers": [("Customers: ", ("customers", "Sum"))],
+    "Bought again": [("Customers who bought again: ", ("repeat_customers", "Sum"))],
+    "Revenue from one-time buyers": [("Revenue from people who bought once: ", SHARE)],
+    "Returns by month": [("Months after first order: ", ("month_number", "None")), ("Bought again, per 1,000: ", ("per_1000", "User"))],
+    "Returns after a review": [("After ", ("review", "None")), ("Bought again within 6 months, per 1,000: ", ("per_1000", "User"))],
+    "Reviewed orders by kind of order": [("", KIND), ("Reviewed orders: ", ("reviewed", "Sum"))],
+    "Bad reviews by kind of order": [("", KIND), ("Bad reviews: ", ("bad", "Sum"))],
+    "Chance by kind of order": [("", KIND), ("Chance of a bad review: ", SHARE)],
+    "Chance bars": [("", KIND), ("Chance of a bad review: ", SHARE)],
+    "Problem lines": [("", ("theme", "None"))],
+    "Problems, left dots": PROBLEM, "Problems, right dots": PROBLEM,
+    "Days by region": [("", REGION), ("Average days to deliver: ", ("days", "Avg"))],
+    "Late by region": [("", REGION), ("Orders that arrived late: ", ("late_share", "Avg"))],
+    "Left on time by region": [("", REGION), ("Late orders that left the seller on time: ", SHARE)],
+    "Left on time bars": [("", REGION), ("Late orders that left the seller on time: ", SHARE)],
+    "Days by state": [("", ("state_name", "None")), ("Average time to deliver: ", ("day_count", "User")), ("Orders: ", ("orders", "Sum"))],
+    "Late risk": [("Ship-by date: ", ("group", "None")), ("Orders that arrived late: ", SHARE)],
+    "Slow sellers": [("Sellers: ", ("group", "None")), ("Ship-by dates missed in 2018: ", SHARE)],
+    "Leads by channel": [("", CHANNEL), ("Leads: ", ("leads", "Sum"))],
+    "Signed up by channel": [("", CHANNEL), ("Signed up: ", ("signed", "Sum"))],
+    "Sold within 90 days": [("", CHANNEL), ("Made a sale within 90 days: ", ("sold_share", "Avg"))],
+    "Sign-up rate by channel": [("", CHANNEL), ("Sign-up rate: ", RATE)],
+    "Landing pages": [("Pages: ", ("pages", "None")), ("Sign-up rate, March to May 2018: ", RATE)],
+}
+for name, lines in HOVER.items():
+    BY_NAME[name].hover = lines
+assert all(sheet.hover for sheet in SHEETS), "a chart has no hover text"
 # Page names and the width of their links. The names are part of the published web addresses, so they stay the same.
 MENU = {"1. Revenue": 104, "2. Customers": 120, "3. Buyer satisfaction": 176, "4. Shipping": 108, "5. Seller channels": 154}
 NAMES = list(MENU)

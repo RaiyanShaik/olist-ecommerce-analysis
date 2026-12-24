@@ -7,7 +7,7 @@ pieces together.
 
 import uuid
 from pathlib import Path
-from xml.sax.saxutils import quoteattr
+from xml.sax.saxutils import escape, quoteattr
 
 import pandas as pd
 from tableauhyperapi import (
@@ -123,9 +123,17 @@ class Sheet:
                  markers=False, size=None, side=None):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.data, self.filters = source, filters or {}
+        self.hover = []
 
     def ref(self, field) -> str:
         return f"[{self.data.id}].{self.data.instance(*field)[0]}"
+
+    def hover_xml(self) -> str:
+        """What appears when a reader points at a mark: only the lines in `hover`, as (words, field)."""
+        lines = [f"<run>{'&#10;' if n else ''}{escape(words)}</run><run bold='true'>&lt;{self.ref(field)}&gt;</run>"
+                 if words else f"<run bold='true'>{'&#10;' if n else ''}&lt;{self.ref(field)}&gt;</run>"
+                 for n, (words, field) in enumerate(self.hover)]
+        return f"<customized-tooltip show-buttons='false'><formatted-text>{''.join(lines)}</formatted-text></customized-tooltip>"
 
     def filter_xml(self) -> str:
         parts = []
@@ -210,7 +218,7 @@ class Sheet:
                      + (f"<run fontname='{FONT}' fontcolor='{MUTED}' fontsize='{LABEL}'>  &lt;{self.ref(self.beside)}&gt;</run>"
                         if self.beside else "") + "</formatted-text></customized-label>")
         return (f"<pane><view><breakdown value='auto' /></view><mark class='{self.mark}' /><encodings>{encodings}</encodings>"
-                f"{words}<style>{self.marks()}</style></pane>")
+                f"{self.hover_xml()}{words}<style>{self.marks()}</style></pane>")
 
     def shelves(self) -> tuple[str, str]:
         def shelf(items) -> str:
@@ -260,7 +268,7 @@ class NamedLine(Sheet):
         look += style("cell", f"attr='text-align' value='{across}'", f"attr='vertical-align' value='{up}'")
         return (f"<pane id='{number}' y-axis-name='{self.ref(self.rows[number - 1])}'><view><breakdown value='auto' /></view>"
                 f"<mark class='{mark}' /><encodings><text column='{self.ref(words)}' />{tips}</encodings>"
-                f"<style>{look}</style></pane>")
+                f"{self.hover_xml()}<style>{look}</style></pane>")
 
     def panes(self) -> str:
         return self.layer(1, "Line", self.label, 12, "center", "center") + self.layer(
