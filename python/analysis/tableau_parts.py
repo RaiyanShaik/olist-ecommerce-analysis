@@ -271,6 +271,20 @@ class NamedLine(Sheet):
         return rows.replace(" / ", " + "), cols
 
 
+class MonthLine(NamedLine):
+    """A named-dot line with a dot on every month and each month's first letter underneath."""
+
+    def rules(self) -> str:
+        month = self.ref(self.cols[0])
+        every = "major-origin='#2017-01-01 00:00:00#' major-spacing='1.0' major-units='months' range-type='fixed' scope='cols'"
+        return (super().rules().replace("range-type='fixed' scope='cols'", every)
+                + style("label", f"attr='text-format' field='{month}' value='*mmmmm'"))
+
+    def panes(self) -> str:
+        return self.layer(1, "Line", self.label, 12, "center", "center", "attr='mark-markers-mode' value='all'") + self.layer(
+            2, "Circle", self.beside, LABEL, "left", "center", *self.UNSEEN)
+
+
 class LabelledLine(NamedLine):
     """A line with a number at every point: `label` holds those above the line, `beside` those below it."""
 

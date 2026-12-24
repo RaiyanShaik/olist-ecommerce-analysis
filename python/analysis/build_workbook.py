@@ -15,7 +15,7 @@ import pandas as pd
 import tableau_parts as parts
 from config import ROOT
 from tableau_parts import (
-    ACCENT, EMPTY, FOOTNOTE, GREY, INK, INTEGER, LABEL, LEFT, MUTED, NUMBER, RULE, TEXT, LabelledLine, NamedLine, Page, Sheet, Source,
+    ACCENT, EMPTY, FOOTNOTE, GREY, INK, INTEGER, LABEL, LEFT, MUTED, NUMBER, RULE, TEXT, LabelledLine, MonthLine, Page, Sheet, Source,
     StateMap,
 )
 
@@ -247,6 +247,7 @@ SOURCES = {s.name: s for s in (
     revenue(), customer_dots(), customers(), returns(), reviews(), satisfaction(), regions(), states(), late_risk(),
     slow_sellers(), channels(), landing_pages())}
 
+EDGE = pd.Timedelta(days=11)  # room for the first and last dots
 MONTH, STATE, ALL_YEARS = ("purchase_month", "Month-Trunc"), ("customer_state",), {"years": "2017 and 2018"}
 FIRST, LAST = pd.Timestamp("2017-01-01"), pd.Timestamp("2018-08-01")
 SHARE = ("share", "Avg")
@@ -277,9 +278,9 @@ THEME_SCALE = (-0.05, 0.72)
 SHEETS = [
     *(number(f"{name}, 2018", "revenue", (f"{field}_2018", "User"), beside=(f"{field}_2017", "User"), text=NUMBER, shared=STATE,
              filters={"view": "month"}) for name, field in (("Revenue", "revenue"), ("Orders", "orders"), ("Average order", "average"))),
-    NamedLine("Revenue by month", SOURCES["revenue"], rows=[("thousands", "User"), ("name_height", "User")], cols=[MONTH],
+    MonthLine("Revenue by month", SOURCES["revenue"], rows=[("thousands", "User"), ("name_height", "User")], cols=[MONTH],
               label=("dot", "User"), beside=("dot_name", "User"), tooltip=[("orders", "Sum")], shared=STATE, filters={"view": "month"},
-              show=[("thousands", "User")], scales=[(MONTH, "cols", f"#{FIRST:%Y-%m-%d}#", f"#{LAST:%Y-%m-%d}#")]),
+              show=[("thousands", "User"), MONTH], scales=[(MONTH, "cols", f"#{FIRST - EDGE:%Y-%m-%d}#", f"#{LAST + EDGE:%Y-%m-%d}#")]),
     Sheet("New and repeat orders", SOURCES["revenue"], rows=[("buyers", "None")], cols=[("orders", "Sum")], label=("orders", "Sum"),
           color=("buyers", "None"), shared=STATE, filters={"view": "new or repeat"}, size=0.65),
     Sheet("Customer dots", SOURCES["customer_dots"], rows=[("dot_row", "None")], cols=[("dot_column", "None")], mark="Circle",
@@ -344,9 +345,9 @@ def revenue_page() -> Page:
         page.chart(f"{name}, 2018", x, 230, 390, 56)
     page.rule(300)
     page.titled(LEFT, 312, 400, "Revenue rose through 2017, then leveled off", "Revenue each month, R$ thousands")
-    page.chart("Revenue by month", LEFT, 366, 390, 370)
-    for year, share in (("2017", 0), ("2018", 12 / 19)):
-        page.text(LEFT + 46 + 330 * share, 738, 50, 22, (year, FOOTNOTE, MUTED, False))
+    page.chart("Revenue by month", LEFT, 366, 390, 362)
+    for year, x in (("2017", 104), ("2018", 301)):  # under each January
+        page.text(x, 730, 50, 22, (year, FOOTNOTE, MUTED, False))
     page.titled(476, 312, 380, "Nearly every order is a first order", "Orders delivered, January to August")
     for i, (who, color) in enumerate((("New\ncustomers", ACCENT), ("Repeat\ncustomers", INK))):
         page.text(476, 382 + 160 * i, 90, 44, (who, LABEL, color, True))
