@@ -19,6 +19,8 @@
 
 From January to August, revenue rose from R$3.5M in 2017 to R$8.5M in 2018. New customers placed 96% of the added orders, while the average order barely moved (R$158 to R$160).
 
+I also tested whether a first order predicts who comes back. It did no better than guessing ([details](docs/CASE_STUDY.md#8-a-model-cannot-tell-who-will-come-back)).
+
 ### 2. Buyers of several items say something is missing
 
 A **bad review** means 1 or 2 stars. Late orders are far more likely to get one (62% against 9%). But most deliveries arrive on time, so on-time orders still receive two in three bad reviews on delivered orders.
@@ -27,19 +29,11 @@ On on-time orders with two or more items, **61% of written complaints** mention 
 
 ![Buyer satisfaction page of dashboard 1.1](tableau/screenshots/3_buyer_satisfaction.png)
 
-### 3. The first order does not tell you who will come back
-
-I built a repeat-purchase (churn) model to find the customers most likely to return. **It did no better than guessing.** Shown one customer who came back and one who did not, it picked the right one 53% of the time. A coin toss gets 50%, which is inside the model's range of 49% to 57%.
-
-![Customers who came back, by the model's ranking](docs/results/figures/return_model.png)
-
-This does not mean nothing is linked to coming back. Buyers who left 1-2 stars returned slightly less often (1.4% against 1.8%). The link is too weak to pick out individual customers, so do not target return offers with this data.
-
 ## The seller side
 
 A **lead** is a business that showed interest in selling on Olist.
 
-### 4. Paid and organic search sign up sellers equally well
+### 3. Paid and organic search sign up sellers equally well
 
 | Channel, 2018 | Leads | Signed up | Signed sellers with a sale within 90 days* |
 |---|---|---|---|
@@ -56,7 +50,7 @@ A **lead** is a business that showed interest in selling on Olist.
 
 ![Share of 2018 seller leads that signed up, by channel](docs/results/figures/channel_signup.png)
 
-### 5. A few landing pages sign up far more sellers
+### 4. A few landing pages sign up far more sellers
 
 The pages that did best in January-February 2018 kept their lead in March-May: 21.1% of their leads signed up, against 7.9% for the other large pages.
 

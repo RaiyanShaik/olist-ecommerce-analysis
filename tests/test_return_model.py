@@ -41,8 +41,7 @@ def test_the_write_ups_match_the_output():
         assert f"| {name} | {row[0]} | {row[1]} to {row[2]} |" in case
     assert f"scored {logistic_180[0]} and {boosting_180[0]}" in case
     assert f"({boosting_180[1]} to {boosting_180[2]})" in case
-    whole = [f"{float(n[:-1]):.0f}%" for n in logistic]
-    assert f"the right one {whole[0]} of the time" in readme and f"range of {whole[1]} to {whole[2]}" in readme
+    assert "It did no better than guessing" in readme
     assert OUTPUT.count("no better than guessing") == 3 and "): useful" not in OUTPUT
     tenths = pd.read_csv(ROOT / "docs/results/return_model_tenths.csv")
     assert f"{tenths['returned'].sum()} of {tenths['customers'].sum():,} customers came back" in case
