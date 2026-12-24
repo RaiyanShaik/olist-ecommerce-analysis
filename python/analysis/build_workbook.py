@@ -353,8 +353,8 @@ def revenue_page() -> Page:
         for n, year in enumerate(("2017", "2018")):
             page.text(566, 394 + 160 * i + 80 * n, 44, 24, (year, 10, MUTED, False))
     page.chart("New and repeat orders", 612, 366, 252, 320)
-    page.advice(882, 316, 200, ["Olist has to keep finding new customers to keep growing, because so few orders come from people "
-                                "who bought before."], "Do those buyers come back?", title="What this means")
+    page.advice(882, 316, 200, ["Growth came from reaching more people, not from bigger orders."],
+                "How many of them buy again?", title="What this means")
     page.footnote("Delivered orders, January 2017 to August 2018. First order = a customer's first day of buying in this data. "
                   f"R$ = Brazilian reais. The headings describe all states together. {CREDIT}")
     return page
@@ -362,8 +362,9 @@ def revenue_page() -> Page:
 
 def customers_page() -> Page:
     page = new_page(2)
-    page.top("New customers drove Olist's growth. Do they come back?",
-             [("Only 2 in 100", True), (" customers bought a second time", False)], "So each first order has to go right.")
+    page.top("A first order is only a start. How many customers buy again?",
+             [("Only 2 in 100", True), (" customers bought a second time", False)],
+             "So Olist has to keep finding new customers, and each first order has to go right.")
     page.chart("Customer dots", LEFT, 188, 440, 118)
     page.text(LEFT, 312, 460, 26, ("Each dot is 1 of every 100 customers. Orange dots bought again.", 10, MUTED, False))
     for x, name, what, detail in ((556, "Customers", "customers", "placed at least one order"),
@@ -385,7 +386,7 @@ def customers_page() -> Page:
                                 "2. Put more effort into the first order, since most buyers place only one."],
                 "What goes wrong for buyers?")
     page.footnote("Canceled and unavailable orders excluded. Many customers had little time to return: of those with a full year, 3 in 100 did. "
-                  f"Revenue counts delivered orders. {CREDIT}")
+                  f"Revenue and the monthly line use delivered orders. {CREDIT}")
     return page
 
 

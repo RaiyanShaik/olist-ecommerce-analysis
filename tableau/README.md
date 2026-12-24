@@ -7,7 +7,7 @@ Each page asks a question, answers it in the headline, shows the evidence and sa
 | Page | Question | Files | Control |
 |---|---|---|---|
 | 1. Revenue | Where did growth come from? | `monthly_revenue`, `growth` | Buyer's state (moves every number and chart) |
-| 2. Customers | Do buyers come back? | `repeat_summary`, `customer_segments`, `cohorts`, `repeat_after_review` | None |
+| 2. Customers | How many customers buy again? | `repeat_summary`, `customer_segments`, `cohorts`, `repeat_after_review` | None |
 | 3. Buyer satisfaction | What goes wrong for buyers? | `complaints_by_group` | Year (moves every number and chart) |
 | 4. Shipping | Does the delay start with the seller or on the way? | `state_performance`, `late_handoff`, `handoff_risk`, `seller_watch` | None (hover the map for each state) |
 | 5. Seller channels | Which channels bring in sellers? | `channel_funnel`, `landing_pages` | None |
