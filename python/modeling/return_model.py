@@ -124,8 +124,7 @@ def draw(table: pd.DataFrame) -> None:
     axis.annotate(f"Average: {average:.1f}", (10.45, average), xytext=(4, 0), textcoords="offset points", va="center",
                   color="#c2410c", fontweight="bold", annotation_clip=False)
     for tenth, value in zip(table["tenth"], rate):
-        axis.annotate(f"{value:.1f}", (tenth, value), xytext=(0, -5), textcoords="offset points",
-                      ha="center", va="top", fontsize=9)
+        axis.annotate(f"{value:.1f}", (tenth, 0), xytext=(0, 6), textcoords="offset points", ha="center", fontsize=9)
     axis.set_xticks(range(1, 11), ["1\nmost likely", *map(str, range(2, 10)), "10\nleast likely"])
     axis.set_yticks([])
     axis.set_xlim(0.4, 10.6)

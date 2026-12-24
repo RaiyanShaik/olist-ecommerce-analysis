@@ -121,7 +121,7 @@ Each finding had a pass mark written into [deeper_tests.py](../python/analysis/d
 
 ![Customers who came back, by the model's ranking](results/figures/return_model.png)
 
-If the model worked, the bars would fall from left to right. They do not.
+If the model worked, the bars would fall steadily from left to right. The first two are the highest, but the rest go down and up again, and differences this size are common by chance.
 
 - **It is not proof of "no link".** 1-2 star buyers do return slightly less (section 7). That link is real enough to measure across 50,000 customers, but too weak to sort them one by one.
 - **A longer window barely helps.** Over 180 days the two models scored 53.6% and 54.5%. The second is just above guessing (51.2% to 58.1%) and still short of the 60% set as "useful" before the first run.
