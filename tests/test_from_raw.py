@@ -180,3 +180,18 @@ def test_missing_parts_are_reported_in_every_large_category(raw):
     assert len(several) == 7
     assert [round(100 * share) for share in (several.min(), several.max(), single.min(), single.max())] == [58, 66, 5, 9]
     assert "in each of the seven categories with 100 or more such reviews, 58-66% mention a missing part, against 5-9%" in text("docs/CASE_STUDY.md")
+
+
+def test_customers_grew_but_sales_per_customer_did_not(raw):
+    """The Revenue page's "What this means"."""
+    people = pd.read_csv(ORDERS / "olist_customers_dataset.csv")[["customer_id", "customer_unique_id"]]
+    items = pd.read_csv(ORDERS / "olist_order_items_dataset.csv")
+    paid = (items["price"] + items["freight_value"]).groupby(items["order_id"]).sum().rename("paid")
+    orders = raw[0][raw[0]["order_status"] == "delivered"].merge(people, on="customer_id").merge(paid, on="order_id")
+    when = orders["order_purchase_timestamp"]
+    year = when.dt.year.where((when.dt.month <= 8) & (when.dt.year >= 2017))
+    customers = orders.groupby(year)["customer_unique_id"].nunique()
+    each = orders.groupby(year)["paid"].sum() / customers
+    assert customers.to_dict() == {2017: 21404, 2018: 51612}
+    assert round(customers[2018] / customers[2017], 1) == 2.4
+    assert round(100 * (each[2018] / each[2017] - 1)) == 1

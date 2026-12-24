@@ -430,7 +430,7 @@ def revenue_page() -> Page:
         page.text(882, 364 + 36 * n, 150, 26, (name, 10, INK, False))
     page.chart("Category revenue", 1024, 366, 156, 180)
     page.chart("Category growth", 1180, 361, 56, 180)
-    page.advice(882, 566, 172, ["Growth came from reaching more people in many categories, not from bigger orders or one popular product."],
+    page.advice(882, 566, 172, ["Olist grew by gaining new customers across many categories, not by selling more to each customer."],
                 ("How many of them buy again?", 271), title="What this means")
     page.footnote("Delivered orders, January 2017 to August 2018. First order = a customer's first day of buying in this data. "
                   f"R$ = Brazilian reais. The headings describe all of Brazil, even when one state is selected. {CREDIT}")

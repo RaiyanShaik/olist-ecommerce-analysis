@@ -70,7 +70,7 @@ def test_revenue_charts_count_the_same_orders_in_every_state():
 
 def test_the_five_largest_categories_more_than_doubled():
     says(REVENUE, "Top 5 categories more than doubled in sales Product revenue, January to August: 2017 and 2018")
-    says(REVENUE, "in many categories, not from bigger orders or one popular product")
+    says(REVENUE, "Olist grew by gaining new customers across many categories, not by selling more to each customer.")
     sales = load("top_categories").pivot_table(index="category", columns="year", values="revenue", aggfunc="sum").fillna(0)
     assert list(sales[2018].nlargest(5).index) == list(TOP_CATEGORIES) and set(sales.sum(axis=1).nlargest(5).index) == set(TOP_CATEGORIES)
     assert (sales.loc[list(TOP_CATEGORIES), 2018] / sales.loc[list(TOP_CATEGORIES), 2017]).min() > 2
