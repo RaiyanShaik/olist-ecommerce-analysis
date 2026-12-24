@@ -90,6 +90,12 @@ def test_dashboard_headlines(raw):
     days = placed.groupby("customer_unique_id")["day"].nunique()
     export = pd.read_csv(ROOT / "tableau/exports/repeat_summary.csv").iloc[0]
     assert (len(days), (days > 1).sum()) == (export["customers"], export["repeat_customers"])
+    assert round(100 * (days > 1).mean()) == 2  # "2 in 100", every customer
+    visits = placed.drop_duplicates(["customer_unique_id", "day"]).sort_values("day")
+    visits = visits.groupby("customer_unique_id")["day"].agg(first="first", second=lambda d: d.iloc[1] if len(d) > 1 else pd.NaT)
+    year = visits[visits["first"] <= pd.Timestamp("2018-08-29") - pd.Timedelta(days=365)]
+    within = (year["second"] - year["first"]).dt.days <= 365
+    assert (len(year), within.sum()) == (21913, 730)  # "3 in 100", customers with a full year
 
     placed["first"] = placed["day"] == placed.groupby("customer_unique_id")["day"].transform("min")
     when = placed["order_purchase_timestamp"]

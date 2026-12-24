@@ -385,7 +385,8 @@ def customers_page() -> Page:
     page.advice(882, 366, 250, ["1. Contact customers who leave 1-2 stars, and test an offer to win them back.",
                                 "2. Put more effort into the first order, since most buyers place only one."],
                 "What goes wrong for buyers?")
-    page.footnote("Canceled and unavailable orders excluded. Many customers had little time to return: of those with a full year, 3 in 100 did. "
+    page.footnote("2 in 100 counts every customer, including recent ones who had little time to return. Of customers with a full year "
+                  "after their first order, 3 in 100 bought again within that year. Canceled and unavailable orders excluded. "
                   f"Revenue and the monthly line use delivered orders. {CREDIT}")
     return page
 
