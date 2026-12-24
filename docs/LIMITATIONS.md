@@ -12,7 +12,7 @@ Status: **Open** (still applies), **Handled** (the analysis works around it), **
 | 2 | No record of visits or product views | No on-site conversion rate | Open |
 | 3 | Observed data only, no experiment | Findings are associations, not causes | Open |
 | 4 | Data is from 2016 to August 2018, one Brazilian company | May not hold today or elsewhere | Open |
-| 5 | 2016 is sparse; September and October 2018 hold 20 orders | Trends start in 2017 and end in August 2018 | Handled |
+| 5 | 2016 is sparse; September and October 2018 hold 20 orders | Trends start in 2017 and end in August 2018. Growth compares January to August of both years, never eight months with a full year | Handled |
 | 6 | Recent customers had little time to return | Compare equal follow-up windows | Handled |
 | 7 | Only one Black Friday (2017) | No yearly pattern for sales events | Open |
 | 8 | One review per order; 547 extra review rows | Latest answer is kept | Handled |

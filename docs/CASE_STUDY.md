@@ -26,7 +26,7 @@ The data answers the first only in part. It shows where reviews go wrong, but no
 3. **Tableau:** five pages, told as one story, built from files that hold counts only.
 4. **Repeat-purchase model:** trained on earlier customers and tested on later ones.
 
-A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders.
+A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different days. **Revenue** is item price plus freight on delivered orders: what buyers paid, not Olist's own income.
 
 ## What we found
 
@@ -38,6 +38,8 @@ A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different day
 | Revenue | R$3.47M | R$8.45M |
 | Average order | R$158 | R$160 |
 | Placed on the buyer's first day of buying | 98.6% | 97.2% |
+
+The data ends in August 2018, so both years use the same eight months. Setting those eight months against all of 2017 (R$6.92M) would be unfair: growth would look like 1.2 times instead of 2.4.
 
 Revenue grew because there were more orders, not bigger ones, and nearly all came from new buyers. It was not one popular product either: the five largest categories each more than doubled, no category brought more than 12% of the growth, and no single product more than about 1%. 2017 was an early, fast-growing year, so this rate of growth should not be expected to continue.
 
@@ -167,6 +169,7 @@ One idea remains open: Black Friday 2017 first-time buyers returned less within 
 - No record of visits or product views. *No on-site conversion rate.*
 - Observed data only, no experiment. *Findings are associations, not causes.*
 - Data is from 2016 to August 2018, one Brazilian company. *May not hold today or elsewhere.*
+- Delivered orders end in August 2018. *Growth compares January to August of both years; nothing here shows how 2018 ended.*
 - Only one Black Friday (2017). *No yearly pattern for sales events.*
 - 5,127 review surveys sent before the parcel arrived, and 2,865 for orders with no recorded delivery. *Late-order scores partly rate the wait.*
 - One review and one delivery date per order, even with several sellers or items. *Can't tell which seller or parcel caused a low review.*

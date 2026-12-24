@@ -411,28 +411,28 @@ def revenue_page() -> Page:
              [("Sales grew because of ", False), ("new customers", True), (", not bigger orders", False)],
              "Of the orders added from 2017 to 2018, 96% came from people buying for the first time.")
     page.dropdown("Revenue by month", "customer_state", 1070, 164, several=True)
-    for x, name, detail in ((LEFT, "Revenue", "item price plus freight"), (444, "Orders", "delivered, same eight months each year"),
+    for x, name, detail in ((LEFT, "Revenue", "item price plus freight"), (444, "Orders", "same eight months each year"),
                             (842, "Average order", "revenue ÷ orders")):
-        page.titled(x, 184, 380, f"{name}, January to August 2018", detail)
+        page.titled(x, 184, 380, f"{'Orders delivered' if name == 'Orders' else name}, Jan-Aug 2018", detail)
         page.chart(f"{name}, 2018", x, 230, 390, 56)
     page.rule(300)
     page.titled(LEFT, 312, 400, "Revenue rose through 2017, then leveled off", "R$ thousands, one dot per month")
     page.chart("Revenue by month", LEFT, 366, 390, 380)
-    page.titled(476, 312, 380, "Nearly every order is a first order", "Orders delivered, January to August")
+    page.titled(476, 312, 380, "Nearly every order is a first order", "Orders delivered, Jan-Aug")
     for i, (who, color) in enumerate((("New\ncustomers", ACCENT), ("Repeat\ncustomers", INK))):
         page.text(476, 382 + 160 * i, 90, 44, (who, LABEL, color, True))
         for n, year in enumerate(("2017", "2018")):
             page.text(566, 394 + 160 * i + 80 * n, 44, 24, (year, 10, MUTED, False))
     page.chart("New and repeat orders", 612, 366, 252, 320)
-    page.text(882, 312, 356, 44, ("Top 5 categories more than doubled in sales\n", TEXT, INK, True), ("Product revenue, January to August: ", FOOTNOTE, MUTED, False),
+    page.text(882, 312, 356, 44, ("Top 5 categories more than doubled in sales\n", TEXT, INK, True), ("Product revenue, Jan-Aug: ", FOOTNOTE, MUTED, False),
               ("2017", FOOTNOTE, "#8a8a8a", True), (" and ", FOOTNOTE, MUTED, False), ("2018", FOOTNOTE, INK, True))
     for n, name in enumerate(TOP_CATEGORIES.values()):
         page.text(882, 364 + 36 * n, 150, 26, (name, 10, INK, False))
     page.chart("Category revenue", 1024, 366, 156, 180)
     page.chart("Category growth", 1180, 361, 56, 180)
-    page.advice(882, 566, 172, ["Olist grew by gaining new customers across many categories, not by selling more to each customer."],
+    page.advice(882, 566, 172, ["Sales grew from new customer purchases across many product categories, not from a few popular products or selling more to each customer."],
                 ("How many of them buy again?", 271), title="What this means")
-    page.footnote("Delivered orders, January 2017 to August 2018. First order = a customer's first day of buying in this data. "
+    page.footnote("Delivered orders. The data ends in August 2018, so 2017 is compared on the same eight months. Revenue is what buyers paid, not Olist's own income. First order = a customer's first day of buying in this data. "
                   f"R$ = Brazilian reais. The headings describe all of Brazil, even when one state is selected. {CREDIT}")
     return page
 

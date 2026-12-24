@@ -156,7 +156,9 @@ def test_growth_was_spread_over_categories(raw):
         sales = sold.assign(**{column: sold[column].fillna("none")}).pivot_table(index=column, columns="year", values="value", aggfunc="sum").fillna(0)
         gained = sales[2018] - sales[2017]
         assert gained.max() / gained.sum() < most
-        if column == "product_category_name":
+        if column == "product_id":  # "not from a few popular products"
+            assert gained.nlargest(10).sum() / gained.sum() < 0.07
+        else:
             top = sales.loc[sales[2018].nlargest(5).index]
             assert (top[2018] / top[2017]).min() > 2
             export = pd.read_csv(ROOT / "tableau/exports/top_categories.csv").groupby(["category", "year"])["revenue"].sum()
@@ -195,3 +197,19 @@ def test_customers_grew_but_sales_per_customer_did_not(raw):
     assert customers.to_dict() == {2017: 21404, 2018: 51612}
     assert round(customers[2018] / customers[2017], 1) == 2.4
     assert round(100 * (each[2018] / each[2017] - 1)) == 1
+
+
+def test_delivered_orders_end_in_august_2018(raw):
+    """Why the Revenue page compares January to August, not full years."""
+    orders = raw[0]
+    last = orders.loc[orders["order_status"] == "delivered", "order_purchase_timestamp"].max()
+    assert (last.year, last.month) == (2018, 8)
+    assert "The data ends in August 2018" in text("python/analysis/build_workbook.py")
+    items = pd.read_csv(ORDERS / "olist_order_items_dataset.csv")
+    paid = (items["price"] + items["freight_value"]).groupby(items["order_id"]).sum().rename("paid")
+    done = orders[orders["order_status"] == "delivered"].merge(paid, on="order_id")
+    when = done["order_purchase_timestamp"].dt
+    year, early = when.year, when.month <= 8
+    full, this_year, same_months = (done.loc[rows, "paid"].sum() for rows in (year == 2017, year == 2018, (year == 2017) & early))
+    assert round(full / 1e6, 2) == 6.92 and round(this_year / full, 1) == 1.2 and round(this_year / same_months, 1) == 2.4
+    assert "all of 2017 (R$6.92M) would be unfair: growth would look like 1.2 times instead of 2.4" in text("docs/CASE_STUDY.md")

@@ -17,7 +17,7 @@
 
 ### 1. Growth came from new customers, not bigger orders
 
-From January to August, revenue rose from R$3.5M in 2017 to R$8.5M in 2018. New customers placed 96% of the added orders, while the average order barely moved (R$158 to R$160).
+From January to August, revenue rose from R$3.5M in 2017 to R$8.5M in 2018 (the data ends in August 2018, so both years use the same months). New customers placed 96% of the added orders, while the average order barely moved (R$158 to R$160).
 
 I also tested whether a first order predicts who comes back. It did no better than guessing ([details](docs/CASE_STUDY.md#8-a-model-cannot-tell-who-will-come-back)).
 
