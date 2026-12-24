@@ -15,7 +15,7 @@ import pandas as pd
 import tableau_parts as parts
 from config import ROOT
 from tableau_parts import (
-    ACCENT, EMPTY, FOOTNOTE, GREY, INK, INTEGER, LABEL, LEFT, MUTED, NUMBER, RULE, TEXT, NamedLine, Page, Sheet, Source,
+    ACCENT, EMPTY, FOOTNOTE, GREY, INK, INTEGER, LABEL, LEFT, MUTED, NUMBER, RULE, TEXT, LabelledLine, NamedLine, Page, Sheet, Source,
     StateMap,
 )
 
@@ -38,7 +38,7 @@ SEARCH = ("paid search", "organic search")
 parts.SHARED_FILTERS |= {("revenue", "customer_state"): 11, ("satisfaction", "years"): 12}
 parts.DIMENSIONS |= {"customer_state", "view", "buyers", "purchase_month", "dot_row", "dot_column", "dot", "month_number",
                      "review", "years", "kind", "theme", "side", "bound", "region", "state_name", "country", "group",
-                     "channel", "pages", "note", "shown", "problem"}
+                     "channel", "pages", "note", "above", "below", "problem"}
 parts.CONTINUOUS |= {"bound"}
 parts.CAPTIONS |= {"customer_state": "Buyer's state", "years": "Year"}
 parts.FORMATS |= {**dict.fromkeys(["orders", "customers", "repeat_customers", "leads", "signed", "reviewed", "bad"], INTEGER),
@@ -142,10 +142,14 @@ def returns() -> Source:
     frame = read("cohorts").groupby("months_since_first", as_index=False)[["cohort_size", "active_customers"]].sum()
     frame = frame.rename(columns={"months_since_first": "month_number"})
     rate = 1000 * frame["active_customers"] / frame["cohort_size"]
-    # Three labels are enough to read the line. The blanks move the last one clear of it.
-    frame["shown"] = [{1: "", 6: "", 12: "\u00a0" * 4}[month] + f"{value:.1f}" if month in (1, 6, 12) else ""
+    # Every month has its number, placed where the line does not cross it: below the line where it bottoms out,
+    # and a little to the right (the blanks) where it falls steeply.
+    below, right = (3, 9), {2: 8, 12: 4}
+    frame["above"] = [("\u00a0" * right.get(month, 0) + f"{value:.1f}") * (month not in below)
                       for month, value in zip(frame["month_number"], rate)]
-    return Source("returns", frame, {"per_1000": ("Bought again, per 1,000", "1000 * SUM([active_customers]) / SUM([cohort_size])", "n0.0")})
+    frame["below"] = [f"{value:.1f}" * (month in below) for month, value in zip(frame["month_number"], rate)]
+    return Source("returns", frame, {"per_1000": ("Bought again, per 1,000", "1000 * SUM([active_customers]) / SUM([cohort_size])", "n0.0"),
+                                       "height": ("Label height", "1000 * SUM([active_customers]) / SUM([cohort_size])", "n0.0")})
 
 
 def reviews() -> Source:
@@ -283,9 +287,9 @@ SHEETS = [
     number("Customers", "customers", ("customers", "Sum")),
     number("Bought again", "customers", ("repeat_customers", "Sum")),
     number("Revenue from one-time buyers", "customers", SHARE),
-    Sheet("Returns by month", SOURCES["returns"], rows=[("per_1000", "User")], cols=[("month_number", "None")], mark="Line",
-          markers=True, label=("shown", "Max"), side="top", show=[("month_number", "None")],
-          scales=[(("per_1000", "User"), "rows", 0, 6)]),
+    LabelledLine("Returns by month", SOURCES["returns"], rows=[("per_1000", "User"), ("height", "User")],
+                 cols=[("month_number", "None")], label=("above", "Max"), beside=("below", "Max"), show=[("month_number", "None")],
+                 scales=[(("per_1000", "User"), "rows", 0, 6)]),
     bars("Returns after a review", "reviews", "review", 21, ("per_1000", "User"), sort=None, label=("per_1000", "User")),
     *(column(f"{name} by kind of order", "satisfaction", "kind", field, filters={"view": "orders", **ALL_YEARS})
       for name, field in (("Reviewed orders", ("reviewed", "Sum")), ("Bad reviews", ("bad", "Sum")), ("Chance", SHARE))),

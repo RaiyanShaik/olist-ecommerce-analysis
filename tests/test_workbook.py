@@ -95,8 +95,8 @@ def test_few_return_in_any_month_and_fewer_after_the_first():
     per_1000 = 1000 * frame["active_customers"] / frame["cohort_size"]
     assert list(per_1000.index) == list(range(1, 13))
     assert per_1000.max() == per_1000[1] < 5
-    labels = {month: words.strip() for month, words in frame["shown"].items() if words}
-    assert labels == {month: f"{per_1000[month]:.1f}" for month in (1, 6, 12)}
+    labels = (frame["above"] + frame["below"]).str.strip()  # every month has one number, above or below the line
+    assert labels.to_dict() == {month: f"{value:.1f}" for month, value in per_1000.items()}
 
 
 def test_unhappy_buyers_return_a_little_less():

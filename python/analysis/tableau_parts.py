@@ -248,25 +248,35 @@ class NamedLine(Sheet):
         return super().rules() + (f"<style-rule element='axis'><encoding attr='space' class='0' field='{dot}' "
                                   "field-type='quantitative' fold='true' scope='rows' synchronized='true' type='space' /></style-rule>")
 
-    def panes(self) -> str:
-        tips = "".join(f"<tooltip column='{self.ref(f)}' />" for f in self.tooltip)
+    # The second layer's circles are see-through. They only hold its words clear of the line.
+    UNSEEN = ("attr='mark-transparency' value='0'", "attr='size' value='1'")
 
-        def layer(number, mark, words, size, side, *more) -> str:
-            look = style("mark", f"attr='mark-color' value='{self.paint}'", "attr='mark-labels-show' value='true'",
-                         "attr='mark-labels-cull' value='false'", *more)
-            look += style("datalabel", "attr='font-weight' value='bold'", f"attr='font-size' value='{size}'",
-                          f"attr='color' value='{self.paint}'", "attr='color-mode' value='user'")
-            look += style("cell", f"attr='text-align' value='{side}'", "attr='vertical-align' value='center'")
-            return (f"<pane id='{number}' y-axis-name='{self.ref(self.rows[number - 1])}'><view><breakdown value='auto' /></view>"
-                    f"<mark class='{mark}' /><encodings><text column='{self.ref(words)}' />{tips}</encodings>"
-                    f"<style>{look}</style></pane>")
-        # The second layer's circles are see-through. They only hold the name clear of the dot.
-        return layer(1, "Line", self.label, 12, "center") + layer(
-            2, "Circle", self.beside, LABEL, "left", "attr='mark-transparency' value='0'", "attr='size' value='1'")
+    def layer(self, number, mark, words, size, across, up, *more) -> str:
+        tips = "".join(f"<tooltip column='{self.ref(f)}' />" for f in self.tooltip)
+        look = style("mark", f"attr='mark-color' value='{self.paint}'", "attr='mark-labels-show' value='true'",
+                     "attr='mark-labels-cull' value='false'", *more)
+        look += style("datalabel", "attr='font-weight' value='bold'", f"attr='font-size' value='{size}'",
+                      f"attr='color' value='{self.paint}'", "attr='color-mode' value='user'")
+        look += style("cell", f"attr='text-align' value='{across}'", f"attr='vertical-align' value='{up}'")
+        return (f"<pane id='{number}' y-axis-name='{self.ref(self.rows[number - 1])}'><view><breakdown value='auto' /></view>"
+                f"<mark class='{mark}' /><encodings><text column='{self.ref(words)}' />{tips}</encodings>"
+                f"<style>{look}</style></pane>")
+
+    def panes(self) -> str:
+        return self.layer(1, "Line", self.label, 12, "center", "center") + self.layer(
+            2, "Circle", self.beside, LABEL, "left", "center", *self.UNSEEN)
 
     def shelves(self) -> tuple[str, str]:
         rows, cols = super().shelves()
         return rows.replace(" / ", " + "), cols
+
+
+class LabelledLine(NamedLine):
+    """A line with a number at every point: `label` holds those above the line, `beside` those below it."""
+
+    def panes(self) -> str:
+        return self.layer(1, "Line", self.label, LABEL, "center", "top", "attr='mark-markers-mode' value='all'") + self.layer(
+            2, "Circle", self.beside, LABEL, "center", "bottom", *self.UNSEEN)
 
 
 class StateMap(Sheet):
