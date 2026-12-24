@@ -7,7 +7,8 @@ import zipfile
 import pandas as pd
 import pytest
 
-from build_workbook import BEFORE, BY_NAME, CHANNELS, EXPORTS, FEWEST_SELLERS, PAGES, SEARCH, SHEETS, SOURCES
+from build_workbook import BEFORE, BY_NAME, CHANNELS, EXPORTS, FEWEST_SELLERS, PAGES, SEARCH, SHEETS, SOURCES, TOP_CATEGORIES
+from tableau_parts import fixed_id
 
 REVENUE, CUSTOMERS, SATISFACTION, SHIPPING, SELLERS = PAGES
 
@@ -67,6 +68,17 @@ def test_revenue_charts_count_the_same_orders_in_every_state():
     assert all(BY_NAME[name].shared == ("customer_state",) for name in REVENUE.charts)
 
 
+def test_the_five_largest_categories_more_than_doubled():
+    says(REVENUE, "Nationally, the top 5 more than doubled Category revenue, January to August: 2017 and 2018")
+    says(REVENUE, "in many categories, not from bigger orders or one popular product")
+    sales = load("top_categories").pivot_table(index="category", columns="year", values="revenue", aggfunc="sum").fillna(0)
+    assert list(sales[2018].nlargest(5).index) == list(TOP_CATEGORIES) and set(sales.sum(axis=1).nlargest(5).index) == set(TOP_CATEGORIES)
+    assert (sales.loc[list(TOP_CATEGORIES), 2018] / sales.loc[list(TOP_CATEGORIES), 2017]).min() > 2
+    drawn = SOURCES["revenue"].frame.query("view == 'category'")
+    assert drawn["sales"].sum() == pytest.approx(sales.loc[list(TOP_CATEGORIES)].to_numpy().sum())
+    assert (drawn.groupby("customer_state").size() == 15).all()  # every state keeps the same rows
+
+
 def test_black_friday_is_named_only_where_its_name_has_room():
     """The name covers the months just before November, so the line must stay below it there."""
     frame = SOURCES["revenue"].frame.query("november > 0")
@@ -114,8 +126,8 @@ def test_the_satisfaction_headings_hold_for_every_year(years):
     headline(SATISFACTION, "6 in 10 complaints about multi-item orders say something is missing")
     frame = SOURCES["satisfaction"].frame.query("years == @years")
     themes = frame[frame["view"] == "themes"].set_index(["theme", "kind"])["share"]
-    assert round(10 * themes["Missing part", "Two or more items"]) == 6
-    assert themes.xs("Two or more items", level="kind").idxmax() == "Missing part"
+    assert round(10 * themes["Something missing", "Two or more items"]) == 6
+    assert themes.xs("Two or more items", level="kind").idxmax() == "Something missing"
     assert themes.max() < 0.70  # inside the chart's scale
     orders = frame[frame["view"] == "orders"].sort_values("place")
     assert orders["share"].is_monotonic_increasing and len(orders) == 4
@@ -193,6 +205,13 @@ def test_every_page_has_a_question_a_finding_and_what_follows():
         assert any(words.endswith("?") for words in page.words), page.name
         assert any(words.startswith(("What to do", "What this means")) for words in page.words), page.name
         assert "Source: Olist on Kaggle, CC BY-NC-SA 4.0." in page.words[-1], page.name
+
+
+def test_the_next_question_opens_the_next_page():
+    for page, following in zip(PAGES, PAGES[1:]):
+        (words,) = [text for text in page.words if text.startswith("Next: ")]
+        buttons = [b for b in ET.fromstring(page.xml()).iter("button") if b.findtext(".//caption") == words]
+        assert len(buttons) == 1 and fixed_id("window", following.name) in buttons[0].get("action"), page.name
 
 
 def test_every_chart_is_placed_once_and_inside_its_page():

@@ -6,7 +6,7 @@ Each page asks a question, answers it in the headline, shows the evidence and sa
 
 | Page | Question | Files | Control |
 |---|---|---|---|
-| 1. Revenue | Where did growth come from? | `monthly_revenue`, `growth` | Buyer's state (moves every number and chart) |
+| 1. Revenue | Where did growth come from? | `monthly_revenue`, `growth`, `top_categories` | Buyer's state (moves every number and chart) |
 | 2. Customers | How many customers buy again? | `repeat_summary`, `customer_segments`, `cohorts`, `repeat_after_review` | None |
 | 3. Buyer satisfaction | What goes wrong for buyers? | `complaints_by_group` | Year (moves every number and chart) |
 | 4. Shipping | Does the delay start with the seller or on the way? | `state_performance`, `late_handoff`, `handoff_risk`, `seller_watch` | None (hover the map for each state) |
@@ -29,7 +29,7 @@ Both versions use the same data. [Version 1.0 workbook](v1.0/olist_v1.0.twbx) ·
 | Page | Version 1.0 | Version 1.1 |
 |---|---|---|
 | Every page | Headline first, small page links | A question leads into the headline, the key words are orange, the links are bigger and "What to do" has its own box |
-| Revenue | Totals for all months, best-selling categories | January to August 2018 against 2017. Says what Olist is. Categories removed |
+| Revenue | Totals for all months, best-selling categories | January to August 2018 against 2017. Says what Olist is. The top 5 categories compare 2017 with 2018 instead of only ranking them |
 | Customers | Table of return rates for every starting month | 100 dots with 2 in orange, and one line for all months |
 | Buyer satisfaction | "Most negative reviews come from on-time orders", 24 complaint bars, reviews by delay | "6 in 10 complaints about multi-item orders say something is missing", counts for each kind of order, 6 rows of paired dots. Delay chart removed |
 | Shipping | "Customers in northern Brazil wait twice as long" | "7 in 10 late orders left the seller on time", one table by region, the map, and the risk when a seller ships late |

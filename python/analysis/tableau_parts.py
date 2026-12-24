@@ -358,14 +358,29 @@ class Page:
     def rule(self, y):
         self.block(LEFT, y, RIGHT - LEFT, 1, RULE)
 
-    def advice(self, x, y, h, lines, then="", title="What to do"):
+    def advice(self, x, y, h, lines, then=None, title="What to do"):
+        """`then` is the next page's question and the width of its line in pixels."""
         self.block(x, y, RIGHT - x, h, PANEL)
-        self.block(x, y, 4, h, INK)
         # Tableau drops runs that are only blank space, so each gap belongs to the words after it.
         runs = [(title, TEXT, INK, True)] + [("\n\n" + line, LABEL, INK, False) for line in lines]
-        if then:
-            runs += [("\n\nNext: ", LABEL, INK, True), (then, LABEL, INK, False)]
-        self.text(x + 12, y + 6, RIGHT - x - 16, h - 10, *runs)
+        room = 36 if then else 0
+        self.text(x + 12, y + 6, RIGHT - x - 16, h - 10 - room, *runs)
+        if then:  # the closing question opens the page that answers it
+            pages, (question, wide) = list(self.menu), then
+            words = f"Next: {question} \u2192"
+            self.words.append(words)
+            # Tableau centres a button's words and keeps 24 pixels free on each side, so the button starts left of the box.
+            self.link(x - 8, y + h - room - 6, wide + 48, 28, pages[pages.index(self.name) + 1], words, LABEL, CLEAR)
+        self.block(x, y, 4, h, INK)
+
+    def link(self, x, y, w, h, page, words, size, behind):
+        """Words that open another page."""
+        bold = "bold='true' " if behind == CLEAR else ""
+        self.place(x, y, w, h, "type='dashboard-object'", (
+            f"<button action='tabdoc:goto-sheet window-id=&quot;{fixed_id('window', page)}&quot;' button-type='text'>"
+            f"<button-visual-state><caption>{escape(words)}</caption><button-caption-font-style {bold}fontcolor='{INK}' "
+            f"fontname='{FONT}' fontsize='{size}' /><format attr='background-color' value='{behind}' />"
+            "</button-visual-state></button>"))
 
     def chart(self, name, x, y, w, h):
         self.charts.append(name)
@@ -392,11 +407,7 @@ class Page:
             if name == self.name:
                 self.text(x, 22, width, 34, (words, MENU, INK, True), center=True)
             else:
-                self.place(x, 22, width, 34, "type='dashboard-object'", (
-                    f"<button action='tabdoc:goto-sheet window-id=&quot;{fixed_id('window', name)}&quot;' button-type='text'>"
-                    f"<button-visual-state><caption>{words}</caption><button-caption-font-style fontcolor='{INK}' "
-                    f"fontname='{FONT}' fontsize='{MENU}' /><format attr='background-color' value='{PAGE}' />"
-                    "</button-visual-state></button>"))
+                self.link(x, 22, width, 34, name, words, MENU, PAGE)
             x += width + 14
         self.rule(63)
         self.text(LEFT, 69, 1188, 28, (question, LABEL, MUTED, False))

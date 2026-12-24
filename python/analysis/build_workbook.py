@@ -29,28 +29,33 @@ SHIPPED_FROM_SP = 71  # percent of delivered items; tests/test_exports.py checks
 FEWEST_SELLERS = 30  # channels with fewer signed sellers than this get no 90-day rate
 
 YEARS = {"2017 and 2018": (2017, 2018), "2017": (2017,), "2018": (2018,)}
-KINDS = {"On time, one item": "On time, one item", "On time, 2+ items": "On time, 2+ items, one seller",
-         "On time, several sellers": "On time, 2+ items, several sellers", "Late": "Late"}
+KINDS = {"On time, one item": "On time, one item", "On time, 2+ items": "On time, two or more items from one seller",
+         "On time, several sellers": "On time, two or more items from several sellers", "Late": "Late"}
 REGIONS = ["North", "Northeast", "Centre-West", "South", "Rest of Southeast", "São Paulo"]  # slowest delivery first
 CHANNELS = ["paid search", "organic search", "direct traffic", "referral", "social", "other", "email", "unknown or blank"]
 SEARCH = ("paid search", "organic search")
+THEME_NAMES = {"Missing part": "Something missing"}
+TOP_CATEGORIES = {"health beauty": "Health and beauty", "watches gifts": "Watches and gifts", "bed bath table": "Bed, bath and table",
+                  "sports leisure": "Sports and leisure", "computers accessories": "Computer accessories"}  # largest first
+PALE, DARK = "#cfcfcf", "#6b6b6b"  # 2017 and 2018
 
 parts.SHARED_FILTERS |= {("revenue", "customer_state"): 11, ("satisfaction", "years"): 12}
 parts.DIMENSIONS |= {"customer_state", "view", "buyers", "purchase_month", "dot_row", "dot_column", "dot", "month_number",
                      "review", "years", "kind", "theme", "side", "bound", "region", "state_name", "country", "group",
-                     "channel", "pages", "note", "above", "below", "problem"}
+                     "channel", "pages", "category", "bar", "note", "above", "below", "problem"}
 parts.CONTINUOUS |= {"bound"}
 parts.CAPTIONS |= {"customer_state": "Buyer's state", "years": "Year"}
 parts.FORMATS |= {**dict.fromkeys(["orders", "customers", "repeat_customers", "leads", "signed", "reviewed", "bad"], INTEGER),
                   "share": "p0%", "late_share": "p0.0%", "days": "n0", "sold_share": "p0%"}
-parts.COLORS |= {"buyers": {"New 2017": ACCENT, "New 2018": ACCENT, "Repeat 2017": GREY, "Repeat 2018": GREY},
+parts.COLORS |= {"bar": {f"{name}, {year}": color for name in TOP_CATEGORIES.values() for year, color in ((2017, PALE), (2018, DARK))},
+                 "buyers": {"New 2017": ACCENT, "New 2018": ACCENT, "Repeat 2017": GREY, "Repeat 2018": GREY},
                  "dot": {"Bought again": ACCENT, "Bought once": EMPTY}, "review": {"1-2 stars": INK, "3-5 stars": GREY},
                  "kind": dict(zip([*KINDS.values(), "Two or more items"], (GREY, ACCENT, ACCENT, INK, ACCENT))),
                  "group": {"Missed": INK, "Met": GREY, "Slowest in 2017": INK, "All others": GREY},
                  "channel": {c: ACCENT if c in SEARCH else "#dadada" if "unknown" in c else GREY for c in CHANNELS},
                  "pages": {"Best": INK, "Others": GREY},
                  # One colour for every problem. Colouring by a copy of the row's field keeps each line in its own row.
-                 "problem": dict.fromkeys(["Missing part", "Not received", "Wrong or not as shown", "Damaged or poor quality",
+                 "problem": dict.fromkeys(["Something missing", "Not received", "Wrong or not as shown", "Damaged or poor quality",
                                          "No help or refund", "Slow or late"], "#cfcfcf")}
 
 
@@ -71,6 +76,11 @@ def money(value: str) -> str:
             f'ELSE "R$" + STR(INT(ROUND({value} / 1000))) + "K" END)')
 
 
+def small_money(value: str) -> str:
+    """As above, with whole reais under R$10,000, so a small sale never reads as R$0K."""
+    return f'(IF {value} < 10000 THEN "R$" + {count(f"ROUND({value})")} ELSE {money(value)} END)'
+
+
 def count(value: str) -> str:
     whole = f"INT({value})"
     return (f'(IF {value} >= 1000 THEN STR(INT({whole} / 1000)) + "," + RIGHT("00" + STR({whole} % 1000), 3) '
@@ -88,6 +98,19 @@ THERE = "SUM([november])"
 ROOM = " AND ".join(f"SUM([november_less_{n}]) < 0.9 * {THERE}" for n in range(1, BEFORE + 1))
 
 
+def category_rows() -> pd.DataFrame:
+    """Three rows for each large category in every state: 2017, 2018 and a gap. Empty rows keep the chart's shape in small states."""
+    sales = read("top_categories").groupby(["customer_state", "category", "year"])["revenue"].sum()
+    rows = []
+    for state in sales.index.unique("customer_state"):
+        for n, (category, name) in enumerate(TOP_CATEGORIES.items()):
+            for step, year in enumerate((2017, 2018, None)):
+                value = sales.get((state, category, year), 0.0)
+                rows.append({"customer_state": state, "category": name, "bar": f"{name}, {year or 'gap'}", "place": 3 * n + step,
+                             "sales": value, "sales_2017": value * (year == 2017), "sales_2018": value * (year == 2018)})
+    return pd.DataFrame(rows).assign(view="category")
+
+
 def revenue() -> Source:
     months = read("monthly_revenue").assign(view="month")
     peak = pd.Timestamp("2017-11-01")
@@ -101,14 +124,15 @@ def revenue() -> Source:
     new = growth.assign(buyers="New " + growth["year"].astype(str), orders=growth["first_day_orders"])
     again = growth.assign(buyers="Repeat " + growth["year"].astype(str), orders=growth["orders"] - growth["first_day_orders"])
     pairs = pd.concat([new, again])[["customer_state", "buyers", "orders"]].assign(view="new or repeat")
-    frame = pd.concat([months.drop(columns="when"), pairs], ignore_index=True)
+    frame = pd.concat([months.drop(columns="when"), pairs, category_rows()], ignore_index=True)
     frame["customer_state"] = frame["customer_state"].map(read("state_performance").set_index("customer_state")["state_name"])
     assert frame["customer_state"].notna().all(), "a state has no name"
-    numbers = ["revenue", "november", *(f"november_less_{n}" for n in range(1, BEFORE + 1))]
+    numbers = ["revenue", "sales", "sales_2017", "sales_2018", "place", "november", *(f"november_less_{n}" for n in range(1, BEFORE + 1))]
     frame[numbers] = frame[numbers].fillna(0.0)
     totals = {name: [part(name, year) for year in (2018, 2017)] for name in ("revenue", "orders")}
     average = [f"({r} / {o})" for r, o in zip(totals["revenue"], totals["orders"])]
     whole_reais = [f'"R$" + STR(INT(ROUND({value})))' for value in average]
+    tenths = "INT(ROUND(10 * SUM([sales_2018]) / SUM([sales_2017])))"
     return Source("revenue", frame, {
         "revenue_2018": ("Revenue, Jan-Aug 2018", money(totals["revenue"][0]), ""),
         "revenue_2017": ("Revenue against 2017", against_2017(*totals["revenue"], money(totals["revenue"][1])), ""),
@@ -117,6 +141,9 @@ def revenue() -> Source:
         "average_2018": ("Average order, Jan-Aug 2018", whole_reais[0], ""),
         "average_2017": ("Average order against 2017",
                          f'IF {totals["orders"][1]} = 0 THEN "none in 2017" ELSE ({against_2017(*average, whole_reais[1])}) END', ""),
+        "sales_label": ("Label", f'IF SUM([sales_2018]) > 0 THEN {small_money("SUM([sales_2018])")} ELSE "" END', ""),
+        "sales_text": ("Category revenue", small_money("SUM([sales])"), ""),
+        "times": ("Growth", f'IF SUM([sales_2017]) > 0 THEN STR(INT({tenths} / 10)) + "." + STR({tenths} % 10) + "x" ELSE "" END', ""),
         "thousands": ("Revenue, R$ thousands", "SUM([revenue]) / 1000", INTEGER),
         "name_height": ("Name height", "SUM([revenue]) / 1000", INTEGER),
         # The dot and its name appear only where November stands clear of the months its name would cover.
@@ -184,7 +211,7 @@ def satisfaction() -> Source:
         for theme, pair in theme_shares(some).iterrows():
             low, high = sorted(pair.items(), key=lambda item: item[1])
             for side, (name, share) in (("left", low), ("right", high)):
-                rows.append({"years": label, "view": "themes", "theme": theme, "place": order.index(theme), "kind": name,
+                rows.append({"years": label, "view": "themes", "theme": THEME_NAMES.get(theme, theme), "place": order.index(theme), "kind": name,
                              "side": side, "share": share, "bound": share})
     frame = pd.DataFrame(rows)
     frame["problem"] = frame["theme"]
@@ -283,6 +310,11 @@ SHEETS = [
               show=[("thousands", "User"), MONTH], scales=[(MONTH, "cols", f"#{FIRST - MARGINS[0]:%Y-%m-%d}#", f"#{LAST + MARGINS[1]:%Y-%m-%d}#")]),
     Sheet("New and repeat orders", SOURCES["revenue"], rows=[("buyers", "None")], cols=[("orders", "Sum")], label=("orders", "Sum"),
           color=("buyers", "None"), shared=STATE, filters={"view": "new or repeat"}, size=0.65),
+    Sheet("Category revenue", SOURCES["revenue"], rows=[("bar", "None")], cols=[("sales", "Sum")], label=("sales_label", "User"),
+          color=("bar", "None"), tooltip=[("sales_text", "User")], shared=STATE, filters={"view": "category"},
+          sort=(("bar", "None"), ("place", "Avg")), size=1.7),
+    Sheet("Category growth", SOURCES["revenue"], mark="Text", rows=[("category", "None")], label=("times", "User"), text=12, shared=STATE,
+          filters={"view": "category"}, sort=(("category", "None"), ("place", "Avg"))),
     Sheet("Customer dots", SOURCES["customer_dots"], rows=[("dot_row", "None")], cols=[("dot_column", "None")], mark="Circle",
           color=("dot", "None"), size=1.6),
     number("Customers", "customers", ("customers", "Sum")),
@@ -326,6 +358,8 @@ HOVER = {
     "Average order, 2018": [("Average order, January to August 2018: ", ("average_2018", "User"))],
     "Revenue by month": [("", MONTH), ("Revenue, R$ thousands: ", ("thousands", "User")), ("Orders: ", ("orders", "Sum"))],
     "New and repeat orders": [("", ("buyers", "None")), ("Orders, January to August: ", ("orders", "Sum"))],
+    "Category revenue": [("", ("bar", "None")), ("Revenue, January to August: ", ("sales_text", "User"))],
+    "Category growth": [("", ("category", "None")), ("2018 revenue against 2017: ", ("times", "User"))],
     "Customer dots": [("", ("dot", "None"))],
     "Customers": [("Customers: ", ("customers", "Sum"))],
     "Bought again": [("Customers who bought again: ", ("repeat_customers", "Sum"))],
@@ -390,8 +424,14 @@ def revenue_page() -> Page:
         for n, year in enumerate(("2017", "2018")):
             page.text(566, 394 + 160 * i + 80 * n, 44, 24, (year, 10, MUTED, False))
     page.chart("New and repeat orders", 612, 366, 252, 320)
-    page.advice(882, 316, 200, ["Growth came from reaching more people, not from bigger orders."],
-                "How many of them buy again?", title="What this means")
+    page.text(882, 312, 348, 44, ("Nationally, the top 5 more than doubled\n", TEXT, INK, True), ("Category revenue, January to August: ", FOOTNOTE, MUTED, False),
+              ("2017", FOOTNOTE, "#8a8a8a", True), (" and ", FOOTNOTE, MUTED, False), ("2018", FOOTNOTE, INK, True))
+    for n, name in enumerate(TOP_CATEGORIES.values()):
+        page.text(882, 364 + 36 * n, 150, 26, (name, 10, INK, False))
+    page.chart("Category revenue", 1024, 366, 156, 180)
+    page.chart("Category growth", 1180, 361, 56, 180)
+    page.advice(882, 566, 172, ["Growth came from reaching more people in many categories, not from bigger orders or one popular product."],
+                ("How many of them buy again?", 271), title="What this means")
     page.footnote("Delivered orders, January 2017 to August 2018. First order = a customer's first day of buying in this data. "
                   f"R$ = Brazilian reais. The headings describe all states together. {CREDIT}")
     return page
@@ -421,14 +461,13 @@ def customers_page() -> Page:
     page.text(536, 650, 320, 26, ("A small gap, and a link rather than proof.", FOOTNOTE, MUTED, False))
     page.advice(882, 366, 250, ["1. Contact customers who leave 1-2 stars, and test an offer to win them back.",
                                 "2. Put more effort into the first order, since most buyers place only one."],
-                "What goes wrong for buyers?")
+                ("What goes wrong for buyers?", 266))
     page.footnote("2 in 100 counts every customer, including recent ones who had little time to return. Of customers with a full year "
                   "after their first order, 3 in 100 bought again within that year. Canceled and unavailable orders excluded. "
                   f"Revenue and the monthly line use delivered orders. {CREDIT}")
     return page
 
 
-THEME_NAMES = {"Missing part": "Something missing"}
 
 
 def satisfaction_page() -> Page:
@@ -464,7 +503,7 @@ def satisfaction_page() -> Page:
         page.chart(name, left, top, width, 6 * step)
     page.advice(882, 466, 312, ["1. Check that every item is packed.", "2. Tell buyers when items ship separately.",
                                 "3. Ask for the review after the parcel arrives, so scores do not rate the wait.",
-                                "Test 1 and 2 first: the data does not show why items are missing."], "Why do orders arrive late?")
+                                "Test 1 and 2 first: the data does not show why items are missing."], ("Why do orders arrive late?", 245))
     page.footnote("The headings cover 2017 and 2018 together. Complaint = a bad review with a comment, sorted by word rules that miss some "
                   "mentions; one can cover several problems. The data has one delivery date per order, so an item sent separately may have "
                   f"come later. Patterns, not proof of cause. {CREDIT}")
@@ -501,7 +540,7 @@ def shipping_page() -> Page:
             page.text(x, 574 + 96 * i, 300, 24, (name, LABEL, INK, True))
         page.chart(chart, x + 4, 574, 330, 192)
     page.advice(882, 528, 236, ["1. Look into the slowest delivery routes.", "2. Show distant buyers realistic dates.",
-                                "3. Contact sellers who keep shipping late."], "Where do new sellers come from?")
+                                "3. Contact sellers who keep shipping late."], ("Where do new sellers come from?", 297))
     page.footnote("Delivered orders. Seller timing covers 2017 and 2018. Sellers met the ship-by date on 91% of all orders, so 7 in 10 does not "
                   "clear them. Slowest sellers = the tenth that missed the most ship-by dates in 2017, among those with 30+ orders a year. "
                   f"Patterns, not proof of cause. {CREDIT}")

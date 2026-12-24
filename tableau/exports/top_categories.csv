@@ -1,1389 +1,2190 @@
-category,customer_state,orders,revenue
-agro industry and commerce,AL,1,1518.55
-agro industry and commerce,AP,1,657.61
-agro industry and commerce,BA,3,2494.48
-agro industry and commerce,CE,2,624.19
-agro industry and commerce,ES,2,487.17
-agro industry and commerce,GO,5,1565.2
-agro industry and commerce,MG,14,12661.48
-agro industry and commerce,MS,3,594.17
-agro industry and commerce,MT,2,636.45
-agro industry and commerce,PA,2,1287.16
-agro industry and commerce,PB,1,81.21
-agro industry and commerce,PE,5,6088.7
-agro industry and commerce,PI,3,429.02
-agro industry and commerce,PR,12,5285.16
-agro industry and commerce,RJ,24,9300.08
-agro industry and commerce,RO,1,224.6
-agro industry and commerce,RS,9,3355.1
-agro industry and commerce,SC,3,1151.71
-agro industry and commerce,SP,84,27761.26
-air conditioning,AL,1,643.89
-air conditioning,AM,1,114.11
-air conditioning,BA,6,979.95
-air conditioning,CE,2,537.25
-air conditioning,DF,3,534.61
-air conditioning,ES,6,1026.46
-air conditioning,GO,6,1160.28
-air conditioning,MA,1,222.71
-air conditioning,MG,18,4827.45
-air conditioning,MT,3,671.33
-air conditioning,PB,1,86.75
-air conditioning,PE,1,224.9
-air conditioning,PI,3,620.99
-air conditioning,PR,10,3646.5
-air conditioning,RJ,58,17145.35
-air conditioning,RS,11,1743.04
-air conditioning,SC,1,676.92
-air conditioning,SP,114,24992.06
-art,AM,1,90.68
-art,AP,2,227.84
-art,BA,10,1111.25
-art,DF,6,684.67
-art,ES,1,76.79
-art,GO,3,383.56
-art,MG,18,1699.96
-art,MS,1,151.39
-art,MT,1,97.43
-art,PA,2,250.32
-art,PB,1,154.18
-art,PE,1,144.22
-art,PI,1,308.36
-art,PR,8,836.97
-art,RJ,31,3588.66
-art,RN,1,137.1
-art,RO,2,252.77
-art,RS,8,720.56
-art,SC,6,559.09
-art,SP,91,16009.73
-arts and craftmanship,DF,1,151.7
-arts and craftmanship,MG,6,627.35
-arts and craftmanship,SC,1,314.32
-arts and craftmanship,SP,15,1090.77
-audio,AL,5,675.28
-audio,AM,1,114.53
-audio,BA,14,1695.59
-audio,CE,5,1080.71
-audio,DF,16,2322.44
-audio,ES,13,1424.32
-audio,GO,7,2091.78
-audio,MA,3,858.97
-audio,MG,32,6118.06
-audio,MS,1,206.99
-audio,MT,4,758.57
-audio,PA,1,608.67
-audio,PB,1,103.55
-audio,PE,4,542.44
-audio,PI,4,347.14
-audio,PR,17,3164.45
-audio,RJ,54,10331.91
-audio,RN,1,224.12
-audio,RS,16,2512.81
-audio,SC,10,1771.67
-audio,SP,138,19088.4
-audio,TO,1,212.92
-auto,AC,4,661.91
-auto,AL,21,5367.78
-auto,AM,4,876.93
-auto,AP,3,1406.68
-auto,BA,145,33532.84
-auto,CE,53,14246.02
-auto,DF,100,19843.61
-auto,ES,80,13711.84
-auto,GO,74,13489.13
-auto,MA,38,7017.71
-auto,MG,461,82675.1
-auto,MS,24,7957.14
-auto,MT,49,11719.39
-auto,PA,44,9533.63
-auto,PB,22,5463.19
-auto,PE,75,13537.25
-auto,PI,27,11760.52
-auto,PR,203,32431.8
-auto,RJ,402,74119.64
-auto,RN,17,4982.2
-auto,RO,10,1964.15
-auto,RR,1,257.21
-auto,RS,173,30124.71
-auto,SC,160,31593.24
-auto,SE,19,2991.86
-auto,SP,1585,235240.66
-auto,TO,16,2948.61
-baby,AC,3,871.97
-baby,AL,7,1071.93
-baby,AM,5,796.97
-baby,BA,92,17968.98
-baby,CE,30,5684.66
-baby,DF,66,10210.6
-baby,ES,61,9864.14
-baby,GO,52,11106.67
-baby,MA,26,6331.43
-baby,MG,340,56088.44
-baby,MS,28,5304.67
-baby,MT,32,7769.26
-baby,PA,42,11535.42
-baby,PB,12,2388.45
-baby,PE,41,6363.91
-baby,PI,11,5041.34
-baby,PR,149,24803.84
-baby,RJ,334,49279.65
-baby,RN,15,2786.96
-baby,RO,10,2460.43
-baby,RR,1,994.77
-baby,RS,197,32794.53
-baby,SC,97,19880.41
-baby,SE,8,1880.43
-baby,SP,1143,171019.77
-baby,TO,7,2428.02
-bed bath table,AC,3,725.21
-bed bath table,AL,18,2680.87
-bed bath table,AM,7,942.59
-bed bath table,AP,3,879.89
-bed bath table,BA,215,31245.4
-bed bath table,CE,67,9312.74
-bed bath table,DF,170,20156.15
-bed bath table,ES,197,26949.26
-bed bath table,GO,189,27089.39
-bed bath table,MA,32,5354.74
-bed bath table,MG,1120,156483.1
-bed bath table,MS,57,7019.0
-bed bath table,MT,56,8786.53
-bed bath table,PA,34,4597.84
-bed bath table,PB,29,4741.39
-bed bath table,PE,80,12308.11
-bed bath table,PI,24,5129.73
-bed bath table,PR,398,54851.87
-bed bath table,RJ,1357,175647.96
-bed bath table,RN,24,4439.52
-bed bath table,RO,15,2364.52
-bed bath table,RR,2,824.64
-bed bath table,RS,537,72428.18
-bed bath table,SC,268,37362.68
-bed bath table,SE,14,2409.7
-bed bath table,SP,4347,549061.89
-bed bath table,TO,9,1416.36
-books general interest,AC,2,757.51
-books general interest,AL,1,162.87
-books general interest,AM,1,114.67
-books general interest,BA,14,1188.67
-books general interest,CE,7,1770.74
-books general interest,DF,15,1505.61
-books general interest,ES,8,1805.29
-books general interest,GO,12,1434.56
-books general interest,MA,3,395.63
-books general interest,MG,50,5418.95
-books general interest,MS,2,263.08
-books general interest,MT,2,88.18
-books general interest,PA,3,260.61
-books general interest,PB,3,310.96
-books general interest,PE,7,727.84
-books general interest,PI,1,159.39
-books general interest,PR,33,3549.53
-books general interest,RJ,48,4846.75
-books general interest,RN,22,1725.63
-books general interest,RO,1,67.66
-books general interest,RS,28,3053.04
-books general interest,SC,20,2270.93
-books general interest,SE,1,156.35
-books general interest,SP,211,22100.09
-books general interest,TO,1,48.0
-books imported,BA,1,93.98
-books imported,MA,1,804.96
-books imported,MG,5,358.33
-books imported,PA,1,168.72
-books imported,PR,2,155.7
-books imported,RJ,4,503.75
-books imported,RS,2,171.79
-books imported,SC,1,40.18
-books imported,SE,1,84.66
-books imported,SP,32,2768.87
-books technical,BA,10,909.55
-books technical,CE,3,315.02
-books technical,DF,4,762.12
-books technical,ES,14,1381.46
-books technical,GO,2,244.84
-books technical,MA,3,238.08
-books technical,MG,28,2435.79
-books technical,MS,4,234.03
-books technical,MT,5,416.49
-books technical,PA,2,213.13
-books technical,PE,4,409.56
-books technical,PI,2,149.49
-books technical,PR,15,2042.7
-books technical,RJ,29,2152.29
-books technical,RN,1,100.77
-books technical,RS,12,1139.52
-books technical,SC,8,1078.68
-books technical,SP,108,8419.7
-books technical,TO,2,257.85
-cds dvds musicals,MA,1,117.58
-cds dvds musicals,RJ,2,122.22
-cds dvds musicals,RS,3,305.55
-cds dvds musicals,SP,6,409.64
-christmas supplies,AC,1,130.85
-christmas supplies,BA,8,1007.25
-christmas supplies,CE,2,238.9
-christmas supplies,DF,5,492.32
-christmas supplies,ES,2,161.38
-christmas supplies,GO,3,473.45
-christmas supplies,MA,1,155.27
-christmas supplies,MG,17,1630.98
-christmas supplies,MS,1,68.49
-christmas supplies,MT,1,109.5
-christmas supplies,PA,1,931.62
-christmas supplies,PE,4,530.2
-christmas supplies,PR,6,289.86
-christmas supplies,RJ,11,882.78
-christmas supplies,RN,1,53.98
-christmas supplies,RO,2,214.02
-christmas supplies,RS,5,620.47
-christmas supplies,SC,10,1142.4
-christmas supplies,SP,44,2795.03
-cine photo,BA,3,383.99
-cine photo,DF,1,118.23
-cine photo,ES,1,110.66
-cine photo,GO,1,127.41
-cine photo,MA,1,72.65
-cine photo,MG,5,442.39
-cine photo,MT,1,723.0
-cine photo,PA,2,314.74
-cine photo,PE,1,68.84
-cine photo,PR,2,336.12
-cine photo,RJ,5,626.8
-cine photo,RS,9,1040.12
-cine photo,SC,4,1213.58
-cine photo,SP,27,2323.65
-computers,AC,1,1251.7
-computers,AL,2,2106.37
-computers,AM,1,1384.74
-computers,AP,1,1482.42
-computers,BA,19,21999.46
-computers,CE,6,7439.58
-computers,DF,6,11094.42
-computers,ES,3,8353.72
-computers,GO,2,3806.76
-computers,MA,5,6988.74
-computers,MG,18,21843.24
-computers,MS,1,690.68
-computers,MT,2,2995.04
-computers,PA,4,3604.43
-computers,PB,4,7369.29
-computers,PE,8,8541.68
-computers,PI,3,2555.57
-computers,PR,4,6957.82
-computers,RJ,20,23075.31
-computers,RO,2,2605.12
-computers,RS,8,9048.24
-computers,SC,5,6325.91
-computers,SE,1,1220.0
-computers,SP,50,64371.71
-computers,TO,1,1237.81
-computers accessories,AC,6,1486.18
-computers accessories,AL,32,8849.85
-computers accessories,AM,10,2424.21
-computers accessories,AP,6,2322.19
-computers accessories,BA,214,38502.91
-computers accessories,CE,79,14074.88
-computers accessories,DF,133,27109.57
-computers accessories,ES,137,17621.74
-computers accessories,GO,110,16733.0
-computers accessories,MA,59,14479.93
-computers accessories,MG,862,127121.59
-computers accessories,MS,54,11091.59
-computers accessories,MT,45,10525.89
-computers accessories,PA,80,14259.1
-computers accessories,PB,40,8823.91
-computers accessories,PE,100,15923.86
-computers accessories,PI,35,6171.03
-computers accessories,PR,333,50360.28
-computers accessories,RJ,835,137748.45
-computers accessories,RN,26,3571.74
-computers accessories,RO,17,2898.28
-computers accessories,RR,4,612.97
-computers accessories,RS,386,61844.0
-computers accessories,SC,260,42087.14
-computers accessories,SE,33,4988.35
-computers accessories,SP,2616,386280.65
-computers accessories,TO,18,4810.48
-consoles games,AC,1,321.92
-consoles games,AL,7,2977.98
-consoles games,AM,2,501.25
-consoles games,AP,1,137.27
-consoles games,BA,31,4554.49
-consoles games,CE,15,4216.42
-consoles games,DF,27,2551.33
-consoles games,ES,19,2388.88
-consoles games,GO,21,2788.66
-consoles games,MA,6,1531.89
-consoles games,MG,119,21764.33
-consoles games,MS,6,596.31
-consoles games,MT,9,1512.67
-consoles games,PA,14,2539.84
-consoles games,PB,7,1095.58
-consoles games,PE,19,6194.54
-consoles games,PI,6,1884.88
-consoles games,PR,38,6397.99
-consoles games,RJ,125,18679.0
-consoles games,RN,6,1865.18
-consoles games,RO,1,54.05
-consoles games,RS,55,9321.84
-consoles games,SC,33,5043.67
-consoles games,SE,5,1923.1
-consoles games,SP,442,65789.05
-consoles games,TO,3,465.61
-construction tools construction,AL,1,1359.4
-construction tools construction,BA,26,5839.05
-construction tools construction,CE,9,2128.53
-construction tools construction,DF,10,1327.74
-construction tools construction,ES,10,3133.35
-construction tools construction,GO,8,1483.07
-construction tools construction,MA,1,71.14
-construction tools construction,MG,98,20302.74
-construction tools construction,MS,8,1917.11
-construction tools construction,MT,7,3567.73
-construction tools construction,PA,2,556.02
-construction tools construction,PB,1,280.84
-construction tools construction,PE,9,3278.12
-construction tools construction,PR,46,10511.17
-construction tools construction,RJ,102,23676.1
-construction tools construction,RN,6,1974.77
-construction tools construction,RO,4,1565.56
-construction tools construction,RS,34,6500.03
-construction tools construction,SC,21,5664.42
-construction tools construction,SE,1,847.38
-construction tools construction,SP,332,66397.74
-construction tools lights,BA,6,964.56
-construction tools lights,CE,1,319.2
-construction tools lights,DF,4,966.23
-construction tools lights,ES,5,1262.96
-construction tools lights,GO,5,1177.11
-construction tools lights,MA,1,331.2
-construction tools lights,MG,36,7674.12
-construction tools lights,MS,5,1170.17
-construction tools lights,MT,3,816.21
-construction tools lights,PA,1,48.11
-construction tools lights,PE,2,421.33
-construction tools lights,PI,1,348.93
-construction tools lights,PR,13,2515.02
-construction tools lights,RJ,19,3733.6
-construction tools lights,RS,18,2837.15
-construction tools lights,SC,10,1849.74
-construction tools lights,SE,1,310.11
-construction tools lights,SP,109,20324.37
-construction tools lights,TO,2,377.02
-construction tools safety,BA,6,2495.47
-construction tools safety,CE,5,996.16
-construction tools safety,DF,3,588.41
-construction tools safety,GO,6,724.55
-construction tools safety,MG,23,7127.33
-construction tools safety,MS,2,2272.2
-construction tools safety,MT,4,1244.24
-construction tools safety,PB,3,815.84
-construction tools safety,PE,3,983.12
-construction tools safety,PR,13,2555.91
-construction tools safety,RJ,17,3050.21
-construction tools safety,RN,1,190.59
-construction tools safety,RO,1,402.34
-construction tools safety,RS,5,759.67
-construction tools safety,SC,12,3126.15
-construction tools safety,SE,1,145.37
-construction tools safety,SP,54,15026.46
-cool stuff,AC,1,130.22
-cool stuff,AL,15,3021.78
-cool stuff,AM,4,759.74
-cool stuff,AP,2,363.19
-cool stuff,BA,133,23917.04
-cool stuff,CE,47,13935.39
-cool stuff,DF,77,13745.57
-cool stuff,ES,63,12487.14
-cool stuff,GO,83,19760.91
-cool stuff,MA,33,8564.14
-cool stuff,MG,429,79873.57
-cool stuff,MS,25,6884.65
-cool stuff,MT,44,8523.13
-cool stuff,PA,46,7898.56
-cool stuff,PB,22,6523.22
-cool stuff,PE,73,17059.16
-cool stuff,PI,20,4182.82
-cool stuff,PR,202,41956.4
-cool stuff,RJ,483,91169.28
-cool stuff,RN,21,4668.35
-cool stuff,RO,12,3142.06
-cool stuff,RR,2,189.95
-cool stuff,RS,252,49851.0
-cool stuff,SC,148,31860.28
-cool stuff,SE,17,6702.78
-cool stuff,SP,1289,230529.36
-cool stuff,TO,16,3981.2
-costruction tools garden,AM,2,182.35
-costruction tools garden,BA,7,1767.81
-costruction tools garden,CE,7,2295.54
-costruction tools garden,DF,5,542.7
-costruction tools garden,ES,3,591.56
-costruction tools garden,GO,5,470.19
-costruction tools garden,MG,20,2960.14
-costruction tools garden,MS,2,236.53
-costruction tools garden,PA,1,180.96
-costruction tools garden,PB,1,624.59
-costruction tools garden,PE,6,1228.77
-costruction tools garden,PI,4,535.25
-costruction tools garden,PR,5,752.33
-costruction tools garden,RJ,28,6905.96
-costruction tools garden,RN,3,237.22
-costruction tools garden,RO,2,202.56
-costruction tools garden,RS,6,1109.24
-costruction tools garden,SC,4,318.24
-costruction tools garden,SP,79,9142.0
-costruction tools tools,BA,4,721.45
-costruction tools tools,CE,1,113.7
-costruction tools tools,ES,4,599.03
-costruction tools tools,GO,5,2667.89
-costruction tools tools,MG,17,2044.27
-costruction tools tools,MS,1,26.12
-costruction tools tools,MT,1,222.16
-costruction tools tools,PA,1,52.63
-costruction tools tools,PB,1,355.01
-costruction tools tools,PE,1,226.56
-costruction tools tools,PR,7,416.78
-costruction tools tools,RJ,9,1239.97
-costruction tools tools,RS,8,1322.49
-costruction tools tools,SC,5,613.07
-costruction tools tools,SP,32,7313.04
-diapers and hygiene,CE,1,80.69
-diapers and hygiene,MG,1,58.23
-diapers and hygiene,PB,1,98.05
-diapers and hygiene,PR,2,135.93
-diapers and hygiene,RJ,2,230.6
-diapers and hygiene,SP,18,1442.69
-drinks,AL,1,49.64
-drinks,AM,1,83.16
-drinks,BA,5,501.76
-drinks,CE,2,231.18
-drinks,DF,5,382.57
-drinks,ES,3,300.38
-drinks,GO,4,517.98
-drinks,MG,19,2335.07
-drinks,MS,4,264.45
-drinks,MT,1,41.55
-drinks,PA,1,125.78
-drinks,PI,1,112.95
-drinks,PR,10,1749.19
-drinks,RJ,40,6524.99
-drinks,RS,13,1383.43
-drinks,SC,14,1141.62
-drinks,SP,163,11225.41
-dvds blu ray,AL,1,47.75
-dvds blu ray,DF,3,164.16
-dvds blu ray,GO,1,28.01
-dvds blu ray,MG,4,338.7
-dvds blu ray,MS,3,498.54
-dvds blu ray,PE,2,76.75
-dvds blu ray,PI,1,75.85
-dvds blu ray,PR,3,275.05
-dvds blu ray,RJ,11,626.86
-dvds blu ray,RN,1,42.28
-dvds blu ray,RO,1,46.05
-dvds blu ray,RS,4,253.41
-dvds blu ray,SC,2,87.1
-dvds blu ray,SP,19,3209.33
-electronics,AC,4,666.68
-electronics,AL,12,691.4
-electronics,AM,4,145.25
-electronics,AP,3,738.0
-electronics,BA,97,8583.4
-electronics,CE,40,4932.44
-electronics,DF,50,3298.02
-electronics,ES,72,4846.4
-electronics,GO,32,1432.53
-electronics,MA,13,780.04
-electronics,MG,259,26270.44
-electronics,MS,20,1931.47
-electronics,MT,22,1499.32
-electronics,PA,27,3826.12
-electronics,PB,13,3069.71
-electronics,PE,34,2770.14
-electronics,PI,21,1962.82
-electronics,PR,166,11896.64
-electronics,RJ,393,33371.55
-electronics,RN,12,786.16
-electronics,RO,6,467.75
-electronics,RR,2,80.09
-electronics,RS,157,11155.15
-electronics,SC,112,10449.24
-electronics,SE,12,1660.44
-electronics,SP,928,63050.55
-electronics,TO,6,361.34
-fashio female clothing,BA,1,87.74
-fashio female clothing,DF,1,148.06
-fashio female clothing,ES,1,131.51
-fashio female clothing,GO,2,235.74
-fashio female clothing,MG,7,585.1
-fashio female clothing,MT,1,57.17
-fashio female clothing,PB,1,152.16
-fashio female clothing,PR,2,119.2
-fashio female clothing,RJ,1,69.45
-fashio female clothing,SC,1,35.0
-fashio female clothing,SP,18,1597.31
-fashion bags accessories,AC,1,121.2
-fashion bags accessories,AL,4,360.14
-fashion bags accessories,AM,1,725.69
-fashion bags accessories,BA,69,8226.62
-fashion bags accessories,CE,26,3187.6
-fashion bags accessories,DF,39,3817.5
-fashion bags accessories,ES,43,4287.37
-fashion bags accessories,GO,44,3943.16
-fashion bags accessories,MA,21,2642.48
-fashion bags accessories,MG,242,26974.49
-fashion bags accessories,MS,14,1277.08
-fashion bags accessories,MT,12,751.45
-fashion bags accessories,PA,29,2902.65
-fashion bags accessories,PB,11,1615.06
-fashion bags accessories,PE,31,3025.15
-fashion bags accessories,PI,4,313.66
-fashion bags accessories,PR,107,9814.94
-fashion bags accessories,RJ,184,19518.49
-fashion bags accessories,RN,7,1758.58
-fashion bags accessories,RO,7,941.25
-fashion bags accessories,RS,77,9554.56
-fashion bags accessories,SC,72,7364.72
-fashion bags accessories,SE,8,678.4
-fashion bags accessories,SP,761,65487.98
-fashion bags accessories,TO,6,598.07
-fashion childrens clothes,BA,1,107.06
-fashion childrens clothes,RJ,1,124.52
-fashion childrens clothes,SC,1,46.42
-fashion childrens clothes,SP,4,320.67
-fashion male clothing,BA,6,1025.19
-fashion male clothing,CE,1,55.62
-fashion male clothing,ES,3,540.06
-fashion male clothing,GO,3,390.99
-fashion male clothing,MA,1,95.64
-fashion male clothing,MG,14,1869.07
-fashion male clothing,MT,1,183.85
-fashion male clothing,PA,2,345.9
-fashion male clothing,PR,10,1252.35
-fashion male clothing,RJ,10,1043.34
-fashion male clothing,RS,6,717.09
-fashion male clothing,SC,2,120.59
-fashion male clothing,SP,47,4875.26
-fashion shoes,AC,2,393.74
-fashion shoes,AL,3,437.06
-fashion shoes,BA,7,1007.11
-fashion shoes,CE,2,351.36
-fashion shoes,DF,7,1084.59
-fashion shoes,ES,5,886.17
-fashion shoes,GO,6,1189.33
-fashion shoes,MA,1,53.28
-fashion shoes,MG,41,4072.78
-fashion shoes,MS,4,629.3
-fashion shoes,MT,3,550.98
-fashion shoes,PA,4,660.33
-fashion shoes,PB,1,219.74
-fashion shoes,PE,10,1458.69
-fashion shoes,PI,1,238.65
-fashion shoes,PR,16,1316.85
-fashion shoes,RJ,22,2794.09
-fashion shoes,RN,1,257.65
-fashion shoes,RO,1,227.75
-fashion shoes,RS,10,917.2
-fashion shoes,SC,5,874.17
-fashion shoes,SP,82,7964.51
-fashion shoes,TO,1,229.5
-fashion sport,BA,2,160.71
-fashion sport,DF,1,39.09
-fashion sport,MA,1,314.37
-fashion sport,MG,2,293.7
-fashion sport,PA,1,262.12
-fashion sport,PR,1,65.0
-fashion sport,RJ,2,159.42
-fashion sport,RS,1,41.04
-fashion sport,SC,3,225.53
-fashion sport,SP,12,1096.57
-fashion underwear beach,BA,5,722.24
-fashion underwear beach,DF,2,177.22
-fashion underwear beach,ES,1,125.52
-fashion underwear beach,GO,5,541.67
-fashion underwear beach,MG,13,1346.71
-fashion underwear beach,MS,3,492.37
-fashion underwear beach,PA,3,246.33
-fashion underwear beach,PE,2,253.87
-fashion underwear beach,PI,1,186.86
-fashion underwear beach,PR,6,353.86
-fashion underwear beach,RJ,14,1621.4
-fashion underwear beach,RS,3,447.37
-fashion underwear beach,SC,7,503.94
-fashion underwear beach,SP,52,4140.66
-fixed telephony,AL,4,841.75
-fixed telephony,AM,1,41.14
-fixed telephony,AP,2,381.98
-fixed telephony,BA,8,4384.35
-fixed telephony,CE,3,506.24
-fixed telephony,DF,3,120.6
-fixed telephony,ES,6,8423.9
-fixed telephony,GO,5,514.43
-fixed telephony,MA,1,124.43
-fixed telephony,MG,17,1550.69
-fixed telephony,MS,1,49.04
-fixed telephony,PA,1,614.49
-fixed telephony,PB,4,1994.14
-fixed telephony,PE,3,152.75
-fixed telephony,PI,2,402.8
-fixed telephony,PR,6,371.03
-fixed telephony,RJ,24,18622.73
-fixed telephony,RS,18,2714.94
-fixed telephony,SC,5,2040.51
-fixed telephony,SE,1,111.58
-fixed telephony,SP,95,14408.45
-fixed telephony,TO,2,1444.57
-flowers,ES,2,110.29
-flowers,GO,1,41.1
-flowers,MG,4,182.25
-flowers,MS,1,46.3
-flowers,PE,1,145.12
-flowers,RJ,7,390.77
-flowers,RS,3,124.96
-flowers,SP,10,558.12
-food,AL,1,215.58
-food,AM,1,187.91
-food,BA,14,1262.6
-food,CE,5,453.5
-food,DF,7,677.88
-food,ES,13,1147.6
-food,GO,6,517.02
-food,MG,34,2685.38
-food,MS,4,460.45
-food,MT,6,955.83
-food,PB,2,195.51
-food,PE,8,757.46
-food,PI,1,173.49
-food,PR,25,1994.02
-food,RJ,41,3592.97
-food,RN,2,156.42
-food,RO,1,126.45
-food,RS,11,934.58
-food,SC,14,1013.67
-food,SE,1,37.34
-food,SP,244,18249.02
-food drink,AL,1,68.54
-food drink,BA,6,675.12
-food drink,CE,3,376.21
-food drink,DF,4,377.68
-food drink,ES,6,439.58
-food drink,MA,2,169.17
-food drink,MG,20,2349.99
-food drink,MS,1,33.7
-food drink,PA,1,85.85
-food drink,PE,5,775.75
-food drink,PI,1,237.47
-food drink,PR,13,935.65
-food drink,RJ,39,3644.44
-food drink,RN,4,465.08
-food drink,RS,4,393.14
-food drink,SC,3,131.11
-food drink,SE,1,135.5
-food drink,SP,107,8043.79
-furniture bedroom,BA,4,1027.16
-furniture bedroom,DF,1,565.58
-furniture bedroom,ES,1,120.33
-furniture bedroom,GO,1,218.62
-furniture bedroom,MG,6,2419.97
-furniture bedroom,MS,1,224.71
-furniture bedroom,MT,1,627.66
-furniture bedroom,PR,7,124.34
-furniture bedroom,RJ,16,4328.1
-furniture bedroom,RN,2,384.32
-furniture bedroom,RS,1,230.75
-furniture bedroom,SC,3,959.92
-furniture bedroom,SE,2,413.55
-furniture bedroom,SP,44,11734.21
-furniture decor,AC,7,1746.7
-furniture decor,AL,24,4942.82
-furniture decor,AM,4,326.63
-furniture decor,AP,2,374.49
-furniture decor,BA,197,30289.24
-furniture decor,CE,64,11192.44
-furniture decor,DF,108,15299.83
-furniture decor,ES,114,16320.37
-furniture decor,GO,99,14900.38
-furniture decor,MA,38,6128.71
-furniture decor,MG,715,97289.99
-furniture decor,MS,45,7170.55
-furniture decor,MT,54,8598.5
-furniture decor,PA,52,11694.48
-furniture decor,PB,31,6261.62
-furniture decor,PE,71,11773.9
-furniture decor,PI,13,2068.59
-furniture decor,PR,393,60672.31
-furniture decor,RJ,828,118576.1
-furniture decor,RN,29,4365.83
-furniture decor,RO,10,2159.2
-furniture decor,RR,3,672.53
-furniture decor,RS,438,66414.12
-furniture decor,SC,271,39776.03
-furniture decor,SE,19,5356.68
-furniture decor,SP,2665,333294.12
-furniture decor,TO,13,2663.76
-furniture living room,AC,1,132.82
-furniture living room,AL,3,901.42
-furniture living room,BA,17,3278.84
-furniture living room,CE,2,685.96
-furniture living room,DF,7,1674.09
-furniture living room,ES,10,1733.91
-furniture living room,GO,10,1766.95
-furniture living room,MA,2,2281.87
-furniture living room,MG,42,9254.11
-furniture living room,MS,3,585.11
-furniture living room,MT,3,634.7
-furniture living room,PA,1,218.21
-furniture living room,PB,3,700.51
-furniture living room,PE,3,421.36
-furniture living room,PI,2,288.34
-furniture living room,PR,13,2496.04
-furniture living room,RJ,94,20724.71
-furniture living room,RO,1,212.73
-furniture living room,RS,22,4675.57
-furniture living room,SC,12,2769.33
-furniture living room,SE,2,1161.99
-furniture living room,SP,159,28054.66
-furniture living room,TO,2,391.84
-furniture mattress and upholstery,DF,1,258.33
-furniture mattress and upholstery,GO,1,147.41
-furniture mattress and upholstery,MG,3,723.4
-furniture mattress and upholstery,RJ,8,1368.35
-furniture mattress and upholstery,RN,1,288.29
-furniture mattress and upholstery,SC,2,250.55
-furniture mattress and upholstery,SP,21,2868.42
-garden tools,AC,2,707.2
-garden tools,AL,12,2050.5
-garden tools,AM,5,2267.8
-garden tools,AP,2,300.2
-garden tools,BA,144,29535.27
-garden tools,CE,45,7814.73
-garden tools,DF,45,10668.42
-garden tools,ES,83,13205.14
-garden tools,GO,75,17873.64
-garden tools,MA,18,2877.93
-garden tools,MG,483,72631.35
-garden tools,MS,20,5924.92
-garden tools,MT,35,9171.68
-garden tools,PA,27,7484.56
-garden tools,PB,14,6329.13
-garden tools,PE,57,8920.6
-garden tools,PI,16,4222.64
-garden tools,PR,172,25559.55
-garden tools,RJ,530,86611.79
-garden tools,RN,15,3480.95
-garden tools,RO,6,882.75
-garden tools,RR,2,288.35
-garden tools,RS,228,39761.62
-garden tools,SC,145,27963.5
-garden tools,SE,17,4326.39
-garden tools,SP,1242,174636.71
-garden tools,TO,8,1648.36
-health beauty,AC,6,1655.0
-health beauty,AL,62,14741.33
-health beauty,AM,15,3368.68
-health beauty,AP,10,1719.02
-health beauty,BA,319,58620.07
-health beauty,CE,152,37086.16
-health beauty,DF,219,34177.28
-health beauty,ES,151,23635.98
-health beauty,GO,206,32926.48
-health beauty,MA,82,15461.6
-health beauty,MG,990,175007.52
-health beauty,MS,57,12739.15
-health beauty,MT,83,17743.33
-health beauty,PA,99,27534.84
-health beauty,PB,75,18809.85
-health beauty,PE,220,48797.5
-health beauty,PI,50,12268.93
-health beauty,PR,375,61327.48
-health beauty,RJ,939,159004.81
-health beauty,RN,56,16022.37
-health beauty,RO,23,7967.86
-health beauty,RR,5,679.52
-health beauty,RS,389,59391.07
-health beauty,SC,282,45482.25
-health beauty,SE,38,9639.74
-health beauty,SP,3715,510255.38
-health beauty,TO,29,6026.33
-home appliances,AL,2,226.86
-home appliances,AM,2,286.83
-home appliances,BA,36,3349.58
-home appliances,CE,6,1987.78
-home appliances,DF,15,2151.69
-home appliances,ES,15,1404.48
-home appliances,GO,13,827.13
-home appliances,MA,3,1584.05
-home appliances,MG,84,7063.9
-home appliances,MS,6,353.89
-home appliances,MT,8,1187.85
-home appliances,PA,9,898.22
-home appliances,PB,2,2419.3
-home appliances,PE,5,390.84
-home appliances,PI,4,470.52
-home appliances,PR,42,6855.16
-home appliances,RJ,79,10377.39
-home appliances,RN,2,527.64
-home appliances,RO,2,364.85
-home appliances,RR,3,1125.05
-home appliances,RS,44,7133.43
-home appliances,SC,24,3626.4
-home appliances,SE,1,128.0
-home appliances,SP,339,38379.49
-home appliances,TO,1,181.45
-home appliances 2,AL,2,2515.7
-home appliances 2,AM,1,592.49
-home appliances 2,BA,5,2282.26
-home appliances 2,CE,3,2982.29
-home appliances 2,DF,5,2966.72
-home appliances 2,ES,3,1248.78
-home appliances 2,GO,3,1691.64
-home appliances 2,MG,19,7195.1
-home appliances 2,MS,3,967.25
-home appliances 2,MT,2,734.43
-home appliances 2,PE,2,1151.99
-home appliances 2,PI,1,674.83
-home appliances 2,PR,13,5551.22
-home appliances 2,RJ,45,30408.73
-home appliances 2,RN,2,1621.02
-home appliances 2,RS,12,11599.71
-home appliances 2,SC,16,6952.55
-home appliances 2,SE,1,182.85
-home appliances 2,SP,86,35648.5
-home appliances 2,TO,3,1240.46
-home comfort 2,BA,1,29.69
-home comfort 2,ES,1,28.0
-home comfort 2,GO,4,144.22
-home comfort 2,MG,3,74.76
-home comfort 2,PR,1,28.0
-home comfort 2,RJ,2,112.0
-home comfort 2,RS,1,129.35
-home comfort 2,SP,11,624.56
-home confort,AL,1,128.08
-home confort,BA,10,1477.33
-home confort,CE,4,459.34
-home confort,DF,6,632.51
-home confort,ES,10,1650.04
-home confort,GO,8,1257.83
-home confort,MA,2,809.93
-home confort,MG,53,9277.36
-home confort,MS,1,110.09
-home confort,MT,3,780.76
-home confort,PB,1,140.06
-home confort,PE,6,1199.93
-home confort,PI,3,639.73
-home confort,PR,13,1892.23
-home confort,RJ,56,9226.53
-home confort,RN,1,115.02
-home confort,RO,1,257.37
-home confort,RS,19,3438.64
-home confort,SC,11,1758.3
-home confort,SE,1,294.8
-home confort,SP,181,30196.73
-home confort,TO,1,695.61
-home construction,AL,3,821.4
-home construction,AM,4,1001.81
-home construction,BA,11,3193.14
-home construction,CE,6,1794.57
-home construction,DF,7,954.84
-home construction,ES,14,2467.44
-home construction,GO,12,3192.43
-home construction,MA,4,1008.81
-home construction,MG,58,9984.48
-home construction,MS,6,1197.89
-home construction,MT,6,1365.18
-home construction,PA,2,306.6
-home construction,PB,5,1235.51
-home construction,PE,6,1751.85
-home construction,PI,4,989.4
-home construction,PR,21,3279.57
-home construction,RJ,50,8503.18
-home construction,RN,1,528.62
-home construction,RS,37,8664.1
-home construction,SC,22,4476.49
-home construction,SE,3,1041.05
-home construction,SP,200,37145.28
-home construction,TO,1,118.73
-housewares,AC,3,690.25
-housewares,AL,8,908.62
-housewares,AM,4,518.86
-housewares,AP,4,731.61
-housewares,BA,136,21635.55
-housewares,CE,44,8993.99
-housewares,DF,121,16187.45
-housewares,ES,101,14392.39
-housewares,GO,98,18489.6
-housewares,MA,22,3282.37
-housewares,MG,685,93036.08
-housewares,MS,34,12140.59
-housewares,MT,40,4984.89
-housewares,PA,30,6137.86
-housewares,PB,18,3271.03
-housewares,PE,53,7084.89
-housewares,PI,14,3580.5
-housewares,PR,282,38616.98
-housewares,RJ,717,93028.83
-housewares,RN,22,2711.77
-housewares,RO,5,713.96
-housewares,RS,345,48127.42
-housewares,SC,218,32767.96
-housewares,SE,8,1576.58
-housewares,SP,2720,323396.31
-housewares,TO,11,1385.91
-industry commerce and business,AL,1,272.76
-industry commerce and business,BA,4,619.59
-industry commerce and business,CE,2,300.06
-industry commerce and business,DF,5,1452.53
-industry commerce and business,ES,2,223.61
-industry commerce and business,GO,6,1706.65
-industry commerce and business,MA,1,157.79
-industry commerce and business,MG,14,2070.79
-industry commerce and business,MS,1,113.4
-industry commerce and business,MT,3,388.06
-industry commerce and business,PB,3,3759.73
-industry commerce and business,PE,2,543.59
-industry commerce and business,PI,3,972.52
-industry commerce and business,PR,9,1476.44
-industry commerce and business,RJ,23,3946.85
-industry commerce and business,RN,1,194.97
-industry commerce and business,RO,1,127.9
-industry commerce and business,RS,19,3832.42
-industry commerce and business,SC,13,1953.4
-industry commerce and business,SE,3,469.6
-industry commerce and business,SP,115,21368.05
-industry commerce and business,TO,1,128.63
-kitchen dining laundry garden furniture,AL,1,196.88
-kitchen dining laundry garden furniture,BA,3,267.42
-kitchen dining laundry garden furniture,CE,1,221.8
-kitchen dining laundry garden furniture,DF,5,1703.23
-kitchen dining laundry garden furniture,ES,1,66.94
-kitchen dining laundry garden furniture,GO,2,492.06
-kitchen dining laundry garden furniture,MG,27,5080.47
-kitchen dining laundry garden furniture,MT,2,960.26
-kitchen dining laundry garden furniture,PA,1,86.8
-kitchen dining laundry garden furniture,PB,1,660.39
-kitchen dining laundry garden furniture,PE,4,1367.54
-kitchen dining laundry garden furniture,PR,12,4072.01
-kitchen dining laundry garden furniture,RJ,42,9738.78
-kitchen dining laundry garden furniture,RN,2,425.53
-kitchen dining laundry garden furniture,RS,12,2411.04
-kitchen dining laundry garden furniture,SC,6,996.33
-kitchen dining laundry garden furniture,SP,118,28110.88
-kitchen dining laundry garden furniture,TO,1,214.61
-la cuisine,GO,1,137.11
-la cuisine,MG,2,316.01
-la cuisine,RS,3,516.64
-la cuisine,SC,2,546.3
-la cuisine,SP,5,872.48
-luggage accessories,AC,2,466.41
-luggage accessories,AL,5,1219.88
-luggage accessories,AM,2,561.41
-luggage accessories,BA,30,4131.37
-luggage accessories,CE,20,4283.48
-luggage accessories,DF,23,3402.86
-luggage accessories,ES,15,3171.44
-luggage accessories,GO,12,2087.34
-luggage accessories,MA,8,1776.62
-luggage accessories,MG,175,27105.23
-luggage accessories,MS,9,1608.86
-luggage accessories,MT,8,1346.85
-luggage accessories,PA,7,1896.73
-luggage accessories,PB,7,1331.77
-luggage accessories,PE,13,2375.8
-luggage accessories,PI,5,865.27
-luggage accessories,PR,48,7619.48
-luggage accessories,RJ,113,18138.58
-luggage accessories,RN,1,470.01
-luggage accessories,RO,6,1598.71
-luggage accessories,RS,55,8531.11
-luggage accessories,SC,34,7090.05
-luggage accessories,SE,3,373.92
-luggage accessories,SP,416,66865.72
-luggage accessories,TO,2,459.22
-market place,AC,1,88.27
-market place,AL,2,291.22
-market place,AM,1,202.06
-market place,BA,4,2344.37
-market place,CE,4,686.85
-market place,DF,4,405.95
-market place,ES,7,984.79
-market place,GO,6,488.85
-market place,MA,4,925.03
-market place,MG,31,3410.3
-market place,MS,2,151.33
-market place,MT,5,786.51
-market place,PA,5,616.6
-market place,PB,2,479.04
-market place,PE,3,360.43
-market place,PI,2,172.87
-market place,PR,14,1175.47
-market place,RJ,32,3197.61
-market place,RN,2,176.2
-market place,RO,1,209.48
-market place,RS,21,2330.85
-market place,SC,14,1684.96
-market place,SE,3,633.03
-market place,SP,103,11231.79
-market place,TO,1,80.52
-music,AM,1,38.95
-music,CE,1,169.64
-music,DF,1,65.83
-music,GO,1,1244.12
-music,MG,6,786.61
-music,PR,7,661.81
-music,RJ,8,1153.57
-music,RS,1,322.17
-music,SP,12,2282.16
-musical instruments,AC,1,79.28
-musical instruments,AL,1,420.29
-musical instruments,AM,1,517.2
-musical instruments,AP,2,348.94
-musical instruments,BA,31,11112.97
-musical instruments,CE,7,3601.87
-musical instruments,DF,10,3002.24
-musical instruments,ES,19,5674.58
-musical instruments,GO,9,1702.24
-musical instruments,MA,9,3978.7
-musical instruments,MG,68,26860.78
-musical instruments,MS,7,3848.58
-musical instruments,MT,5,4406.08
-musical instruments,PA,9,2070.49
-musical instruments,PB,4,1175.01
-musical instruments,PE,11,6934.95
-musical instruments,PI,5,1607.17
-musical instruments,PR,33,11193.73
-musical instruments,RJ,73,22142.67
-musical instruments,RN,2,477.28
-musical instruments,RO,1,62.57
-musical instruments,RS,29,8256.42
-musical instruments,SC,23,7963.88
-musical instruments,SE,3,1855.55
-musical instruments,SP,247,72822.6
-musical instruments,TO,1,71.05
-office furniture,AL,3,1239.65
-office furniture,AM,2,267.34
-office furniture,BA,61,18789.38
-office furniture,CE,22,6466.08
-office furniture,DF,18,3781.53
-office furniture,ES,24,6818.33
-office furniture,GO,21,4118.62
-office furniture,MA,14,5761.43
-office furniture,MG,134,35853.82
-office furniture,MS,4,993.95
-office furniture,MT,14,4928.74
-office furniture,PA,20,5633.25
-office furniture,PB,7,1786.87
-office furniture,PE,19,4919.13
-office furniture,PI,8,1730.42
-office furniture,PR,53,18975.58
-office furniture,RJ,212,57683.11
-office furniture,RN,5,1742.15
-office furniture,RO,5,1420.69
-office furniture,RR,1,434.76
-office furniture,RS,55,12941.5
-office furniture,SC,40,11930.77
-office furniture,SE,3,694.06
-office furniture,SP,504,124517.06
-office furniture,TO,5,1783.14
-party supplies,DF,1,269.73
-party supplies,ES,2,98.99
-party supplies,GO,1,87.92
-party supplies,MG,4,1217.0
-party supplies,PI,1,292.88
-party supplies,PR,2,356.49
-party supplies,RJ,5,384.53
-party supplies,RS,3,427.52
-party supplies,SC,2,334.16
-party supplies,SP,17,1816.16
-pc gamer,MG,1,145.07
-pc gamer,PE,1,156.18
-pc gamer,RJ,2,294.69
-pc gamer,RS,1,238.63
-pc gamer,SP,2,595.53
-perfumery,AC,3,380.56
-perfumery,AL,12,2143.91
-perfumery,AM,2,148.98
-perfumery,BA,80,11471.81
-perfumery,CE,52,9677.96
-perfumery,DF,80,11176.23
-perfumery,ES,60,7731.13
-perfumery,GO,80,11525.54
-perfumery,MA,29,5324.09
-perfumery,MG,367,53810.26
-perfumery,MS,20,2123.98
-perfumery,MT,22,3439.68
-perfumery,PA,33,5443.59
-perfumery,PB,18,2959.4
-perfumery,PE,45,7899.44
-perfumery,PI,15,2231.3
-perfumery,PR,138,18277.77
-perfumery,RJ,403,59661.42
-perfumery,RN,20,3572.14
-perfumery,RO,6,1454.0
-perfumery,RR,1,272.99
-perfumery,RS,143,22877.74
-perfumery,SC,106,15782.64
-perfumery,SE,6,1052.05
-perfumery,SP,1333,180518.54
-perfumery,TO,12,2214.48
-pet shop,AL,3,2426.72
-pet shop,AM,4,541.05
-pet shop,AP,1,87.8
-pet shop,BA,53,7034.39
-pet shop,CE,13,1493.86
-pet shop,DF,34,5882.4
-pet shop,ES,21,2830.94
-pet shop,GO,25,5401.05
-pet shop,MA,9,1221.78
-pet shop,MG,222,37347.84
-pet shop,MS,22,3136.16
-pet shop,MT,13,3492.25
-pet shop,PA,11,2484.23
-pet shop,PB,8,1041.62
-pet shop,PE,22,3727.35
-pet shop,PI,7,1706.65
-pet shop,PR,80,9811.29
-pet shop,RJ,192,28865.74
-pet shop,RN,9,2666.77
-pet shop,RO,8,1384.17
-pet shop,RS,82,13415.42
-pet shop,SC,79,10775.8
-pet shop,SE,3,269.94
-pet shop,SP,763,103133.19
-pet shop,TO,4,435.79
-portateis cozinha e preparadores de alimentos,BA,1,44.82
-portateis cozinha e preparadores de alimentos,MG,2,1192.41
-portateis cozinha e preparadores de alimentos,PA,1,1028.3
-portateis cozinha e preparadores de alimentos,RJ,1,103.68
-portateis cozinha e preparadores de alimentos,RS,1,1018.11
-portateis cozinha e preparadores de alimentos,SP,7,840.73
-security and services,DF,1,115.45
-security and services,RO,1,209.06
-signaling and security,BA,6,868.82
-signaling and security,DF,4,738.69
-signaling and security,ES,4,1213.89
-signaling and security,GO,5,1211.37
-signaling and security,MG,10,1131.99
-signaling and security,MS,1,382.22
-signaling and security,MT,1,3242.84
-signaling and security,PA,1,258.06
-signaling and security,PB,1,2844.96
-signaling and security,PE,1,154.6
-signaling and security,PR,3,388.07
-signaling and security,RJ,16,2720.74
-signaling and security,RN,1,100.02
-signaling and security,RS,14,1920.39
-signaling and security,SC,5,780.3
-signaling and security,SE,1,219.42
-signaling and security,SP,64,9616.21
-small appliances,AC,1,100.91
-small appliances,BA,18,4387.69
-small appliances,CE,7,4631.65
-small appliances,DF,22,11608.86
-small appliances,ES,3,736.04
-small appliances,GO,9,2964.41
-small appliances,MA,2,320.79
-small appliances,MG,59,18638.05
-small appliances,MS,5,387.63
-small appliances,MT,7,3754.19
-small appliances,PA,8,3802.12
-small appliances,PB,4,2283.33
-small appliances,PE,3,892.1
-small appliances,PR,38,11367.26
-small appliances,RJ,82,31221.61
-small appliances,RN,3,365.85
-small appliances,RO,1,125.15
-small appliances,RS,39,16529.69
-small appliances,SC,25,8704.31
-small appliances,SE,3,1677.03
-small appliances,SP,270,73609.8
-small appliances home oven and coffee,BA,3,1717.69
-small appliances home oven and coffee,DF,1,793.09
-small appliances home oven and coffee,MG,10,4968.81
-small appliances home oven and coffee,MS,1,818.4
-small appliances home oven and coffee,MT,1,836.7
-small appliances home oven and coffee,PE,1,673.47
-small appliances home oven and coffee,PR,8,8924.98
-small appliances home oven and coffee,RJ,6,3588.41
-small appliances home oven and coffee,RO,1,2114.63
-small appliances home oven and coffee,RS,3,565.34
-small appliances home oven and coffee,SC,4,4894.2
-small appliances home oven and coffee,SP,32,17255.74
-small appliances home oven and coffee,TO,1,2094.44
-sports leisure,AC,9,2071.54
-sports leisure,AL,31,4764.42
-sports leisure,AM,12,1732.14
-sports leisure,AP,6,1014.71
-sports leisure,BA,250,44410.84
-sports leisure,CE,87,13294.35
-sports leisure,DF,188,26941.08
-sports leisure,ES,156,23897.31
-sports leisure,GO,147,22714.47
-sports leisure,MA,58,10880.24
-sports leisure,MG,850,129923.1
-sports leisure,MS,60,10704.91
-sports leisure,MT,67,9452.97
-sports leisure,PA,72,15186.41
-sports leisure,PB,28,5287.88
-sports leisure,PE,127,22768.36
-sports leisure,PI,30,6757.74
-sports leisure,PR,420,66641.83
-sports leisure,RJ,899,140636.59
-sports leisure,RN,20,4944.22
-sports leisure,RO,16,3975.11
-sports leisure,RR,6,1742.92
-sports leisure,RS,414,60880.92
-sports leisure,SC,309,48776.71
-sports leisure,SE,29,4189.38
-sports leisure,SP,3216,428212.45
-sports leisure,TO,23,6454.31
-stationery,AC,2,646.76
-stationery,AL,8,879.24
-stationery,AM,6,869.01
-stationery,AP,2,335.04
-stationery,BA,74,8825.18
-stationery,CE,30,4208.29
-stationery,DF,43,5209.56
-stationery,ES,47,6542.05
-stationery,GO,42,5556.8
-stationery,MA,16,2062.23
-stationery,MG,239,29197.2
-stationery,MS,19,2152.83
-stationery,MT,24,3835.81
-stationery,PA,22,3152.21
-stationery,PB,16,2877.25
-stationery,PE,46,6038.06
-stationery,PI,9,1507.44
-stationery,PR,119,13588.77
-stationery,RJ,294,37638.7
-stationery,RN,11,3904.86
-stationery,RO,7,987.31
-stationery,RR,1,65.37
-stationery,RS,136,15582.83
-stationery,SC,82,10739.75
-stationery,SE,3,300.33
-stationery,SP,963,102521.57
-stationery,TO,3,350.6
-tablets printing image,AM,1,72.85
-tablets printing image,BA,5,617.99
-tablets printing image,CE,1,47.62
-tablets printing image,ES,4,1094.04
-tablets printing image,GO,1,117.12
-tablets printing image,MA,1,178.55
-tablets printing image,MG,9,996.24
-tablets printing image,MS,1,230.78
-tablets printing image,MT,2,87.39
-tablets printing image,PA,4,455.36
-tablets printing image,PE,2,249.15
-tablets printing image,PI,3,381.85
-tablets printing image,PR,3,298.54
-tablets printing image,RJ,10,1059.27
-tablets printing image,RS,1,115.39
-tablets printing image,SP,31,2752.47
-telephony,AC,5,1271.43
-telephony,AL,25,5172.6
-telephony,AM,14,1159.66
-telephony,AP,4,396.29
-telephony,BA,220,24578.46
-telephony,CE,88,9059.19
-telephony,DF,82,7476.71
-telephony,ES,103,10816.82
-telephony,GO,112,7974.91
-telephony,MA,59,6726.0
-telephony,MG,450,41714.11
-telephony,MS,26,1942.48
-telephony,MT,58,4326.35
-telephony,PA,70,10066.39
-telephony,PB,24,3945.12
-telephony,PE,120,13628.48
-telephony,PI,33,3805.18
-telephony,PR,226,17264.41
-telephony,RJ,388,43315.27
-telephony,RN,22,6063.27
-telephony,RO,16,1216.51
-telephony,RR,4,209.13
-telephony,RS,247,23061.25
-telephony,SC,160,13235.23
-telephony,SE,26,2973.8
-telephony,SP,1491,115908.11
-telephony,TO,20,1895.46
-toys,AC,3,318.05
-toys,AL,12,1419.18
-toys,AM,6,912.24
-toys,AP,3,389.72
-toys,BA,112,17323.32
-toys,CE,61,9821.58
-toys,DF,89,13328.33
-toys,ES,92,12324.01
-toys,GO,74,9411.12
-toys,MA,20,3967.9
-toys,MG,452,66616.0
-toys,MS,32,4320.33
-toys,MT,39,7237.88
-toys,PA,27,4499.39
-toys,PB,15,4062.3
-toys,PE,54,10340.24
-toys,PI,28,4731.68
-toys,PR,198,27097.44
-toys,RJ,538,82781.74
-toys,RN,23,2754.41
-toys,RO,13,3593.38
-toys,RS,200,33168.2
-toys,SC,113,17937.62
-toys,SE,11,1461.93
-toys,SP,1577,204954.96
-toys,TO,12,2288.11
-unknown,AC,2,127.34
-unknown,AL,4,690.44
-unknown,AM,1,638.66
-unknown,BA,44,7500.8
-unknown,CE,14,3456.99
-unknown,DF,31,3118.58
-unknown,ES,18,1904.73
-unknown,GO,50,9535.89
-unknown,MA,9,1707.76
-unknown,MG,170,21148.6
-unknown,MS,9,776.01
-unknown,MT,12,1251.05
-unknown,PA,17,9310.2
-unknown,PB,8,3069.98
-unknown,PE,17,4798.72
-unknown,PI,7,839.19
-unknown,PR,71,9634.04
-unknown,RJ,190,26431.31
-unknown,RN,6,762.24
-unknown,RO,5,815.26
-unknown,RR,2,301.82
-unknown,RS,79,9936.65
-unknown,SC,59,8037.54
-unknown,SE,2,223.04
-unknown,SP,562,71153.6
-unknown,TO,3,525.25
-watches gifts,AC,4,1573.72
-watches gifts,AL,34,12650.16
-watches gifts,AM,10,2074.9
-watches gifts,AP,7,1846.92
-watches gifts,BA,214,50254.7
-watches gifts,CE,127,32513.77
-watches gifts,DF,141,35118.33
-watches gifts,ES,142,30645.5
-watches gifts,GO,138,34168.06
-watches gifts,MA,56,11663.19
-watches gifts,MG,601,132311.65
-watches gifts,MS,29,6894.53
-watches gifts,MT,59,16398.48
-watches gifts,PA,71,23847.59
-watches gifts,PB,41,14544.56
-watches gifts,PE,145,35432.81
-watches gifts,PI,38,9043.54
-watches gifts,PR,266,62382.6
-watches gifts,RJ,789,188264.84
-watches gifts,RN,46,11624.73
-watches gifts,RO,13,4885.98
-watches gifts,RR,1,287.45
-watches gifts,RS,224,51786.83
-watches gifts,SC,163,36202.5
-watches gifts,SE,20,3491.07
-watches gifts,SP,2090,448582.76
-watches gifts,TO,26,5841.95
+year,category,customer_state,orders,revenue
+2017,agro industry and commerce,AP,1,657.61
+2017,agro industry and commerce,GO,1,39.77
+2017,agro industry and commerce,MG,1,36.51
+2017,agro industry and commerce,MS,2,151.91
+2017,agro industry and commerce,PB,1,81.21
+2017,agro industry and commerce,PI,1,46.34
+2017,agro industry and commerce,PR,3,2453.37
+2017,agro industry and commerce,RJ,3,108.72
+2017,agro industry and commerce,RO,1,224.6
+2017,agro industry and commerce,SP,4,1359.37
+2017,air conditioning,AM,1,114.11
+2017,air conditioning,BA,3,518.77
+2017,air conditioning,CE,1,209.94
+2017,air conditioning,ES,3,534.39
+2017,air conditioning,GO,3,492.06
+2017,air conditioning,MG,8,2306.58
+2017,air conditioning,PR,2,258.95
+2017,air conditioning,RJ,17,8553.66
+2017,air conditioning,RS,4,353.69
+2017,air conditioning,SP,33,6637.02
+2017,art,BA,1,147.17
+2017,art,DF,3,323.8
+2017,art,GO,1,136.8
+2017,art,MG,3,332.68
+2017,art,PA,1,107.35
+2017,art,RJ,2,211.02
+2017,art,RO,1,95.53
+2017,art,RS,1,60.0
+2017,art,SC,2,245.89
+2017,art,SP,7,7071.99
+2017,arts and craftmanship,MG,2,175.22
+2017,audio,AL,2,366.52
+2017,audio,AM,1,114.53
+2017,audio,BA,2,223.99
+2017,audio,ES,4,574.54
+2017,audio,GO,1,52.77
+2017,audio,MA,1,124.33
+2017,audio,MG,8,1000.3
+2017,audio,PB,1,103.55
+2017,audio,PE,2,288.12
+2017,audio,PI,1,217.59
+2017,audio,PR,5,487.49
+2017,audio,RJ,6,1245.35
+2017,audio,RS,6,688.52
+2017,audio,SC,3,261.59
+2017,audio,SP,25,3035.17
+2017,auto,AL,4,1680.52
+2017,auto,BA,29,10119.64
+2017,auto,CE,8,667.41
+2017,auto,DF,15,2547.6
+2017,auto,ES,15,1915.95
+2017,auto,GO,13,5279.4
+2017,auto,MA,9,1493.88
+2017,auto,MG,75,17740.58
+2017,auto,MS,1,107.78
+2017,auto,MT,6,4292.64
+2017,auto,PA,5,1290.57
+2017,auto,PB,5,563.71
+2017,auto,PE,12,1498.94
+2017,auto,PI,7,3259.04
+2017,auto,PR,41,7066.38
+2017,auto,RJ,72,15954.33
+2017,auto,RN,4,596.68
+2017,auto,RO,4,393.48
+2017,auto,RS,31,4441.09
+2017,auto,SC,32,6945.87
+2017,auto,SE,6,472.24
+2017,auto,SP,280,53959.8
+2017,auto,TO,3,358.76
+2017,baby,AC,1,147.59
+2017,baby,AL,1,114.26
+2017,baby,AM,2,270.42
+2017,baby,BA,11,1742.64
+2017,baby,CE,7,1040.44
+2017,baby,DF,9,1904.82
+2017,baby,ES,11,2234.0
+2017,baby,GO,7,537.04
+2017,baby,MA,6,1080.66
+2017,baby,MG,67,9026.39
+2017,baby,MS,6,1516.69
+2017,baby,MT,8,1069.64
+2017,baby,PA,6,1804.18
+2017,baby,PB,1,87.9
+2017,baby,PE,7,819.67
+2017,baby,PI,6,2024.17
+2017,baby,PR,34,3988.85
+2017,baby,RJ,75,10401.62
+2017,baby,RN,6,853.4
+2017,baby,RO,1,420.13
+2017,baby,RS,49,7670.36
+2017,baby,SC,17,2407.77
+2017,baby,SE,3,782.16
+2017,baby,SP,216,27119.35
+2017,baby,TO,2,527.64
+2017,bed bath table,AC,2,538.38
+2017,bed bath table,AL,5,1061.04
+2017,bed bath table,AM,5,624.15
+2017,bed bath table,AP,2,506.9
+2017,bed bath table,BA,56,7699.48
+2017,bed bath table,CE,15,2388.34
+2017,bed bath table,DF,37,4382.39
+2017,bed bath table,ES,44,6727.23
+2017,bed bath table,GO,53,8301.65
+2017,bed bath table,MA,14,2240.32
+2017,bed bath table,MG,286,40460.4
+2017,bed bath table,MS,15,2422.94
+2017,bed bath table,MT,17,2326.23
+2017,bed bath table,PA,13,1992.12
+2017,bed bath table,PB,10,1931.52
+2017,bed bath table,PE,29,4098.72
+2017,bed bath table,PI,8,2271.83
+2017,bed bath table,PR,97,14640.81
+2017,bed bath table,RJ,318,39414.42
+2017,bed bath table,RN,6,1239.93
+2017,bed bath table,RO,8,1114.82
+2017,bed bath table,RS,155,19482.23
+2017,bed bath table,SC,65,9653.74
+2017,bed bath table,SE,5,1213.96
+2017,bed bath table,SP,980,122940.66
+2017,books general interest,BA,3,416.12
+2017,books general interest,CE,2,314.49
+2017,books general interest,DF,1,110.93
+2017,books general interest,ES,3,769.62
+2017,books general interest,GO,5,736.81
+2017,books general interest,MA,2,339.48
+2017,books general interest,MG,11,1469.97
+2017,books general interest,MS,1,131.51
+2017,books general interest,PB,1,62.19
+2017,books general interest,PE,3,372.54
+2017,books general interest,PI,1,159.39
+2017,books general interest,PR,11,1194.3
+2017,books general interest,RJ,17,1846.0
+2017,books general interest,RS,8,912.38
+2017,books general interest,SC,7,1047.56
+2017,books general interest,SE,1,156.35
+2017,books general interest,SP,40,3958.26
+2017,books general interest,TO,1,48.0
+2017,books imported,MG,2,162.63
+2017,books imported,SP,1,70.34
+2017,books technical,BA,1,65.14
+2017,books technical,ES,1,40.55
+2017,books technical,MG,1,95.32
+2017,books technical,PE,1,93.21
+2017,books technical,PR,2,758.99
+2017,books technical,RJ,2,151.15
+2017,books technical,SP,11,1403.37
+2017,books technical,TO,1,176.18
+2017,cds dvds musicals,RJ,2,122.22
+2017,cds dvds musicals,RS,2,244.44
+2017,cds dvds musicals,SP,2,109.88
+2017,christmas supplies,BA,2,99.86
+2017,christmas supplies,RJ,1,150.61
+2017,christmas supplies,RO,1,93.97
+2017,christmas supplies,SC,1,95.64
+2017,christmas supplies,SP,1,75.07
+2017,cine photo,MG,1,95.24
+2017,cine photo,RJ,1,91.71
+2017,cine photo,SC,1,78.71
+2017,cine photo,SP,2,200.51
+2017,computers,AL,1,1227.89
+2017,computers,BA,3,3671.62
+2017,computers,DF,2,4835.32
+2017,computers,MA,1,1240.85
+2017,computers,MG,4,4502.25
+2017,computers,PA,1,1250.81
+2017,computers,PE,1,1129.57
+2017,computers,RJ,3,3714.55
+2017,computers,RO,1,1260.76
+2017,computers,RS,3,4387.06
+2017,computers,SE,1,1220.0
+2017,computers,SP,8,9639.38
+2017,computers,TO,1,1237.81
+2017,computers accessories,AC,4,1108.96
+2017,computers accessories,AL,7,3796.61
+2017,computers accessories,AM,1,447.09
+2017,computers accessories,BA,59,15086.87
+2017,computers accessories,CE,20,4474.08
+2017,computers accessories,DF,21,9609.05
+2017,computers accessories,ES,34,4272.38
+2017,computers accessories,GO,29,4749.41
+2017,computers accessories,MA,17,2314.52
+2017,computers accessories,MG,156,20407.67
+2017,computers accessories,MS,11,4948.07
+2017,computers accessories,MT,12,952.69
+2017,computers accessories,PA,26,4911.53
+2017,computers accessories,PB,8,2415.51
+2017,computers accessories,PE,20,3255.03
+2017,computers accessories,PI,7,646.27
+2017,computers accessories,PR,72,10719.05
+2017,computers accessories,RJ,186,35308.48
+2017,computers accessories,RN,7,711.28
+2017,computers accessories,RO,6,599.83
+2017,computers accessories,RR,3,177.76
+2017,computers accessories,RS,92,14326.42
+2017,computers accessories,SC,66,13062.25
+2017,computers accessories,SE,7,463.01
+2017,computers accessories,SP,525,81805.64
+2017,computers accessories,TO,6,3362.23
+2017,consoles games,AC,1,321.92
+2017,consoles games,AL,2,294.4
+2017,consoles games,AM,1,370.29
+2017,consoles games,BA,5,1017.47
+2017,consoles games,CE,9,2819.83
+2017,consoles games,DF,3,300.46
+2017,consoles games,ES,4,337.34
+2017,consoles games,GO,4,540.05
+2017,consoles games,MA,3,665.22
+2017,consoles games,MG,34,4333.99
+2017,consoles games,MS,2,256.21
+2017,consoles games,MT,2,310.8
+2017,consoles games,PA,6,943.1
+2017,consoles games,PB,2,163.05
+2017,consoles games,PE,8,2491.06
+2017,consoles games,PI,3,855.99
+2017,consoles games,PR,9,1448.59
+2017,consoles games,RJ,40,6538.15
+2017,consoles games,RN,1,141.64
+2017,consoles games,RO,1,54.05
+2017,consoles games,RS,15,2654.91
+2017,consoles games,SC,9,1604.68
+2017,consoles games,SE,2,327.94
+2017,consoles games,SP,107,20217.21
+2017,construction tools construction,BA,1,158.08
+2017,construction tools construction,CE,2,645.8
+2017,construction tools construction,GO,1,165.06
+2017,construction tools construction,MG,3,722.68
+2017,construction tools construction,MS,1,55.02
+2017,construction tools construction,PR,2,327.95
+2017,construction tools construction,RJ,6,634.96
+2017,construction tools construction,RS,1,303.64
+2017,construction tools construction,SC,1,156.92
+2017,construction tools construction,SP,2,118.89
+2017,construction tools lights,ES,1,269.53
+2017,construction tools lights,GO,1,401.45
+2017,construction tools lights,RJ,1,401.45
+2017,construction tools safety,BA,1,24.69
+2017,construction tools safety,RS,1,396.86
+2017,cool stuff,AC,1,130.22
+2017,cool stuff,AL,3,600.26
+2017,cool stuff,AM,3,518.87
+2017,cool stuff,AP,1,100.02
+2017,cool stuff,BA,42,7504.1
+2017,cool stuff,CE,23,5326.99
+2017,cool stuff,DF,22,3899.26
+2017,cool stuff,ES,13,2534.33
+2017,cool stuff,GO,35,7714.15
+2017,cool stuff,MA,9,1480.13
+2017,cool stuff,MG,153,30724.81
+2017,cool stuff,MS,10,2644.06
+2017,cool stuff,MT,15,3135.55
+2017,cool stuff,PA,15,2405.39
+2017,cool stuff,PB,10,3373.89
+2017,cool stuff,PE,22,4727.78
+2017,cool stuff,PI,8,2155.06
+2017,cool stuff,PR,82,18316.86
+2017,cool stuff,RJ,164,28910.07
+2017,cool stuff,RN,7,1319.45
+2017,cool stuff,RO,1,491.36
+2017,cool stuff,RR,1,100.01
+2017,cool stuff,RS,96,16675.82
+2017,cool stuff,SC,61,11667.84
+2017,cool stuff,SE,1,231.99
+2017,cool stuff,SP,399,73901.38
+2017,cool stuff,TO,9,1841.66
+2017,costruction tools garden,AM,1,84.81
+2017,costruction tools garden,BA,1,616.32
+2017,costruction tools garden,CE,1,138.06
+2017,costruction tools garden,DF,1,94.63
+2017,costruction tools garden,MG,4,755.99
+2017,costruction tools garden,MS,1,162.77
+2017,costruction tools garden,PB,1,624.59
+2017,costruction tools garden,RJ,5,1593.01
+2017,costruction tools garden,RN,1,74.49
+2017,costruction tools garden,RS,1,647.4
+2017,costruction tools garden,SP,13,1603.28
+2017,costruction tools tools,SP,3,1582.57
+2017,drinks,GO,1,214.09
+2017,drinks,MG,1,132.48
+2017,drinks,PI,1,112.95
+2017,drinks,RJ,2,342.52
+2017,drinks,SP,5,445.39
+2017,dvds blu ray,DF,2,62.0
+2017,dvds blu ray,GO,1,28.01
+2017,dvds blu ray,MS,3,498.54
+2017,dvds blu ray,PE,2,76.75
+2017,dvds blu ray,PR,1,47.8
+2017,dvds blu ray,RJ,5,251.14
+2017,dvds blu ray,RN,1,42.28
+2017,dvds blu ray,RS,1,30.76
+2017,dvds blu ray,SP,8,2416.39
+2017,electronics,AC,1,70.38
+2017,electronics,AL,1,32.39
+2017,electronics,AP,1,425.24
+2017,electronics,BA,13,1921.44
+2017,electronics,CE,2,843.74
+2017,electronics,DF,1,27.64
+2017,electronics,ES,8,781.83
+2017,electronics,GO,2,108.2
+2017,electronics,MA,2,239.43
+2017,electronics,MG,42,3850.22
+2017,electronics,MS,3,335.73
+2017,electronics,MT,5,360.43
+2017,electronics,PA,5,518.51
+2017,electronics,PB,2,155.11
+2017,electronics,PE,8,792.49
+2017,electronics,PI,1,151.61
+2017,electronics,PR,26,3718.34
+2017,electronics,RJ,55,6824.44
+2017,electronics,RO,4,357.67
+2017,electronics,RS,24,2054.93
+2017,electronics,SC,11,962.59
+2017,electronics,SE,2,171.56
+2017,electronics,SP,119,10560.84
+2017,fashio female clothing,BA,1,87.74
+2017,fashio female clothing,DF,1,148.06
+2017,fashio female clothing,ES,1,131.51
+2017,fashio female clothing,GO,2,235.74
+2017,fashio female clothing,MG,3,363.19
+2017,fashio female clothing,PR,2,119.2
+2017,fashio female clothing,RJ,1,69.45
+2017,fashio female clothing,SC,1,35.0
+2017,fashio female clothing,SP,10,661.07
+2017,fashion bags accessories,AL,1,144.47
+2017,fashion bags accessories,BA,25,2386.78
+2017,fashion bags accessories,CE,8,1180.61
+2017,fashion bags accessories,DF,13,1153.25
+2017,fashion bags accessories,ES,6,540.85
+2017,fashion bags accessories,GO,12,1012.25
+2017,fashion bags accessories,MA,8,789.89
+2017,fashion bags accessories,MG,70,6900.95
+2017,fashion bags accessories,MS,2,221.32
+2017,fashion bags accessories,MT,3,187.68
+2017,fashion bags accessories,PA,9,999.34
+2017,fashion bags accessories,PB,4,322.12
+2017,fashion bags accessories,PE,6,544.69
+2017,fashion bags accessories,PI,3,229.61
+2017,fashion bags accessories,PR,32,2243.05
+2017,fashion bags accessories,RJ,59,6246.47
+2017,fashion bags accessories,RN,1,152.7
+2017,fashion bags accessories,RO,2,136.42
+2017,fashion bags accessories,RS,15,2360.34
+2017,fashion bags accessories,SC,26,2382.24
+2017,fashion bags accessories,SE,1,70.15
+2017,fashion bags accessories,SP,191,15122.4
+2017,fashion childrens clothes,RJ,1,124.52
+2017,fashion childrens clothes,SP,1,118.96
+2017,fashion male clothing,BA,2,144.58
+2017,fashion male clothing,CE,1,55.62
+2017,fashion male clothing,ES,1,127.14
+2017,fashion male clothing,GO,1,64.0
+2017,fashion male clothing,MG,7,1046.49
+2017,fashion male clothing,PA,2,345.9
+2017,fashion male clothing,PR,5,623.75
+2017,fashion male clothing,RJ,6,661.16
+2017,fashion male clothing,RS,3,519.02
+2017,fashion male clothing,SC,1,44.51
+2017,fashion male clothing,SP,20,1957.27
+2017,fashion shoes,AC,1,104.35
+2017,fashion shoes,AL,3,437.06
+2017,fashion shoes,CE,1,208.7
+2017,fashion shoes,DF,2,405.78
+2017,fashion shoes,ES,2,598.19
+2017,fashion shoes,GO,3,800.51
+2017,fashion shoes,MG,16,1268.98
+2017,fashion shoes,MS,2,397.68
+2017,fashion shoes,PA,2,316.94
+2017,fashion shoes,PB,1,219.74
+2017,fashion shoes,PE,3,257.27
+2017,fashion shoes,PR,12,938.41
+2017,fashion shoes,RJ,11,955.58
+2017,fashion shoes,RS,5,363.03
+2017,fashion shoes,SC,1,45.0
+2017,fashion shoes,SP,45,3694.83
+2017,fashion sport,BA,1,83.95
+2017,fashion sport,DF,1,39.09
+2017,fashion sport,MA,1,314.37
+2017,fashion sport,MG,1,55.0
+2017,fashion sport,PR,1,65.0
+2017,fashion sport,RJ,1,54.01
+2017,fashion sport,RS,1,41.04
+2017,fashion sport,SC,2,150.46
+2017,fashion sport,SP,7,709.56
+2017,fashion underwear beach,DF,1,102.15
+2017,fashion underwear beach,GO,2,227.09
+2017,fashion underwear beach,MG,4,333.97
+2017,fashion underwear beach,MS,1,206.08
+2017,fashion underwear beach,PA,1,79.71
+2017,fashion underwear beach,PE,2,253.87
+2017,fashion underwear beach,PR,4,174.51
+2017,fashion underwear beach,RJ,6,516.28
+2017,fashion underwear beach,SC,1,65.0
+2017,fashion underwear beach,SP,18,1325.52
+2017,fixed telephony,AL,2,114.93
+2017,fixed telephony,AP,2,381.98
+2017,fixed telephony,BA,4,910.59
+2017,fixed telephony,CE,1,73.06
+2017,fixed telephony,DF,2,68.18
+2017,fixed telephony,ES,3,162.61
+2017,fixed telephony,GO,3,386.79
+2017,fixed telephony,MA,1,124.43
+2017,fixed telephony,MG,8,279.74
+2017,fixed telephony,MS,1,49.04
+2017,fixed telephony,PB,1,245.84
+2017,fixed telephony,PE,3,152.75
+2017,fixed telephony,PR,5,209.08
+2017,fixed telephony,RJ,9,891.3
+2017,fixed telephony,RS,11,655.65
+2017,fixed telephony,SC,3,1535.85
+2017,fixed telephony,SE,1,111.58
+2017,fixed telephony,SP,39,3665.43
+2017,fixed telephony,TO,1,28.77
+2017,food,AM,1,187.91
+2017,food,BA,4,438.08
+2017,food,CE,2,193.38
+2017,food,ES,3,311.71
+2017,food,MG,5,728.94
+2017,food,MT,2,584.56
+2017,food,PB,1,128.62
+2017,food,PE,5,432.68
+2017,food,PR,2,75.2
+2017,food,RJ,3,355.16
+2017,food,RN,1,77.67
+2017,food,RS,1,70.04
+2017,food,SC,2,193.28
+2017,food,SP,24,2496.46
+2017,food drink,DF,2,163.52
+2017,food drink,MA,1,66.17
+2017,food drink,MG,3,229.72
+2017,food drink,PA,1,85.85
+2017,food drink,PR,4,203.42
+2017,food drink,RJ,5,217.9
+2017,food drink,RS,1,57.61
+2017,food drink,SP,20,760.62
+2017,furniture bedroom,BA,1,406.65
+2017,furniture bedroom,MG,1,501.88
+2017,furniture bedroom,PR,7,124.34
+2017,furniture bedroom,RJ,4,1119.27
+2017,furniture bedroom,SC,1,263.66
+2017,furniture bedroom,SE,2,413.55
+2017,furniture bedroom,SP,11,3734.29
+2017,furniture decor,AC,2,403.71
+2017,furniture decor,AL,8,1853.31
+2017,furniture decor,AM,2,114.73
+2017,furniture decor,AP,1,255.04
+2017,furniture decor,BA,52,8102.84
+2017,furniture decor,CE,11,1990.14
+2017,furniture decor,DF,25,3349.89
+2017,furniture decor,ES,29,3559.48
+2017,furniture decor,GO,18,2857.36
+2017,furniture decor,MA,12,1419.85
+2017,furniture decor,MG,199,23870.75
+2017,furniture decor,MS,10,1394.94
+2017,furniture decor,MT,15,2079.86
+2017,furniture decor,PA,12,2572.9
+2017,furniture decor,PB,13,2225.13
+2017,furniture decor,PE,15,1973.78
+2017,furniture decor,PI,4,299.83
+2017,furniture decor,PR,94,13239.61
+2017,furniture decor,RJ,233,28669.68
+2017,furniture decor,RN,7,767.7
+2017,furniture decor,RO,3,824.49
+2017,furniture decor,RR,1,70.38
+2017,furniture decor,RS,121,14322.96
+2017,furniture decor,SC,79,9051.2
+2017,furniture decor,SE,7,2092.45
+2017,furniture decor,SP,759,84861.45
+2017,furniture decor,TO,3,930.78
+2017,furniture living room,AL,2,782.43
+2017,furniture living room,BA,5,1265.02
+2017,furniture living room,DF,3,467.13
+2017,furniture living room,ES,6,1259.66
+2017,furniture living room,GO,7,1361.84
+2017,furniture living room,MG,14,3122.93
+2017,furniture living room,MT,1,234.59
+2017,furniture living room,PA,1,218.21
+2017,furniture living room,PB,1,381.51
+2017,furniture living room,PE,2,229.98
+2017,furniture living room,PI,2,288.34
+2017,furniture living room,PR,4,760.91
+2017,furniture living room,RJ,28,6093.25
+2017,furniture living room,RS,9,1632.8
+2017,furniture living room,SC,3,601.61
+2017,furniture living room,SE,1,1047.32
+2017,furniture living room,SP,45,8561.56
+2017,furniture mattress and upholstery,MG,2,586.05
+2017,furniture mattress and upholstery,RJ,3,764.46
+2017,furniture mattress and upholstery,SP,2,324.36
+2017,garden tools,AL,6,1254.51
+2017,garden tools,AM,2,218.67
+2017,garden tools,AP,1,64.14
+2017,garden tools,BA,31,7245.96
+2017,garden tools,CE,14,2421.68
+2017,garden tools,DF,11,2227.22
+2017,garden tools,ES,18,2141.56
+2017,garden tools,GO,24,7978.09
+2017,garden tools,MA,2,164.38
+2017,garden tools,MG,107,17670.29
+2017,garden tools,MS,7,3201.97
+2017,garden tools,MT,12,4520.96
+2017,garden tools,PA,6,3257.72
+2017,garden tools,PB,5,4201.22
+2017,garden tools,PE,13,2562.44
+2017,garden tools,PI,8,3277.83
+2017,garden tools,PR,42,6551.45
+2017,garden tools,RJ,146,25405.76
+2017,garden tools,RN,7,1918.26
+2017,garden tools,RO,1,64.74
+2017,garden tools,RR,1,225.01
+2017,garden tools,RS,55,7841.62
+2017,garden tools,SC,39,8216.77
+2017,garden tools,SE,5,582.83
+2017,garden tools,SP,307,46708.0
+2017,garden tools,TO,2,652.79
+2017,health beauty,AC,3,747.99
+2017,health beauty,AL,19,5630.25
+2017,health beauty,AM,3,440.07
+2017,health beauty,AP,4,980.44
+2017,health beauty,BA,76,15672.36
+2017,health beauty,CE,37,8649.32
+2017,health beauty,DF,34,3835.03
+2017,health beauty,ES,31,5431.76
+2017,health beauty,GO,29,4177.71
+2017,health beauty,MA,12,1996.97
+2017,health beauty,MG,201,31648.92
+2017,health beauty,MS,13,1659.6
+2017,health beauty,MT,17,5352.19
+2017,health beauty,PA,23,7426.93
+2017,health beauty,PB,15,4974.12
+2017,health beauty,PE,40,11503.7
+2017,health beauty,PI,9,2177.45
+2017,health beauty,PR,84,15236.38
+2017,health beauty,RJ,190,38972.71
+2017,health beauty,RN,10,3108.27
+2017,health beauty,RO,6,1335.08
+2017,health beauty,RR,2,270.83
+2017,health beauty,RS,89,13967.42
+2017,health beauty,SC,57,7038.39
+2017,health beauty,SE,9,2427.6
+2017,health beauty,SP,662,81654.8
+2017,health beauty,TO,7,1558.09
+2017,home appliances,AL,1,104.55
+2017,home appliances,BA,12,1044.32
+2017,home appliances,CE,1,52.33
+2017,home appliances,DF,2,212.53
+2017,home appliances,ES,5,763.1
+2017,home appliances,GO,5,281.2
+2017,home appliances,MG,11,1694.77
+2017,home appliances,MS,3,153.33
+2017,home appliances,MT,4,454.07
+2017,home appliances,PA,4,317.47
+2017,home appliances,PB,1,263.95
+2017,home appliances,PE,1,72.88
+2017,home appliances,PI,2,108.49
+2017,home appliances,PR,13,2612.92
+2017,home appliances,RJ,18,1175.85
+2017,home appliances,RN,1,339.37
+2017,home appliances,RS,12,977.72
+2017,home appliances,SC,7,677.0
+2017,home appliances,SE,1,128.0
+2017,home appliances,SP,70,5119.08
+2017,home appliances 2,BA,2,499.83
+2017,home appliances 2,MG,6,1961.78
+2017,home appliances 2,MS,1,216.07
+2017,home appliances 2,MT,2,734.43
+2017,home appliances 2,PR,2,247.93
+2017,home appliances 2,RJ,5,2029.77
+2017,home appliances 2,RS,1,197.95
+2017,home appliances 2,SC,5,1956.63
+2017,home appliances 2,SP,21,4287.91
+2017,home appliances 2,TO,1,129.61
+2017,home comfort 2,MG,1,28.0
+2017,home comfort 2,PR,1,28.0
+2017,home comfort 2,RS,1,129.35
+2017,home comfort 2,SP,7,450.88
+2017,home confort,BA,5,446.81
+2017,home confort,CE,2,230.83
+2017,home confort,DF,1,102.18
+2017,home confort,ES,7,1329.6
+2017,home confort,GO,2,397.0
+2017,home confort,MA,1,665.87
+2017,home confort,MG,23,4093.0
+2017,home confort,MT,1,199.49
+2017,home confort,PE,2,370.86
+2017,home confort,PR,3,576.66
+2017,home confort,RJ,15,2677.9
+2017,home confort,RN,1,115.02
+2017,home confort,RS,7,1570.55
+2017,home confort,SC,6,1310.22
+2017,home confort,SP,64,10201.2
+2017,home construction,DF,1,157.4
+2017,home construction,GO,1,645.07
+2017,home construction,MG,4,432.03
+2017,home construction,PR,1,624.79
+2017,home construction,RJ,3,720.09
+2017,home construction,RS,3,1571.41
+2017,home construction,SC,2,764.98
+2017,home construction,SE,1,94.97
+2017,home construction,SP,8,2307.47
+2017,housewares,AL,2,245.84
+2017,housewares,AM,2,384.14
+2017,housewares,BA,28,3228.65
+2017,housewares,CE,7,976.54
+2017,housewares,DF,28,2808.62
+2017,housewares,ES,31,3871.35
+2017,housewares,GO,28,3198.51
+2017,housewares,MA,5,686.35
+2017,housewares,MG,163,16445.63
+2017,housewares,MS,11,8347.76
+2017,housewares,MT,4,615.59
+2017,housewares,PA,11,1716.21
+2017,housewares,PB,4,857.31
+2017,housewares,PE,13,1247.98
+2017,housewares,PI,2,361.07
+2017,housewares,PR,74,7977.41
+2017,housewares,RJ,190,21527.48
+2017,housewares,RN,7,567.68
+2017,housewares,RO,2,158.39
+2017,housewares,RS,90,11597.1
+2017,housewares,SC,59,6928.73
+2017,housewares,SE,3,548.8
+2017,housewares,SP,622,62456.23
+2017,housewares,TO,4,262.11
+2017,industry commerce and business,MG,1,152.28
+2017,industry commerce and business,MS,1,113.4
+2017,industry commerce and business,PB,1,236.12
+2017,industry commerce and business,PI,1,778.27
+2017,industry commerce and business,PR,1,187.38
+2017,industry commerce and business,RJ,2,296.91
+2017,industry commerce and business,SC,1,134.94
+2017,industry commerce and business,SP,4,808.26
+2017,kitchen dining laundry garden furniture,AL,1,196.88
+2017,kitchen dining laundry garden furniture,BA,2,195.79
+2017,kitchen dining laundry garden furniture,ES,1,66.94
+2017,kitchen dining laundry garden furniture,MG,6,1333.97
+2017,kitchen dining laundry garden furniture,PA,1,86.8
+2017,kitchen dining laundry garden furniture,RJ,11,1922.49
+2017,kitchen dining laundry garden furniture,RN,1,131.34
+2017,kitchen dining laundry garden furniture,RS,1,86.82
+2017,kitchen dining laundry garden furniture,SP,19,2805.3
+2017,la cuisine,MG,1,155.18
+2017,la cuisine,RS,3,516.64
+2017,la cuisine,SC,1,119.6
+2017,la cuisine,SP,3,408.33
+2017,luggage accessories,AC,1,361.27
+2017,luggage accessories,AL,3,639.98
+2017,luggage accessories,AM,1,190.22
+2017,luggage accessories,BA,10,1937.81
+2017,luggage accessories,CE,10,1301.61
+2017,luggage accessories,DF,4,451.79
+2017,luggage accessories,ES,4,471.15
+2017,luggage accessories,GO,8,1561.67
+2017,luggage accessories,MA,3,766.41
+2017,luggage accessories,MG,56,9478.64
+2017,luggage accessories,MS,2,242.93
+2017,luggage accessories,MT,2,471.2
+2017,luggage accessories,PA,3,686.93
+2017,luggage accessories,PB,3,277.08
+2017,luggage accessories,PE,5,864.71
+2017,luggage accessories,PI,1,179.35
+2017,luggage accessories,PR,15,2430.5
+2017,luggage accessories,RJ,43,7303.88
+2017,luggage accessories,RO,3,623.59
+2017,luggage accessories,RS,27,3901.03
+2017,luggage accessories,SC,12,3584.23
+2017,luggage accessories,SE,1,156.28
+2017,luggage accessories,SP,137,23715.99
+2017,luggage accessories,TO,2,459.22
+2017,market place,AC,1,88.27
+2017,market place,AL,1,50.7
+2017,market place,BA,2,2195.26
+2017,market place,CE,3,546.95
+2017,market place,DF,1,76.99
+2017,market place,ES,3,245.39
+2017,market place,GO,2,77.78
+2017,market place,MA,3,299.83
+2017,market place,MG,15,1772.67
+2017,market place,MT,3,572.92
+2017,market place,PA,5,616.6
+2017,market place,PE,3,360.43
+2017,market place,PR,5,356.64
+2017,market place,RJ,17,1993.05
+2017,market place,RN,2,176.2
+2017,market place,RS,10,1532.97
+2017,market place,SC,9,1277.06
+2017,market place,SE,1,45.4
+2017,market place,SP,42,5148.18
+2017,market place,TO,1,80.52
+2017,music,MG,1,350.54
+2017,music,PR,4,420.98
+2017,music,RJ,3,442.47
+2017,music,SP,2,446.26
+2017,musical instruments,BA,7,2059.05
+2017,musical instruments,CE,1,306.98
+2017,musical instruments,DF,2,404.78
+2017,musical instruments,ES,7,826.58
+2017,musical instruments,GO,1,51.05
+2017,musical instruments,MA,3,1968.25
+2017,musical instruments,MG,15,3014.01
+2017,musical instruments,PA,6,1227.15
+2017,musical instruments,PB,1,29.74
+2017,musical instruments,PE,3,4457.54
+2017,musical instruments,PI,1,475.2
+2017,musical instruments,PR,3,983.2
+2017,musical instruments,RJ,20,7227.73
+2017,musical instruments,RS,5,2363.08
+2017,musical instruments,SC,3,1189.67
+2017,musical instruments,SE,1,457.65
+2017,musical instruments,SP,39,13134.88
+2017,office furniture,BA,23,4702.36
+2017,office furniture,CE,10,2179.68
+2017,office furniture,DF,9,1751.37
+2017,office furniture,ES,8,1735.64
+2017,office furniture,GO,6,1149.25
+2017,office furniture,MA,3,975.45
+2017,office furniture,MG,49,11400.67
+2017,office furniture,MT,3,411.7
+2017,office furniture,PA,8,1996.9
+2017,office furniture,PB,2,340.6
+2017,office furniture,PE,3,676.04
+2017,office furniture,PI,3,740.58
+2017,office furniture,PR,15,6070.08
+2017,office furniture,RJ,73,16383.34
+2017,office furniture,RO,1,169.99
+2017,office furniture,RS,25,5142.4
+2017,office furniture,SC,13,2933.2
+2017,office furniture,SE,2,471.44
+2017,office furniture,SP,137,31837.18
+2017,office furniture,TO,1,219.79
+2017,party supplies,SP,1,83.41
+2017,pc gamer,MG,1,145.07
+2017,pc gamer,PE,1,156.18
+2017,pc gamer,RJ,1,144.66
+2017,pc gamer,SP,1,138.15
+2017,perfumery,AC,3,380.56
+2017,perfumery,AL,4,705.17
+2017,perfumery,AM,1,80.95
+2017,perfumery,BA,27,4970.89
+2017,perfumery,CE,17,4228.4
+2017,perfumery,DF,19,2353.73
+2017,perfumery,ES,17,2629.21
+2017,perfumery,GO,15,2819.49
+2017,perfumery,MA,16,3202.94
+2017,perfumery,MG,89,16677.83
+2017,perfumery,MS,3,501.14
+2017,perfumery,MT,6,950.21
+2017,perfumery,PA,11,1749.38
+2017,perfumery,PB,9,1254.02
+2017,perfumery,PE,16,2403.52
+2017,perfumery,PI,4,608.63
+2017,perfumery,PR,31,4847.03
+2017,perfumery,RJ,122,18833.57
+2017,perfumery,RN,7,1525.83
+2017,perfumery,RO,4,1005.83
+2017,perfumery,RS,36,5603.35
+2017,perfumery,SC,27,4391.35
+2017,perfumery,SE,3,589.41
+2017,perfumery,SP,291,52556.08
+2017,perfumery,TO,2,241.03
+2017,pet shop,AL,1,300.36
+2017,pet shop,AM,1,135.16
+2017,pet shop,AP,1,87.8
+2017,pet shop,BA,12,1346.78
+2017,pet shop,CE,6,822.33
+2017,pet shop,DF,5,474.13
+2017,pet shop,ES,5,378.54
+2017,pet shop,GO,9,1250.54
+2017,pet shop,MA,3,367.03
+2017,pet shop,MG,49,6144.65
+2017,pet shop,MS,4,497.44
+2017,pet shop,MT,2,1095.08
+2017,pet shop,PA,5,1530.73
+2017,pet shop,PB,3,503.01
+2017,pet shop,PE,6,524.06
+2017,pet shop,PI,3,1033.02
+2017,pet shop,PR,31,3918.8
+2017,pet shop,RJ,46,8175.42
+2017,pet shop,RN,2,264.37
+2017,pet shop,RO,5,583.01
+2017,pet shop,RS,29,6855.65
+2017,pet shop,SC,27,3797.02
+2017,pet shop,SE,2,188.56
+2017,pet shop,SP,147,17420.17
+2017,pet shop,TO,1,108.83
+2017,security and services,RO,1,209.06
+2017,signaling and security,BA,1,40.1
+2017,signaling and security,ES,2,1007.78
+2017,signaling and security,MG,1,42.38
+2017,signaling and security,PR,1,186.95
+2017,signaling and security,RJ,1,40.12
+2017,signaling and security,RN,1,100.02
+2017,signaling and security,RS,3,236.7
+2017,signaling and security,SC,1,144.65
+2017,signaling and security,SP,5,501.32
+2017,small appliances,BA,7,1333.29
+2017,small appliances,CE,3,3173.14
+2017,small appliances,DF,9,8285.34
+2017,small appliances,ES,1,75.03
+2017,small appliances,GO,1,122.96
+2017,small appliances,MG,19,2852.68
+2017,small appliances,MS,2,66.79
+2017,small appliances,MT,3,1826.26
+2017,small appliances,PA,4,2128.97
+2017,small appliances,PE,1,51.14
+2017,small appliances,PR,12,3171.12
+2017,small appliances,RJ,29,15322.02
+2017,small appliances,RN,2,272.24
+2017,small appliances,RS,11,3418.62
+2017,small appliances,SC,6,2563.02
+2017,small appliances,SP,73,26312.53
+2017,small appliances home oven and coffee,MG,1,88.65
+2017,small appliances home oven and coffee,SP,1,33.75
+2017,sports leisure,AC,4,1134.43
+2017,sports leisure,AL,7,1123.87
+2017,sports leisure,AM,4,640.52
+2017,sports leisure,BA,64,9992.73
+2017,sports leisure,CE,27,3188.15
+2017,sports leisure,DF,45,5371.62
+2017,sports leisure,ES,48,7223.03
+2017,sports leisure,GO,33,4758.24
+2017,sports leisure,MA,16,1806.13
+2017,sports leisure,MG,195,29096.88
+2017,sports leisure,MS,13,2069.74
+2017,sports leisure,MT,11,1631.76
+2017,sports leisure,PA,16,2712.48
+2017,sports leisure,PB,7,1370.03
+2017,sports leisure,PE,33,5259.81
+2017,sports leisure,PI,6,974.71
+2017,sports leisure,PR,109,18620.13
+2017,sports leisure,RJ,207,35227.1
+2017,sports leisure,RN,7,1046.78
+2017,sports leisure,RO,5,1446.58
+2017,sports leisure,RR,1,266.85
+2017,sports leisure,RS,107,13676.64
+2017,sports leisure,SC,73,10832.58
+2017,sports leisure,SE,14,1552.84
+2017,sports leisure,SP,685,93333.31
+2017,sports leisure,TO,5,1420.48
+2017,stationery,AC,1,448.3
+2017,stationery,AL,3,417.64
+2017,stationery,AM,1,207.09
+2017,stationery,BA,12,1877.35
+2017,stationery,CE,3,238.61
+2017,stationery,DF,8,887.97
+2017,stationery,ES,9,1396.8
+2017,stationery,GO,6,726.48
+2017,stationery,MA,3,365.26
+2017,stationery,MG,44,4951.29
+2017,stationery,MS,2,165.69
+2017,stationery,MT,5,935.34
+2017,stationery,PA,4,531.0
+2017,stationery,PB,1,99.32
+2017,stationery,PE,6,738.74
+2017,stationery,PR,20,2084.4
+2017,stationery,RJ,50,6005.82
+2017,stationery,RN,2,912.38
+2017,stationery,RO,2,404.16
+2017,stationery,RS,29,2926.76
+2017,stationery,SC,14,1174.8
+2017,stationery,SE,3,300.33
+2017,stationery,SP,131,15367.1
+2017,stationery,TO,2,293.81
+2017,tablets printing image,BA,4,476.55
+2017,tablets printing image,CE,1,47.62
+2017,tablets printing image,ES,2,942.79
+2017,tablets printing image,GO,1,117.12
+2017,tablets printing image,MA,1,178.55
+2017,tablets printing image,MG,5,687.71
+2017,tablets printing image,MS,1,230.78
+2017,tablets printing image,MT,1,35.7
+2017,tablets printing image,PA,2,302.24
+2017,tablets printing image,PE,2,249.15
+2017,tablets printing image,PI,3,381.85
+2017,tablets printing image,PR,2,228.3
+2017,tablets printing image,RJ,6,715.25
+2017,tablets printing image,RS,1,115.39
+2017,tablets printing image,SP,11,1195.3
+2017,telephony,AC,3,320.13
+2017,telephony,AL,7,2158.91
+2017,telephony,AM,7,503.27
+2017,telephony,BA,51,5703.2
+2017,telephony,CE,27,1939.98
+2017,telephony,DF,16,1287.27
+2017,telephony,ES,30,2262.69
+2017,telephony,GO,30,1775.76
+2017,telephony,MA,14,1055.44
+2017,telephony,MG,122,8021.13
+2017,telephony,MS,4,191.49
+2017,telephony,MT,17,873.61
+2017,telephony,PA,25,2967.26
+2017,telephony,PB,5,479.9
+2017,telephony,PE,23,1930.53
+2017,telephony,PI,5,264.94
+2017,telephony,PR,55,3958.59
+2017,telephony,RJ,101,7686.11
+2017,telephony,RN,3,410.7
+2017,telephony,RO,6,323.13
+2017,telephony,RR,3,153.76
+2017,telephony,RS,72,3950.54
+2017,telephony,SC,35,2005.92
+2017,telephony,SE,6,317.2
+2017,telephony,SP,336,23333.04
+2017,telephony,TO,6,329.74
+2017,toys,AC,2,215.48
+2017,toys,AL,7,615.76
+2017,toys,AM,2,342.91
+2017,toys,AP,1,95.68
+2017,toys,BA,29,4234.14
+2017,toys,CE,21,3591.67
+2017,toys,DF,28,3506.0
+2017,toys,ES,26,2961.59
+2017,toys,GO,15,1064.63
+2017,toys,MA,5,655.08
+2017,toys,MG,126,16917.42
+2017,toys,MS,6,703.68
+2017,toys,MT,11,1647.35
+2017,toys,PA,12,1830.71
+2017,toys,PB,5,496.06
+2017,toys,PE,19,2844.37
+2017,toys,PI,8,1284.26
+2017,toys,PR,54,6610.18
+2017,toys,RJ,153,22191.97
+2017,toys,RN,10,1103.83
+2017,toys,RO,5,733.14
+2017,toys,RS,63,10104.29
+2017,toys,SC,28,4626.35
+2017,toys,SE,6,957.2
+2017,toys,SP,366,47051.75
+2017,toys,TO,3,662.88
+2017,unknown,AC,2,127.34
+2017,unknown,AL,1,35.8
+2017,unknown,BA,13,2103.34
+2017,unknown,CE,5,621.79
+2017,unknown,DF,7,383.84
+2017,unknown,ES,6,440.84
+2017,unknown,GO,12,4346.39
+2017,unknown,MA,3,229.36
+2017,unknown,MG,54,5688.05
+2017,unknown,MS,3,174.95
+2017,unknown,MT,2,109.49
+2017,unknown,PA,5,5098.37
+2017,unknown,PB,2,296.65
+2017,unknown,PE,3,513.6
+2017,unknown,PI,2,203.45
+2017,unknown,PR,24,3716.04
+2017,unknown,RJ,68,9001.77
+2017,unknown,RN,1,65.28
+2017,unknown,RO,1,103.68
+2017,unknown,RS,22,1950.23
+2017,unknown,SC,10,745.44
+2017,unknown,SE,1,152.47
+2017,unknown,SP,174,20744.26
+2017,unknown,TO,2,206.16
+2017,watches gifts,AC,1,995.18
+2017,watches gifts,AL,8,3328.63
+2017,watches gifts,AM,3,986.39
+2017,watches gifts,BA,31,9263.59
+2017,watches gifts,CE,15,6867.68
+2017,watches gifts,DF,15,3028.78
+2017,watches gifts,ES,25,5255.48
+2017,watches gifts,GO,17,6223.2
+2017,watches gifts,MA,7,805.62
+2017,watches gifts,MG,73,19018.49
+2017,watches gifts,MT,14,5864.72
+2017,watches gifts,PA,13,7283.44
+2017,watches gifts,PB,3,1311.83
+2017,watches gifts,PE,16,2847.03
+2017,watches gifts,PI,8,2010.65
+2017,watches gifts,PR,39,8946.76
+2017,watches gifts,RJ,117,32521.6
+2017,watches gifts,RN,7,2179.33
+2017,watches gifts,RO,2,386.58
+2017,watches gifts,RS,43,13127.33
+2017,watches gifts,SC,22,4611.79
+2017,watches gifts,SE,3,284.09
+2017,watches gifts,SP,297,77445.82
+2017,watches gifts,TO,4,409.75
+2018,agro industry and commerce,AL,1,1518.55
+2018,agro industry and commerce,BA,2,1634.08
+2018,agro industry and commerce,CE,2,624.19
+2018,agro industry and commerce,GO,4,1525.43
+2018,agro industry and commerce,MG,10,5253.85
+2018,agro industry and commerce,MS,1,442.26
+2018,agro industry and commerce,MT,2,636.45
+2018,agro industry and commerce,PA,2,1287.16
+2018,agro industry and commerce,PE,2,1470.04
+2018,agro industry and commerce,PI,1,80.92
+2018,agro industry and commerce,PR,8,2396.2
+2018,agro industry and commerce,RJ,17,4608.03
+2018,agro industry and commerce,RS,7,2875.25
+2018,agro industry and commerce,SC,3,1151.71
+2018,agro industry and commerce,SP,67,19587.29
+2018,air conditioning,AL,1,643.89
+2018,air conditioning,BA,2,260.82
+2018,air conditioning,DF,3,534.61
+2018,air conditioning,ES,2,373.14
+2018,air conditioning,GO,3,668.22
+2018,air conditioning,MG,7,2061.08
+2018,air conditioning,MT,2,453.37
+2018,air conditioning,PB,1,86.75
+2018,air conditioning,PE,1,224.9
+2018,air conditioning,PI,2,486.49
+2018,air conditioning,PR,7,2991.59
+2018,air conditioning,RJ,33,6149.03
+2018,air conditioning,RS,6,1059.97
+2018,air conditioning,SP,62,12490.02
+2018,art,AM,1,90.68
+2018,art,AP,2,227.84
+2018,art,BA,8,825.67
+2018,art,DF,3,360.87
+2018,art,GO,2,246.76
+2018,art,MG,14,1274.5
+2018,art,MS,1,151.39
+2018,art,MT,1,97.43
+2018,art,PA,1,142.97
+2018,art,PB,1,154.18
+2018,art,PE,1,144.22
+2018,art,PI,1,308.36
+2018,art,PR,8,836.97
+2018,art,RJ,27,3115.6
+2018,art,RN,1,137.1
+2018,art,RO,1,157.24
+2018,art,RS,6,594.31
+2018,art,SC,4,313.2
+2018,art,SP,80,8481.54
+2018,arts and craftmanship,DF,1,151.7
+2018,arts and craftmanship,MG,4,452.13
+2018,arts and craftmanship,SC,1,314.32
+2018,arts and craftmanship,SP,15,1090.77
+2018,audio,AL,1,162.29
+2018,audio,BA,7,1126.64
+2018,audio,CE,5,1080.71
+2018,audio,DF,12,2032.98
+2018,audio,ES,8,820.78
+2018,audio,GO,4,1818.7
+2018,audio,MA,1,97.66
+2018,audio,MG,15,4304.33
+2018,audio,MT,4,758.57
+2018,audio,PA,1,608.67
+2018,audio,PI,3,129.55
+2018,audio,PR,10,2497.4
+2018,audio,RJ,32,6794.22
+2018,audio,RN,1,224.12
+2018,audio,RS,4,1204.88
+2018,audio,SC,4,437.8
+2018,audio,SP,74,11946.61
+2018,audio,TO,1,212.92
+2018,auto,AL,11,2682.94
+2018,auto,AM,3,818.26
+2018,auto,AP,2,1139.99
+2018,auto,BA,95,21016.99
+2018,auto,CE,30,8968.77
+2018,auto,DF,65,14930.57
+2018,auto,ES,49,9186.42
+2018,auto,GO,49,6429.24
+2018,auto,MA,24,4068.37
+2018,auto,MG,296,49229.9
+2018,auto,MS,18,3894.15
+2018,auto,MT,31,4971.88
+2018,auto,PA,26,5561.35
+2018,auto,PB,12,2739.42
+2018,auto,PE,50,9705.75
+2018,auto,PI,16,7617.39
+2018,auto,PR,127,18115.63
+2018,auto,RJ,242,38669.16
+2018,auto,RN,10,3372.22
+2018,auto,RO,4,499.1
+2018,auto,RR,1,257.21
+2018,auto,RS,119,21162.34
+2018,auto,SC,96,19056.06
+2018,auto,SE,10,2129.21
+2018,auto,SP,1024,141191.27
+2018,auto,TO,9,1591.61
+2018,baby,AL,5,723.11
+2018,baby,AM,2,471.27
+2018,baby,BA,55,11548.18
+2018,baby,CE,19,3601.61
+2018,baby,DF,46,6118.12
+2018,baby,ES,35,6046.89
+2018,baby,GO,36,7532.97
+2018,baby,MA,11,2659.32
+2018,baby,MG,201,36354.71
+2018,baby,MS,16,1960.59
+2018,baby,MT,15,3797.47
+2018,baby,PA,26,7588.19
+2018,baby,PB,6,1435.1
+2018,baby,PE,26,4432.89
+2018,baby,PI,4,2747.92
+2018,baby,PR,90,16822.47
+2018,baby,RJ,174,27334.65
+2018,baby,RN,8,1847.32
+2018,baby,RO,6,1663.17
+2018,baby,RR,1,994.77
+2018,baby,RS,96,16965.04
+2018,baby,SC,60,14857.77
+2018,baby,SE,2,314.73
+2018,baby,SP,682,112019.44
+2018,baby,TO,5,1900.38
+2018,bed bath table,AL,8,1088.27
+2018,bed bath table,AM,2,318.44
+2018,bed bath table,BA,106,16320.55
+2018,bed bath table,CE,32,4272.22
+2018,bed bath table,DF,93,10999.34
+2018,bed bath table,ES,97,12903.65
+2018,bed bath table,GO,89,12320.29
+2018,bed bath table,MA,9,1278.91
+2018,bed bath table,MG,554,79385.19
+2018,bed bath table,MS,24,2265.99
+2018,bed bath table,MT,27,4624.45
+2018,bed bath table,PA,12,1426.99
+2018,bed bath table,PB,11,1662.87
+2018,bed bath table,PE,31,4844.16
+2018,bed bath table,PI,13,2273.36
+2018,bed bath table,PR,203,26814.62
+2018,bed bath table,RJ,646,82896.15
+2018,bed bath table,RN,14,2218.95
+2018,bed bath table,RO,3,641.76
+2018,bed bath table,RR,2,824.64
+2018,bed bath table,RS,258,37941.08
+2018,bed bath table,SC,143,21239.16
+2018,bed bath table,SE,5,644.4
+2018,bed bath table,SP,2455,313396.4
+2018,bed bath table,TO,7,1051.64
+2018,books general interest,AC,2,757.51
+2018,books general interest,AL,1,162.87
+2018,books general interest,AM,1,114.67
+2018,books general interest,BA,7,474.14
+2018,books general interest,CE,5,1456.25
+2018,books general interest,DF,11,1153.18
+2018,books general interest,ES,4,894.58
+2018,books general interest,GO,7,697.75
+2018,books general interest,MG,29,2948.91
+2018,books general interest,MT,2,88.18
+2018,books general interest,PA,2,228.98
+2018,books general interest,PB,1,52.93
+2018,books general interest,PE,2,142.18
+2018,books general interest,PR,17,1712.57
+2018,books general interest,RJ,22,2290.68
+2018,books general interest,RN,13,1302.93
+2018,books general interest,RS,14,1587.67
+2018,books general interest,SC,10,847.93
+2018,books general interest,SP,132,14968.6
+2018,books imported,MA,1,804.96
+2018,books imported,MG,3,195.7
+2018,books imported,PA,1,168.72
+2018,books imported,PR,1,63.41
+2018,books imported,RJ,4,503.75
+2018,books imported,RS,1,79.5
+2018,books imported,SC,1,40.18
+2018,books imported,SE,1,84.66
+2018,books imported,SP,26,2097.26
+2018,books technical,BA,8,690.06
+2018,books technical,CE,1,37.71
+2018,books technical,DF,3,383.49
+2018,books technical,ES,12,1239.07
+2018,books technical,GO,2,244.84
+2018,books technical,MA,3,238.08
+2018,books technical,MG,26,2215.08
+2018,books technical,MS,3,149.79
+2018,books technical,MT,4,319.37
+2018,books technical,PA,2,213.13
+2018,books technical,PE,2,171.94
+2018,books technical,PI,1,44.1
+2018,books technical,PR,11,1087.14
+2018,books technical,RJ,25,1569.13
+2018,books technical,RN,1,100.77
+2018,books technical,RS,9,724.71
+2018,books technical,SC,7,787.31
+2018,books technical,SP,92,6094.83
+2018,books technical,TO,1,81.67
+2018,cds dvds musicals,MA,1,117.58
+2018,christmas supplies,BA,6,907.39
+2018,christmas supplies,CE,2,238.9
+2018,christmas supplies,DF,2,238.15
+2018,christmas supplies,ES,1,136.96
+2018,christmas supplies,GO,1,106.78
+2018,christmas supplies,MG,7,711.28
+2018,christmas supplies,MT,1,109.5
+2018,christmas supplies,PA,1,931.62
+2018,christmas supplies,PE,4,530.2
+2018,christmas supplies,PR,2,83.94
+2018,christmas supplies,RJ,8,599.99
+2018,christmas supplies,RO,1,120.05
+2018,christmas supplies,RS,4,457.56
+2018,christmas supplies,SC,6,888.08
+2018,christmas supplies,SP,31,1967.75
+2018,cine photo,BA,3,383.99
+2018,cine photo,DF,1,118.23
+2018,cine photo,ES,1,110.66
+2018,cine photo,GO,1,127.41
+2018,cine photo,MA,1,72.65
+2018,cine photo,MG,3,240.15
+2018,cine photo,MT,1,723.0
+2018,cine photo,PA,2,314.74
+2018,cine photo,PE,1,68.84
+2018,cine photo,PR,2,336.12
+2018,cine photo,RJ,3,275.15
+2018,cine photo,RS,9,1040.12
+2018,cine photo,SC,3,1134.87
+2018,cine photo,SP,24,2020.3
+2018,computers,AL,1,878.48
+2018,computers,BA,8,8554.87
+2018,computers,CE,2,1802.64
+2018,computers,DF,1,1916.08
+2018,computers,ES,2,7705.69
+2018,computers,GO,1,2036.04
+2018,computers,MG,3,2704.82
+2018,computers,MS,1,690.68
+2018,computers,PA,2,1549.7
+2018,computers,PB,1,4681.78
+2018,computers,PE,3,2910.64
+2018,computers,PI,2,1745.44
+2018,computers,PR,1,688.25
+2018,computers,RJ,6,3938.25
+2018,computers,RS,1,710.22
+2018,computers,SC,1,627.86
+2018,computers,SP,20,23281.69
+2018,computers accessories,AC,2,377.22
+2018,computers accessories,AL,21,3468.76
+2018,computers accessories,AM,6,1493.11
+2018,computers accessories,AP,5,2170.19
+2018,computers accessories,BA,121,17146.44
+2018,computers accessories,CE,44,6288.36
+2018,computers accessories,DF,87,11496.55
+2018,computers accessories,ES,81,10272.84
+2018,computers accessories,GO,61,8693.25
+2018,computers accessories,MA,34,9855.86
+2018,computers accessories,MG,541,78078.89
+2018,computers accessories,MS,32,4945.0
+2018,computers accessories,MT,19,3439.22
+2018,computers accessories,PA,37,6780.36
+2018,computers accessories,PB,26,4281.31
+2018,computers accessories,PE,58,9118.71
+2018,computers accessories,PI,22,4571.52
+2018,computers accessories,PR,200,30029.31
+2018,computers accessories,RJ,490,70897.81
+2018,computers accessories,RN,12,2154.32
+2018,computers accessories,RO,9,1894.8
+2018,computers accessories,RR,1,435.21
+2018,computers accessories,RS,217,32376.16
+2018,computers accessories,SC,148,22187.52
+2018,computers accessories,SE,19,3490.29
+2018,computers accessories,SP,1671,236996.13
+2018,computers accessories,TO,8,1050.23
+2018,consoles games,AL,4,2629.53
+2018,consoles games,AM,1,130.96
+2018,consoles games,AP,1,137.27
+2018,consoles games,BA,11,2088.78
+2018,consoles games,CE,4,599.26
+2018,consoles games,DF,12,1196.57
+2018,consoles games,ES,8,1547.45
+2018,consoles games,GO,10,1655.0
+2018,consoles games,MA,1,738.57
+2018,consoles games,MG,50,11592.25
+2018,consoles games,MT,4,233.26
+2018,consoles games,PA,6,1353.46
+2018,consoles games,PB,3,518.85
+2018,consoles games,PE,3,1321.88
+2018,consoles games,PI,3,1028.89
+2018,consoles games,PR,20,4338.36
+2018,consoles games,RJ,31,4725.37
+2018,consoles games,RN,1,738.57
+2018,consoles games,RS,18,3111.84
+2018,consoles games,SC,13,1909.18
+2018,consoles games,SE,1,1368.87
+2018,consoles games,SP,163,25551.69
+2018,consoles games,TO,3,465.61
+2018,construction tools construction,BA,23,5441.28
+2018,construction tools construction,CE,7,1482.73
+2018,construction tools construction,DF,9,1017.53
+2018,construction tools construction,ES,9,3062.31
+2018,construction tools construction,GO,5,671.88
+2018,construction tools construction,MA,1,71.14
+2018,construction tools construction,MG,82,15454.98
+2018,construction tools construction,MS,6,1515.7
+2018,construction tools construction,MT,6,3479.77
+2018,construction tools construction,PA,2,556.02
+2018,construction tools construction,PB,1,280.84
+2018,construction tools construction,PE,7,1219.28
+2018,construction tools construction,PR,40,9765.41
+2018,construction tools construction,RJ,80,19307.17
+2018,construction tools construction,RN,6,1974.77
+2018,construction tools construction,RO,3,1112.06
+2018,construction tools construction,RS,26,4897.3
+2018,construction tools construction,SC,19,4638.96
+2018,construction tools construction,SE,1,847.38
+2018,construction tools construction,SP,303,62688.66
+2018,construction tools lights,BA,6,964.56
+2018,construction tools lights,CE,1,319.2
+2018,construction tools lights,DF,3,665.74
+2018,construction tools lights,ES,4,993.43
+2018,construction tools lights,GO,3,463.17
+2018,construction tools lights,MG,33,6736.65
+2018,construction tools lights,MS,5,1170.17
+2018,construction tools lights,MT,2,496.31
+2018,construction tools lights,PA,1,48.11
+2018,construction tools lights,PE,2,421.33
+2018,construction tools lights,PI,1,348.93
+2018,construction tools lights,PR,13,2515.02
+2018,construction tools lights,RJ,15,2732.84
+2018,construction tools lights,RS,18,2837.15
+2018,construction tools lights,SC,10,1849.74
+2018,construction tools lights,SE,1,310.11
+2018,construction tools lights,SP,105,19401.7
+2018,construction tools lights,TO,2,377.02
+2018,construction tools safety,BA,5,2470.78
+2018,construction tools safety,CE,3,441.33
+2018,construction tools safety,DF,3,588.41
+2018,construction tools safety,GO,3,231.81
+2018,construction tools safety,MG,20,6742.0
+2018,construction tools safety,MS,1,2133.69
+2018,construction tools safety,MT,4,1244.24
+2018,construction tools safety,PB,2,650.22
+2018,construction tools safety,PE,2,753.32
+2018,construction tools safety,PR,10,1629.18
+2018,construction tools safety,RJ,14,2369.12
+2018,construction tools safety,RN,1,190.59
+2018,construction tools safety,RO,1,402.34
+2018,construction tools safety,RS,3,321.46
+2018,construction tools safety,SC,10,2637.61
+2018,construction tools safety,SE,1,145.37
+2018,construction tools safety,SP,42,10976.99
+2018,cool stuff,AL,7,1615.02
+2018,cool stuff,AM,1,240.87
+2018,cool stuff,AP,1,263.17
+2018,cool stuff,BA,59,10890.51
+2018,cool stuff,CE,14,5585.68
+2018,cool stuff,DF,34,5633.64
+2018,cool stuff,ES,27,5289.65
+2018,cool stuff,GO,19,3447.56
+2018,cool stuff,MA,13,2866.69
+2018,cool stuff,MG,150,23895.12
+2018,cool stuff,MS,11,3307.04
+2018,cool stuff,MT,17,3517.39
+2018,cool stuff,PA,15,2697.68
+2018,cool stuff,PB,7,1630.76
+2018,cool stuff,PE,38,8634.6
+2018,cool stuff,PI,4,670.35
+2018,cool stuff,PR,78,15840.6
+2018,cool stuff,RJ,179,35372.13
+2018,cool stuff,RN,7,1608.94
+2018,cool stuff,RO,8,1998.79
+2018,cool stuff,RS,93,17239.64
+2018,cool stuff,SC,54,13256.64
+2018,cool stuff,SE,8,2542.37
+2018,cool stuff,SP,546,91940.57
+2018,cool stuff,TO,1,174.4
+2018,costruction tools garden,AM,1,97.54
+2018,costruction tools garden,BA,3,384.02
+2018,costruction tools garden,CE,4,2016.81
+2018,costruction tools garden,DF,2,256.98
+2018,costruction tools garden,ES,3,591.56
+2018,costruction tools garden,GO,4,438.48
+2018,costruction tools garden,MG,10,1106.5
+2018,costruction tools garden,MS,1,73.76
+2018,costruction tools garden,PA,1,180.96
+2018,costruction tools garden,PE,6,1228.77
+2018,costruction tools garden,PI,3,449.3
+2018,costruction tools garden,PR,5,752.33
+2018,costruction tools garden,RJ,19,4618.07
+2018,costruction tools garden,RO,1,111.81
+2018,costruction tools garden,RS,5,461.84
+2018,costruction tools garden,SC,3,228.95
+2018,costruction tools garden,SP,57,6987.38
+2018,costruction tools tools,BA,2,581.38
+2018,costruction tools tools,CE,1,113.7
+2018,costruction tools tools,ES,3,562.25
+2018,costruction tools tools,GO,4,2621.2
+2018,costruction tools tools,MG,15,1956.31
+2018,costruction tools tools,MS,1,26.12
+2018,costruction tools tools,MT,1,222.16
+2018,costruction tools tools,PA,1,52.63
+2018,costruction tools tools,PB,1,355.01
+2018,costruction tools tools,PE,1,226.56
+2018,costruction tools tools,PR,7,416.78
+2018,costruction tools tools,RJ,8,1071.77
+2018,costruction tools tools,RS,6,1034.14
+2018,costruction tools tools,SC,3,347.53
+2018,costruction tools tools,SP,22,3860.66
+2018,diapers and hygiene,CE,1,80.69
+2018,diapers and hygiene,MG,1,58.23
+2018,diapers and hygiene,PB,1,98.05
+2018,diapers and hygiene,PR,2,135.93
+2018,diapers and hygiene,RJ,1,79.61
+2018,diapers and hygiene,SP,17,1342.99
+2018,drinks,AM,1,83.16
+2018,drinks,BA,5,501.76
+2018,drinks,CE,2,231.18
+2018,drinks,DF,4,337.47
+2018,drinks,ES,3,300.38
+2018,drinks,GO,2,242.29
+2018,drinks,MG,12,1173.94
+2018,drinks,MS,3,190.8
+2018,drinks,MT,1,41.55
+2018,drinks,PA,1,125.78
+2018,drinks,PR,10,1749.19
+2018,drinks,RJ,30,5551.46
+2018,drinks,RS,10,1139.31
+2018,drinks,SC,9,841.04
+2018,drinks,SP,124,8659.9
+2018,dvds blu ray,AL,1,47.75
+2018,dvds blu ray,DF,1,102.16
+2018,dvds blu ray,MG,2,149.12
+2018,dvds blu ray,PI,1,75.85
+2018,dvds blu ray,PR,2,227.25
+2018,dvds blu ray,RJ,3,255.13
+2018,dvds blu ray,RS,1,24.13
+2018,dvds blu ray,SC,1,46.05
+2018,dvds blu ray,SP,10,747.41
+2018,electronics,AC,1,39.03
+2018,electronics,AL,8,454.2
+2018,electronics,AM,2,76.4
+2018,electronics,AP,1,34.8
+2018,electronics,BA,69,5712.39
+2018,electronics,CE,30,2695.45
+2018,electronics,DF,38,2475.02
+2018,electronics,ES,52,3388.86
+2018,electronics,GO,25,1100.43
+2018,electronics,MA,10,489.04
+2018,electronics,MG,162,18179.19
+2018,electronics,MS,17,1595.74
+2018,electronics,MT,12,709.34
+2018,electronics,PA,16,2591.85
+2018,electronics,PB,9,2789.75
+2018,electronics,PE,22,1710.53
+2018,electronics,PI,15,1480.02
+2018,electronics,PR,106,6639.13
+2018,electronics,RJ,269,20513.02
+2018,electronics,RN,11,626.27
+2018,electronics,RO,2,110.08
+2018,electronics,RR,1,41.06
+2018,electronics,RS,100,6997.12
+2018,electronics,SC,76,8165.17
+2018,electronics,SE,7,1279.22
+2018,electronics,SP,641,40372.04
+2018,electronics,TO,4,201.19
+2018,fashio female clothing,MG,1,45.09
+2018,fashio female clothing,MT,1,57.17
+2018,fashio female clothing,SP,6,681.11
+2018,fashion bags accessories,AC,1,121.2
+2018,fashion bags accessories,AL,3,215.67
+2018,fashion bags accessories,BA,27,3772.62
+2018,fashion bags accessories,CE,13,1296.01
+2018,fashion bags accessories,DF,18,2169.54
+2018,fashion bags accessories,ES,24,2283.7
+2018,fashion bags accessories,GO,16,1524.85
+2018,fashion bags accessories,MA,7,1322.93
+2018,fashion bags accessories,MG,105,12679.53
+2018,fashion bags accessories,MS,9,573.73
+2018,fashion bags accessories,MT,7,412.86
+2018,fashion bags accessories,PA,12,1171.42
+2018,fashion bags accessories,PB,4,676.98
+2018,fashion bags accessories,PE,13,1086.49
+2018,fashion bags accessories,PI,1,84.05
+2018,fashion bags accessories,PR,49,4086.46
+2018,fashion bags accessories,RJ,84,9586.64
+2018,fashion bags accessories,RN,5,1320.33
+2018,fashion bags accessories,RO,4,636.73
+2018,fashion bags accessories,RS,28,3009.35
+2018,fashion bags accessories,SC,26,3012.09
+2018,fashion bags accessories,SE,6,503.67
+2018,fashion bags accessories,SP,356,31790.12
+2018,fashion bags accessories,TO,2,254.05
+2018,fashion childrens clothes,SC,1,46.42
+2018,fashion childrens clothes,SP,2,147.62
+2018,fashion male clothing,BA,1,76.42
+2018,fashion male clothing,ES,2,412.92
+2018,fashion male clothing,GO,2,326.99
+2018,fashion male clothing,MG,2,334.1
+2018,fashion male clothing,MT,1,183.85
+2018,fashion male clothing,PR,2,233.2
+2018,fashion male clothing,RJ,2,218.14
+2018,fashion male clothing,RS,2,118.07
+2018,fashion male clothing,SP,10,906.72
+2018,fashion shoes,AC,1,289.39
+2018,fashion shoes,BA,3,472.58
+2018,fashion shoes,CE,1,142.66
+2018,fashion shoes,DF,3,412.93
+2018,fashion shoes,ES,2,212.24
+2018,fashion shoes,GO,2,304.77
+2018,fashion shoes,MG,12,1302.25
+2018,fashion shoes,MS,2,231.62
+2018,fashion shoes,MT,2,372.73
+2018,fashion shoes,PA,1,229.5
+2018,fashion shoes,PE,4,786.23
+2018,fashion shoes,PI,1,238.65
+2018,fashion shoes,PR,1,70.22
+2018,fashion shoes,RJ,6,1106.85
+2018,fashion shoes,RN,1,257.65
+2018,fashion shoes,RO,1,227.75
+2018,fashion shoes,RS,3,348.69
+2018,fashion shoes,SC,2,508.08
+2018,fashion shoes,SP,19,2364.98
+2018,fashion sport,RJ,1,105.41
+2018,fashion sport,SC,1,75.07
+2018,fashion sport,SP,3,250.71
+2018,fashion underwear beach,BA,2,249.29
+2018,fashion underwear beach,DF,1,75.07
+2018,fashion underwear beach,GO,2,146.77
+2018,fashion underwear beach,MG,4,406.56
+2018,fashion underwear beach,MS,1,78.2
+2018,fashion underwear beach,PA,1,85.6
+2018,fashion underwear beach,RJ,2,133.13
+2018,fashion underwear beach,RS,1,77.5
+2018,fashion underwear beach,SC,5,342.23
+2018,fashion underwear beach,SP,18,1448.88
+2018,fixed telephony,AM,1,41.14
+2018,fixed telephony,BA,3,3440.98
+2018,fixed telephony,CE,2,433.18
+2018,fixed telephony,DF,1,52.42
+2018,fixed telephony,ES,3,8261.29
+2018,fixed telephony,GO,1,96.55
+2018,fixed telephony,MG,8,1235.86
+2018,fixed telephony,PB,2,1475.24
+2018,fixed telephony,PI,2,402.8
+2018,fixed telephony,PR,1,161.95
+2018,fixed telephony,RJ,10,3125.14
+2018,fixed telephony,RS,4,710.16
+2018,fixed telephony,SC,1,289.68
+2018,fixed telephony,SP,46,9239.59
+2018,flowers,ES,1,36.22
+2018,flowers,GO,1,41.1
+2018,flowers,MG,3,150.35
+2018,flowers,MS,1,46.3
+2018,flowers,PE,1,145.12
+2018,flowers,RJ,4,281.24
+2018,flowers,RS,2,86.05
+2018,flowers,SP,8,430.26
+2018,food,AL,1,215.58
+2018,food,BA,10,824.52
+2018,food,CE,2,222.88
+2018,food,DF,6,458.49
+2018,food,ES,7,518.97
+2018,food,GO,6,517.02
+2018,food,MG,26,1666.25
+2018,food,MS,4,460.45
+2018,food,MT,4,371.27
+2018,food,PB,1,66.89
+2018,food,PE,2,152.99
+2018,food,PI,1,173.49
+2018,food,PR,18,1553.17
+2018,food,RJ,31,2564.99
+2018,food,RN,1,78.75
+2018,food,RO,1,126.45
+2018,food,RS,8,718.28
+2018,food,SC,12,820.39
+2018,food,SP,197,13873.02
+2018,food drink,AL,1,68.54
+2018,food drink,BA,3,221.97
+2018,food drink,CE,2,138.74
+2018,food drink,DF,1,74.88
+2018,food drink,ES,3,256.65
+2018,food drink,MG,11,1430.68
+2018,food drink,PE,3,305.13
+2018,food drink,PR,5,304.74
+2018,food drink,RJ,20,2264.21
+2018,food drink,RN,2,127.16
+2018,food drink,RS,1,105.66
+2018,food drink,SC,3,131.11
+2018,food drink,SP,62,4589.21
+2018,furniture bedroom,BA,2,410.53
+2018,furniture bedroom,ES,1,120.33
+2018,furniture bedroom,GO,1,218.62
+2018,furniture bedroom,MG,2,1005.11
+2018,furniture bedroom,MS,1,224.71
+2018,furniture bedroom,RJ,10,2669.92
+2018,furniture bedroom,RN,2,384.32
+2018,furniture bedroom,RS,1,230.75
+2018,furniture bedroom,SC,2,696.26
+2018,furniture bedroom,SP,31,7550.48
+2018,furniture decor,AC,4,999.91
+2018,furniture decor,AL,12,1810.58
+2018,furniture decor,AM,2,211.9
+2018,furniture decor,AP,1,119.45
+2018,furniture decor,BA,99,16815.89
+2018,furniture decor,CE,33,5809.35
+2018,furniture decor,DF,61,8841.94
+2018,furniture decor,ES,50,8387.91
+2018,furniture decor,GO,58,8969.7
+2018,furniture decor,MA,13,2391.2
+2018,furniture decor,MG,366,53871.32
+2018,furniture decor,MS,29,4689.05
+2018,furniture decor,MT,24,4411.46
+2018,furniture decor,PA,29,7431.49
+2018,furniture decor,PB,12,3132.4
+2018,furniture decor,PE,34,6343.73
+2018,furniture decor,PI,6,1205.84
+2018,furniture decor,PR,215,31849.52
+2018,furniture decor,RJ,391,59860.1
+2018,furniture decor,RN,15,2268.43
+2018,furniture decor,RO,2,363.31
+2018,furniture decor,RR,2,602.15
+2018,furniture decor,RS,225,37096.81
+2018,furniture decor,SC,144,23420.57
+2018,furniture decor,SE,6,1409.38
+2018,furniture decor,SP,1308,176525.76
+2018,furniture decor,TO,6,1185.23
+2018,furniture living room,AL,1,118.99
+2018,furniture living room,BA,8,1435.4
+2018,furniture living room,CE,2,685.96
+2018,furniture living room,DF,4,1206.96
+2018,furniture living room,ES,2,315.61
+2018,furniture living room,GO,3,405.11
+2018,furniture living room,MA,1,2091.33
+2018,furniture living room,MG,18,3123.3
+2018,furniture living room,MS,1,184.96
+2018,furniture living room,MT,2,400.11
+2018,furniture living room,PB,2,319.0
+2018,furniture living room,PE,1,191.38
+2018,furniture living room,PR,6,1268.09
+2018,furniture living room,RJ,55,11750.92
+2018,furniture living room,RS,10,2220.48
+2018,furniture living room,SC,9,2167.72
+2018,furniture living room,SE,1,114.67
+2018,furniture living room,SP,83,14173.56
+2018,furniture living room,TO,2,391.84
+2018,furniture mattress and upholstery,MG,1,137.35
+2018,furniture mattress and upholstery,RJ,2,271.34
+2018,furniture mattress and upholstery,SC,2,250.55
+2018,furniture mattress and upholstery,SP,14,1935.61
+2018,garden tools,AC,2,707.2
+2018,garden tools,AL,5,698.12
+2018,garden tools,AM,2,1983.99
+2018,garden tools,AP,1,236.06
+2018,garden tools,BA,61,14769.63
+2018,garden tools,CE,15,3100.32
+2018,garden tools,DF,22,5417.31
+2018,garden tools,ES,37,6911.31
+2018,garden tools,GO,34,7172.02
+2018,garden tools,MA,9,1393.97
+2018,garden tools,MG,222,35405.68
+2018,garden tools,MS,10,1779.55
+2018,garden tools,MT,14,2752.63
+2018,garden tools,PA,11,2365.5
+2018,garden tools,PB,5,569.38
+2018,garden tools,PE,26,4440.64
+2018,garden tools,PI,5,618.94
+2018,garden tools,PR,71,11502.72
+2018,garden tools,RJ,209,37333.78
+2018,garden tools,RN,5,1136.71
+2018,garden tools,RO,3,426.68
+2018,garden tools,RR,1,63.34
+2018,garden tools,RS,97,17303.14
+2018,garden tools,SC,55,12493.76
+2018,garden tools,SE,5,2521.84
+2018,garden tools,SP,580,82164.32
+2018,garden tools,TO,2,189.63
+2018,health beauty,AC,3,907.01
+2018,health beauty,AL,29,5859.54
+2018,health beauty,AM,10,2666.9
+2018,health beauty,AP,3,414.28
+2018,health beauty,BA,179,33471.52
+2018,health beauty,CE,82,19185.74
+2018,health beauty,DF,130,23741.95
+2018,health beauty,ES,96,14450.26
+2018,health beauty,GO,121,21183.56
+2018,health beauty,MA,54,10402.65
+2018,health beauty,MG,593,112512.86
+2018,health beauty,MS,30,8067.03
+2018,health beauty,MT,49,10356.05
+2018,health beauty,PA,56,15174.11
+2018,health beauty,PB,42,9895.57
+2018,health beauty,PE,136,29925.45
+2018,health beauty,PI,31,8654.85
+2018,health beauty,PR,210,35755.42
+2018,health beauty,RJ,547,87173.1
+2018,health beauty,RN,30,9536.4
+2018,health beauty,RO,12,5809.6
+2018,health beauty,RS,228,31199.35
+2018,health beauty,SC,158,27265.09
+2018,health beauty,SE,18,4094.53
+2018,health beauty,SP,2442,335872.16
+2018,health beauty,TO,16,3235.36
+2018,home appliances,AL,1,122.31
+2018,home appliances,AM,2,286.83
+2018,home appliances,BA,24,2305.26
+2018,home appliances,CE,4,1665.17
+2018,home appliances,DF,10,987.01
+2018,home appliances,ES,6,327.46
+2018,home appliances,GO,7,485.7
+2018,home appliances,MA,1,151.42
+2018,home appliances,MG,69,4951.64
+2018,home appliances,MS,3,200.56
+2018,home appliances,MT,3,545.22
+2018,home appliances,PA,4,519.22
+2018,home appliances,PB,1,2155.35
+2018,home appliances,PE,3,246.31
+2018,home appliances,PI,2,362.03
+2018,home appliances,PR,28,4195.74
+2018,home appliances,RJ,54,7735.72
+2018,home appliances,RN,1,188.27
+2018,home appliances,RO,2,364.85
+2018,home appliances,RR,2,917.08
+2018,home appliances,RS,29,4894.04
+2018,home appliances,SC,15,2518.01
+2018,home appliances,SP,243,29410.39
+2018,home appliances,TO,1,181.45
+2018,home appliances 2,AL,2,2515.7
+2018,home appliances 2,AM,1,592.49
+2018,home appliances 2,BA,2,1317.32
+2018,home appliances 2,CE,3,2982.29
+2018,home appliances 2,DF,4,2772.65
+2018,home appliances 2,ES,1,580.31
+2018,home appliances 2,GO,3,1691.64
+2018,home appliances 2,MG,8,3979.72
+2018,home appliances 2,MS,2,751.18
+2018,home appliances 2,PE,1,859.71
+2018,home appliances 2,PR,11,5303.29
+2018,home appliances 2,RJ,35,27465.35
+2018,home appliances 2,RN,1,839.28
+2018,home appliances 2,RS,10,10700.29
+2018,home appliances 2,SC,7,3952.0
+2018,home appliances 2,SE,1,182.85
+2018,home appliances 2,SP,52,26856.78
+2018,home appliances 2,TO,1,529.55
+2018,home comfort 2,GO,2,88.22
+2018,home comfort 2,MG,2,46.76
+2018,home comfort 2,SP,3,148.93
+2018,home confort,BA,2,390.98
+2018,home confort,CE,1,122.67
+2018,home confort,DF,3,330.71
+2018,home confort,ES,1,103.26
+2018,home confort,GO,4,626.01
+2018,home confort,MA,1,144.06
+2018,home confort,MG,15,2914.71
+2018,home confort,MS,1,110.09
+2018,home confort,MT,1,381.59
+2018,home confort,PB,1,140.06
+2018,home confort,PE,2,183.4
+2018,home confort,PI,2,511.65
+2018,home confort,PR,5,640.42
+2018,home confort,RJ,21,2883.53
+2018,home confort,RO,1,257.37
+2018,home confort,RS,8,1490.37
+2018,home confort,SC,3,274.29
+2018,home confort,SE,1,294.8
+2018,home confort,SP,73,12215.03
+2018,home construction,AL,3,821.4
+2018,home construction,AM,4,1001.81
+2018,home construction,BA,8,1983.16
+2018,home construction,CE,5,1691.79
+2018,home construction,DF,4,461.48
+2018,home construction,ES,11,1265.26
+2018,home construction,GO,6,1108.39
+2018,home construction,MA,2,511.27
+2018,home construction,MG,45,7631.39
+2018,home construction,MS,6,1197.89
+2018,home construction,MT,5,964.53
+2018,home construction,PA,2,306.6
+2018,home construction,PB,4,863.64
+2018,home construction,PE,4,1048.33
+2018,home construction,PI,3,632.89
+2018,home construction,PR,18,2016.81
+2018,home construction,RJ,40,7078.0
+2018,home construction,RS,26,5456.61
+2018,home construction,SC,14,2221.48
+2018,home construction,SP,162,29316.34
+2018,home construction,TO,1,118.73
+2018,housewares,AC,1,153.79
+2018,housewares,AL,5,449.28
+2018,housewares,AM,1,84.67
+2018,housewares,AP,3,496.48
+2018,housewares,BA,86,14936.69
+2018,housewares,CE,25,6543.62
+2018,housewares,DF,70,9921.58
+2018,housewares,ES,47,7990.73
+2018,housewares,GO,58,14203.1
+2018,housewares,MA,12,1864.75
+2018,housewares,MG,397,58446.61
+2018,housewares,MS,17,3266.31
+2018,housewares,MT,31,3781.04
+2018,housewares,PA,15,2658.3
+2018,housewares,PB,10,1637.38
+2018,housewares,PE,30,4651.16
+2018,housewares,PI,9,2905.45
+2018,housewares,PR,172,27415.24
+2018,housewares,RJ,407,58087.48
+2018,housewares,RN,9,1059.57
+2018,housewares,RO,3,555.57
+2018,housewares,RS,195,28054.77
+2018,housewares,SC,124,21914.66
+2018,housewares,SE,4,822.94
+2018,housewares,SP,1615,208767.2
+2018,housewares,TO,5,992.63
+2018,industry commerce and business,AL,1,272.76
+2018,industry commerce and business,BA,4,619.59
+2018,industry commerce and business,CE,2,300.06
+2018,industry commerce and business,DF,5,1452.53
+2018,industry commerce and business,ES,2,223.61
+2018,industry commerce and business,GO,5,863.69
+2018,industry commerce and business,MA,1,157.79
+2018,industry commerce and business,MG,13,1918.51
+2018,industry commerce and business,MT,3,388.06
+2018,industry commerce and business,PB,1,3406.47
+2018,industry commerce and business,PE,1,117.74
+2018,industry commerce and business,PI,2,194.25
+2018,industry commerce and business,PR,8,1289.06
+2018,industry commerce and business,RJ,19,3368.75
+2018,industry commerce and business,RN,1,194.97
+2018,industry commerce and business,RO,1,127.9
+2018,industry commerce and business,RS,11,1975.38
+2018,industry commerce and business,SC,11,1692.95
+2018,industry commerce and business,SE,3,469.6
+2018,industry commerce and business,SP,100,16800.89
+2018,industry commerce and business,TO,1,128.63
+2018,kitchen dining laundry garden furniture,CE,1,221.8
+2018,kitchen dining laundry garden furniture,DF,2,904.1
+2018,kitchen dining laundry garden furniture,GO,1,340.1
+2018,kitchen dining laundry garden furniture,MG,15,2642.24
+2018,kitchen dining laundry garden furniture,MT,1,158.42
+2018,kitchen dining laundry garden furniture,PE,2,662.3
+2018,kitchen dining laundry garden furniture,PR,7,2212.57
+2018,kitchen dining laundry garden furniture,RJ,23,5858.84
+2018,kitchen dining laundry garden furniture,RS,7,1743.85
+2018,kitchen dining laundry garden furniture,SC,4,451.14
+2018,kitchen dining laundry garden furniture,SP,72,18361.23
+2018,kitchen dining laundry garden furniture,TO,1,214.61
+2018,la cuisine,SC,1,426.7
+2018,la cuisine,SP,2,464.15
+2018,luggage accessories,AC,1,105.14
+2018,luggage accessories,AL,2,579.9
+2018,luggage accessories,AM,1,371.19
+2018,luggage accessories,BA,12,1355.81
+2018,luggage accessories,CE,3,1481.91
+2018,luggage accessories,DF,16,2444.07
+2018,luggage accessories,ES,5,1575.3
+2018,luggage accessories,GO,1,41.09
+2018,luggage accessories,MA,3,519.34
+2018,luggage accessories,MG,88,13957.78
+2018,luggage accessories,MS,5,1124.9
+2018,luggage accessories,MT,3,491.11
+2018,luggage accessories,PA,3,888.31
+2018,luggage accessories,PB,3,690.05
+2018,luggage accessories,PE,5,904.55
+2018,luggage accessories,PI,3,522.34
+2018,luggage accessories,PR,22,4068.64
+2018,luggage accessories,RJ,52,8125.03
+2018,luggage accessories,RO,1,231.37
+2018,luggage accessories,RS,21,3858.05
+2018,luggage accessories,SC,15,2795.96
+2018,luggage accessories,SE,1,75.59
+2018,luggage accessories,SP,197,30351.25
+2018,market place,AL,1,240.52
+2018,market place,BA,1,103.33
+2018,market place,DF,3,328.96
+2018,market place,ES,2,279.51
+2018,market place,GO,2,307.78
+2018,market place,MG,11,1282.87
+2018,market place,MS,2,151.33
+2018,market place,MT,2,213.59
+2018,market place,PR,7,631.24
+2018,market place,RJ,11,878.47
+2018,market place,RS,9,722.69
+2018,market place,SC,4,362.9
+2018,market place,SE,1,195.53
+2018,market place,SP,39,3665.29
+2018,music,AM,1,38.95
+2018,music,CE,1,169.64
+2018,music,DF,1,65.83
+2018,music,GO,1,1244.12
+2018,music,MG,5,436.07
+2018,music,PR,3,240.83
+2018,music,RJ,5,711.1
+2018,music,RS,1,322.17
+2018,music,SP,9,1765.87
+2018,musical instruments,AC,1,79.28
+2018,musical instruments,AL,1,420.29
+2018,musical instruments,AP,1,222.71
+2018,musical instruments,BA,19,7714.39
+2018,musical instruments,CE,6,3294.89
+2018,musical instruments,DF,7,2502.24
+2018,musical instruments,ES,9,3863.23
+2018,musical instruments,GO,6,805.53
+2018,musical instruments,MA,3,1272.17
+2018,musical instruments,MG,36,10489.34
+2018,musical instruments,MS,6,3430.54
+2018,musical instruments,MT,4,4266.1
+2018,musical instruments,PA,2,557.89
+2018,musical instruments,PB,2,288.32
+2018,musical instruments,PE,7,2415.53
+2018,musical instruments,PI,2,834.51
+2018,musical instruments,PR,23,9290.04
+2018,musical instruments,RJ,36,7866.5
+2018,musical instruments,RN,1,329.06
+2018,musical instruments,RS,17,5393.03
+2018,musical instruments,SC,17,4260.22
+2018,musical instruments,SE,1,1242.54
+2018,musical instruments,SP,163,46506.47
+2018,office furniture,AL,2,617.15
+2018,office furniture,AM,1,83.05
+2018,office furniture,BA,25,11202.82
+2018,office furniture,CE,7,2725.63
+2018,office furniture,DF,7,1550.3
+2018,office furniture,ES,10,2573.84
+2018,office furniture,GO,13,2466.29
+2018,office furniture,MA,9,3298.2
+2018,office furniture,MG,62,16166.07
+2018,office furniture,MS,3,839.76
+2018,office furniture,MT,7,1648.47
+2018,office furniture,PA,8,2227.94
+2018,office furniture,PB,4,1268.02
+2018,office furniture,PE,9,2911.61
+2018,office furniture,PI,5,989.84
+2018,office furniture,PR,27,10104.29
+2018,office furniture,RJ,97,29227.71
+2018,office furniture,RN,4,1550.1
+2018,office furniture,RO,3,1078.61
+2018,office furniture,RR,1,434.76
+2018,office furniture,RS,23,6162.38
+2018,office furniture,SC,19,6525.45
+2018,office furniture,SE,1,222.62
+2018,office furniture,SP,286,70632.97
+2018,office furniture,TO,3,1396.48
+2018,party supplies,DF,1,269.73
+2018,party supplies,ES,2,98.99
+2018,party supplies,GO,1,87.92
+2018,party supplies,MG,3,614.42
+2018,party supplies,PI,1,292.88
+2018,party supplies,PR,1,83.22
+2018,party supplies,RJ,3,270.06
+2018,party supplies,RS,2,124.32
+2018,party supplies,SC,2,334.16
+2018,party supplies,SP,13,1102.71
+2018,pc gamer,RJ,1,150.03
+2018,pc gamer,RS,1,238.63
+2018,pc gamer,SP,1,457.38
+2018,perfumery,AL,3,388.44
+2018,perfumery,AM,1,68.03
+2018,perfumery,BA,32,3881.71
+2018,perfumery,CE,17,2988.03
+2018,perfumery,DF,40,6114.57
+2018,perfumery,ES,15,1898.9
+2018,perfumery,GO,34,4593.05
+2018,perfumery,MA,7,1329.95
+2018,perfumery,MG,166,21435.04
+2018,perfumery,MS,14,1354.41
+2018,perfumery,MT,9,1132.58
+2018,perfumery,PA,12,1747.34
+2018,perfumery,PB,5,1058.4
+2018,perfumery,PE,19,3845.14
+2018,perfumery,PI,8,1330.2
+2018,perfumery,PR,67,8981.75
+2018,perfumery,RJ,175,25649.8
+2018,perfumery,RN,9,1559.54
+2018,perfumery,RO,2,448.17
+2018,perfumery,RR,1,272.99
+2018,perfumery,RS,69,12375.94
+2018,perfumery,SC,47,7703.86
+2018,perfumery,SE,2,298.34
+2018,perfumery,SP,697,88034.73
+2018,perfumery,TO,7,1477.28
+2018,pet shop,AL,1,184.36
+2018,pet shop,AM,2,333.69
+2018,pet shop,BA,35,5027.61
+2018,pet shop,CE,4,273.81
+2018,pet shop,DF,23,4638.36
+2018,pet shop,ES,13,1951.12
+2018,pet shop,GO,11,3527.5
+2018,pet shop,MA,3,471.82
+2018,pet shop,MG,134,25292.39
+2018,pet shop,MS,15,2197.47
+2018,pet shop,MT,8,2018.96
+2018,pet shop,PA,4,560.49
+2018,pet shop,PB,4,464.56
+2018,pet shop,PE,8,1237.34
+2018,pet shop,PI,4,673.63
+2018,pet shop,PR,34,4382.58
+2018,pet shop,RJ,112,15642.0
+2018,pet shop,RN,2,363.75
+2018,pet shop,RO,2,477.34
+2018,pet shop,RS,46,5715.56
+2018,pet shop,SC,40,5660.19
+2018,pet shop,SP,494,69267.76
+2018,pet shop,TO,3,326.96
+2018,portateis cozinha e preparadores de alimentos,BA,1,44.82
+2018,portateis cozinha e preparadores de alimentos,MG,2,1192.41
+2018,portateis cozinha e preparadores de alimentos,PA,1,1028.3
+2018,portateis cozinha e preparadores de alimentos,RJ,1,103.68
+2018,portateis cozinha e preparadores de alimentos,RS,1,1018.11
+2018,portateis cozinha e preparadores de alimentos,SP,7,840.73
+2018,signaling and security,BA,4,695.47
+2018,signaling and security,DF,4,738.69
+2018,signaling and security,ES,2,206.11
+2018,signaling and security,GO,4,492.22
+2018,signaling and security,MG,7,826.49
+2018,signaling and security,MS,1,382.22
+2018,signaling and security,MT,1,3242.84
+2018,signaling and security,PA,1,258.06
+2018,signaling and security,PB,1,2844.96
+2018,signaling and security,PE,1,154.6
+2018,signaling and security,PR,1,149.23
+2018,signaling and security,RJ,11,1811.65
+2018,signaling and security,RS,11,1683.69
+2018,signaling and security,SC,4,635.65
+2018,signaling and security,SE,1,219.42
+2018,signaling and security,SP,51,8071.79
+2018,small appliances,BA,10,3019.68
+2018,small appliances,CE,1,333.54
+2018,small appliances,DF,9,2166.05
+2018,small appliances,ES,2,661.01
+2018,small appliances,GO,8,2841.45
+2018,small appliances,MA,2,320.79
+2018,small appliances,MG,30,10993.42
+2018,small appliances,MS,3,320.84
+2018,small appliances,MT,2,1102.55
+2018,small appliances,PA,2,394.32
+2018,small appliances,PB,3,1828.22
+2018,small appliances,PE,2,840.96
+2018,small appliances,PR,21,6492.36
+2018,small appliances,RJ,38,11969.3
+2018,small appliances,RN,1,93.61
+2018,small appliances,RO,1,125.15
+2018,small appliances,RS,19,8872.27
+2018,small appliances,SC,12,4407.69
+2018,small appliances,SE,1,1480.73
+2018,small appliances,SP,147,35280.61
+2018,small appliances home oven and coffee,BA,3,1717.69
+2018,small appliances home oven and coffee,DF,1,793.09
+2018,small appliances home oven and coffee,MG,9,4880.16
+2018,small appliances home oven and coffee,MS,1,818.4
+2018,small appliances home oven and coffee,MT,1,836.7
+2018,small appliances home oven and coffee,PR,8,8924.98
+2018,small appliances home oven and coffee,RJ,6,3588.41
+2018,small appliances home oven and coffee,RO,1,2114.63
+2018,small appliances home oven and coffee,RS,3,565.34
+2018,small appliances home oven and coffee,SC,4,4894.2
+2018,small appliances home oven and coffee,SP,31,17221.99
+2018,small appliances home oven and coffee,TO,1,2094.44
+2018,sports leisure,AC,2,360.92
+2018,sports leisure,AL,13,2001.85
+2018,sports leisure,AM,6,652.37
+2018,sports leisure,AP,6,1014.71
+2018,sports leisure,BA,122,23997.85
+2018,sports leisure,CE,44,7181.81
+2018,sports leisure,DF,100,15633.99
+2018,sports leisure,ES,76,11928.95
+2018,sports leisure,GO,70,11455.94
+2018,sports leisure,MA,25,6885.24
+2018,sports leisure,MG,440,72570.83
+2018,sports leisure,MS,32,6714.46
+2018,sports leisure,MT,38,5996.13
+2018,sports leisure,PA,38,9041.58
+2018,sports leisure,PB,15,2925.77
+2018,sports leisure,PE,50,8275.31
+2018,sports leisure,PI,19,5172.77
+2018,sports leisure,PR,227,34582.94
+2018,sports leisure,RJ,456,69256.14
+2018,sports leisure,RN,7,2599.85
+2018,sports leisure,RO,6,996.57
+2018,sports leisure,RR,5,1476.07
+2018,sports leisure,RS,196,31745.96
+2018,sports leisure,SC,155,24943.27
+2018,sports leisure,SE,12,2042.48
+2018,sports leisure,SP,1798,240257.46
+2018,sports leisure,TO,15,4682.65
+2018,stationery,AC,1,198.46
+2018,stationery,AL,3,287.29
+2018,stationery,AM,4,590.04
+2018,stationery,AP,2,335.04
+2018,stationery,BA,44,4681.84
+2018,stationery,CE,18,2853.66
+2018,stationery,DF,27,3246.22
+2018,stationery,ES,25,3467.15
+2018,stationery,GO,22,3169.11
+2018,stationery,MA,9,1205.97
+2018,stationery,MG,146,17461.55
+2018,stationery,MS,12,1500.99
+2018,stationery,MT,12,1753.56
+2018,stationery,PA,14,2337.35
+2018,stationery,PB,10,1736.49
+2018,stationery,PE,26,3011.0
+2018,stationery,PI,5,630.5
+2018,stationery,PR,73,8375.24
+2018,stationery,RJ,154,19263.22
+2018,stationery,RN,6,2534.43
+2018,stationery,RO,4,435.84
+2018,stationery,RS,82,9608.53
+2018,stationery,SC,45,6360.18
+2018,stationery,SP,622,65052.69
+2018,stationery,TO,1,56.79
+2018,tablets printing image,AM,1,72.85
+2018,tablets printing image,BA,1,141.44
+2018,tablets printing image,ES,1,66.11
+2018,tablets printing image,MG,1,67.11
+2018,tablets printing image,PA,2,153.12
+2018,tablets printing image,PR,1,70.24
+2018,tablets printing image,SP,13,970.96
+2018,telephony,AC,1,905.93
+2018,telephony,AL,13,1922.15
+2018,telephony,AM,4,513.92
+2018,telephony,AP,3,180.03
+2018,telephony,BA,106,10595.64
+2018,telephony,CE,36,3432.05
+2018,telephony,DF,45,3341.64
+2018,telephony,ES,60,7349.56
+2018,telephony,GO,62,4923.96
+2018,telephony,MA,26,2885.63
+2018,telephony,MG,201,22153.29
+2018,telephony,MS,19,1633.74
+2018,telephony,MT,35,3233.53
+2018,telephony,PA,27,5134.1
+2018,telephony,PB,16,3250.64
+2018,telephony,PE,74,8496.91
+2018,telephony,PI,18,2271.57
+2018,telephony,PR,119,9627.01
+2018,telephony,RJ,198,23534.19
+2018,telephony,RN,10,3960.91
+2018,telephony,RO,8,801.2
+2018,telephony,RR,1,55.37
+2018,telephony,RS,118,15001.22
+2018,telephony,SC,80,7205.86
+2018,telephony,SE,11,1508.98
+2018,telephony,SP,815,65239.08
+2018,telephony,TO,11,1433.45
+2018,toys,AC,1,102.57
+2018,toys,AL,4,671.95
+2018,toys,AM,2,410.18
+2018,toys,AP,1,227.94
+2018,toys,BA,41,5555.6
+2018,toys,CE,16,3218.42
+2018,toys,DF,31,3154.51
+2018,toys,ES,37,4777.09
+2018,toys,GO,24,3000.15
+2018,toys,MA,10,2690.0
+2018,toys,MG,143,22121.0
+2018,toys,MS,16,1955.16
+2018,toys,MT,17,3080.75
+2018,toys,PA,5,735.72
+2018,toys,PB,7,3218.72
+2018,toys,PE,15,3214.44
+2018,toys,PI,8,1601.72
+2018,toys,PR,82,11169.07
+2018,toys,RJ,154,21742.08
+2018,toys,RN,7,1079.94
+2018,toys,RO,3,467.49
+2018,toys,RS,60,9113.69
+2018,toys,SC,39,6842.1
+2018,toys,SE,2,229.28
+2018,toys,SP,645,84855.86
+2018,toys,TO,8,1516.37
+2018,unknown,AL,2,345.39
+2018,unknown,BA,21,4177.0
+2018,unknown,CE,6,2266.73
+2018,unknown,DF,14,1444.18
+2018,unknown,ES,7,742.14
+2018,unknown,GO,25,3812.53
+2018,unknown,MA,1,73.8
+2018,unknown,MG,72,9138.76
+2018,unknown,MS,4,418.37
+2018,unknown,MT,6,759.68
+2018,unknown,PA,9,1299.96
+2018,unknown,PB,2,235.71
+2018,unknown,PE,9,1789.87
+2018,unknown,PI,5,635.74
+2018,unknown,PR,35,4639.51
+2018,unknown,RJ,62,7552.25
+2018,unknown,RN,3,487.03
+2018,unknown,RO,3,664.53
+2018,unknown,RR,2,301.82
+2018,unknown,RS,46,5726.89
+2018,unknown,SC,37,5679.45
+2018,unknown,SE,1,70.57
+2018,unknown,SP,233,29930.22
+2018,watches gifts,AC,3,578.54
+2018,watches gifts,AL,19,6319.94
+2018,watches gifts,AM,5,812.18
+2018,watches gifts,AP,6,1711.31
+2018,watches gifts,BA,129,30074.66
+2018,watches gifts,CE,76,15501.56
+2018,watches gifts,DF,90,22843.22
+2018,watches gifts,ES,91,19367.68
+2018,watches gifts,GO,90,19773.69
+2018,watches gifts,MA,37,8672.13
+2018,watches gifts,MG,394,77521.64
+2018,watches gifts,MS,22,5253.75
+2018,watches gifts,MT,30,7037.67
+2018,watches gifts,PA,39,13507.01
+2018,watches gifts,PB,30,11589.39
+2018,watches gifts,PE,105,27761.7
+2018,watches gifts,PI,25,6512.27
+2018,watches gifts,PR,178,42756.78
+2018,watches gifts,RJ,488,108913.1
+2018,watches gifts,RN,33,7961.98
+2018,watches gifts,RO,6,1205.82
+2018,watches gifts,RR,1,287.45
+2018,watches gifts,RS,117,24866.49
+2018,watches gifts,SC,97,21096.22
+2018,watches gifts,SE,11,1426.82
+2018,watches gifts,SP,1279,262046.38
+2018,watches gifts,TO,17,4339.06

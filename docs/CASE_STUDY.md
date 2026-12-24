@@ -39,7 +39,7 @@ A **low review** is 1 or 2 stars. A **repeat buyer** bought on two different day
 | Average order | R$158 | R$160 |
 | Placed on the buyer's first day of buying | 98.6% | 97.2% |
 
-Revenue grew because there were more orders, not bigger ones, and nearly all came from new buyers. 2017 was an early, fast-growing year, so this rate of growth should not be expected to continue.
+Revenue grew because there were more orders, not bigger ones, and nearly all came from new buyers. It was not one popular product either: the five largest categories each more than doubled, no category brought more than 12% of the growth, and no single product more than about 1%. 2017 was an early, fast-growing year, so this rate of growth should not be expected to continue.
 
 Only 2,065 of 94,990 buyers (2.17%) bought again. Among buyers followed for a full year, 3.33%. The top tenth of buyers by spend bring 38% of revenue, and 93% of them bought on one day only.
 
@@ -59,7 +59,7 @@ Late orders bunch: November 2017 and February-March 2018 hold 48% of them. Rio d
 
 ### 4. Buyers of several items report missing ones
 
-A missing part is mentioned in 61% of written low reviews on on-time multi-item orders, against 7% for one-item orders. Comparing orders with the same number of items, several sellers get 25.9 more low reviews per 100 than one seller, and 21.2 of those mention missing or unreceived items.
+A missing part is mentioned in 61% of written low reviews on on-time multi-item orders, against 7% for one-item orders. It is not limited to a few kinds of product: in each of the seven categories with 100 or more such reviews, 58-66% mention a missing part, against 5-9% for one-item orders. Comparing orders with the same number of items, several sellers get 25.9 more low reviews per 100 than one seller, and 21.2 of those mention missing or unreceived items.
 
 One-item orders complain about different things: wrong or not as shown (22%) and damaged or poor quality (20%).
 

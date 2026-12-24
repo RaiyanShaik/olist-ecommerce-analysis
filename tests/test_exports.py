@@ -19,7 +19,8 @@ def engine():
 @pytest.mark.parametrize("name,column,sql", [
     ("monthly_revenue", "revenue", "SELECT SUM(order_value) FROM analytics.fct_orders "
      "WHERE is_delivered AND purchase_month >= DATE '2017-01-01'"),
-    ("top_categories", "revenue", "SELECT SUM(order_value) FROM analytics.fct_orders WHERE is_delivered"),
+    ("top_categories", "revenue", "SELECT SUM(order_value) FROM analytics.fct_orders WHERE is_delivered "
+     "AND purchased_at >= DATE '2017-01-01' AND EXTRACT(MONTH FROM purchased_at) <= 8"),
     ("growth", "orders", "SELECT COUNT(*) FROM analytics.fct_orders WHERE is_delivered "
      "AND purchased_at >= DATE '2017-01-01' AND EXTRACT(MONTH FROM purchased_at) <= 8"),
     ("repeat_summary", "repeat_customers",

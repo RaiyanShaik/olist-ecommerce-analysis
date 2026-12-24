@@ -25,10 +25,11 @@ QUERIES = {
         FROM analytics.fct_orders WHERE is_delivered AND purchase_month >= DATE '2017-01-01'
         GROUP BY 1, 2 ORDER BY 1, 2""",
     "top_categories": """
-        SELECT REPLACE(i.category, '_', ' ') AS category, o.customer_state,
+        SELECT EXTRACT(YEAR FROM o.purchased_at)::INT AS year, REPLACE(i.category, '_', ' ') AS category, o.customer_state,
                COUNT(DISTINCT i.order_id) AS orders, SUM(i.price + i.freight_value) AS revenue
         FROM analytics.fct_order_items AS i JOIN analytics.fct_orders AS o USING (order_id)
-        WHERE o.is_delivered GROUP BY 1, 2 ORDER BY 1, 2""",
+        WHERE o.is_delivered AND EXTRACT(MONTH FROM o.purchased_at) <= 8 AND o.purchased_at >= DATE '2017-01-01'
+        GROUP BY 1, 2, 3 ORDER BY 1, 2, 3""",
     "growth": """
         WITH orders AS (
             SELECT *, MIN(purchased_at::DATE) OVER (PARTITION BY customer_unique_id) AS first_day

@@ -141,3 +141,42 @@ def test_return_by_month_chart(raw):
     assert rate.max().max() < 0.01 and "In no group did even 1% buy again" in text("docs/CASE_STUDY.md")
     several = rate[rate[2].notna()]
     assert (several.idxmax(axis=1) == 1).mean() > 0.5  # "the first month ... is usually the best"
+
+
+def test_growth_was_spread_over_categories(raw):
+    """Case study section 1 and the Revenue page: no category or product explains the growth."""
+    kinds = pd.read_csv(ORDERS / "olist_products_dataset.csv")[["product_id", "product_category_name"]]
+    items = pd.read_csv(ORDERS / "olist_order_items_dataset.csv").merge(kinds, on="product_id", how="left")
+    orders = raw[0][raw[0]["order_status"] == "delivered"]
+    when = orders["order_purchase_timestamp"]
+    orders = orders.assign(year=when.dt.year)[(when.dt.month <= 8) & when.dt.year.isin([2017, 2018])]
+    sold = items.merge(orders[["order_id", "year"]], on="order_id")
+    sold["value"] = sold["price"] + sold["freight_value"]
+    for column, most in (("product_category_name", 0.12), ("product_id", 0.011)):
+        sales = sold.assign(**{column: sold[column].fillna("none")}).pivot_table(index=column, columns="year", values="value", aggfunc="sum").fillna(0)
+        gained = sales[2018] - sales[2017]
+        assert gained.max() / gained.sum() < most
+        if column == "product_category_name":
+            top = sales.loc[sales[2018].nlargest(5).index]
+            assert (top[2018] / top[2017]).min() > 2
+            export = pd.read_csv(ROOT / "tableau/exports/top_categories.csv").groupby(["category", "year"])["revenue"].sum()
+            assert sorted(export.unstack()[2018].nlargest(5).round(2)) == sorted(top[2018].round(2))
+    assert "no category brought more than 12% of the growth, and no single product more than about 1%" in text("docs/CASE_STUDY.md")
+
+
+def test_missing_parts_are_reported_in_every_large_category(raw):
+    """Case study section 4: on-time orders with several items, by category."""
+    orders, reviews = raw
+    latest = reviews.sort_values(["review_answer_timestamp", "review_id"], ascending=[False, True]).drop_duplicates("order_id")
+    kinds = pd.read_csv(ORDERS / "olist_products_dataset.csv")[["product_id", "product_category_name"]]
+    items = pd.read_csv(ORDERS / "olist_order_items_dataset.csv")[["order_id", "product_id"]].merge(kinds, on="product_id")
+    done = orders[(orders["order_status"] == "delivered") & ~orders["late"] & (orders["order_purchase_timestamp"] >= "2017")]
+    low = done.merge(latest[latest["review_score"] <= 2], on="order_id")
+    low = low[low["review_comment_message"].fillna("").str.strip() != ""]
+    low["missing"] = low["review_comment_message"].map(lambda words: "missing_part" in themes(words))
+    rows = low.merge(items.drop_duplicates(["order_id", "product_category_name"]), on="order_id")
+    several = rows[rows["items"] >= 2].groupby("product_category_name")["missing"].agg(["size", "mean"]).query("size >= 100")["mean"]
+    single = rows[rows["items"] == 1].groupby("product_category_name")["missing"].mean()[several.index]
+    assert len(several) == 7
+    assert [round(100 * share) for share in (several.min(), several.max(), single.min(), single.max())] == [58, 66, 5, 9]
+    assert "in each of the seven categories with 100 or more such reviews, 58-66% mention a missing part, against 5-9%" in text("docs/CASE_STUDY.md")
