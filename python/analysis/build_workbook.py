@@ -424,7 +424,7 @@ def revenue_page() -> Page:
         for n, year in enumerate(("2017", "2018")):
             page.text(566, 394 + 160 * i + 80 * n, 44, 24, (year, 10, MUTED, False))
     page.chart("New and repeat orders", 612, 366, 252, 320)
-    page.text(882, 312, 348, 44, ("Nationally, the top 5 more than doubled\n", TEXT, INK, True), ("Category revenue, January to August: ", FOOTNOTE, MUTED, False),
+    page.text(882, 312, 356, 44, ("Top 5 categories more than doubled in sales\n", TEXT, INK, True), ("Product revenue, January to August: ", FOOTNOTE, MUTED, False),
               ("2017", FOOTNOTE, "#8a8a8a", True), (" and ", FOOTNOTE, MUTED, False), ("2018", FOOTNOTE, INK, True))
     for n, name in enumerate(TOP_CATEGORIES.values()):
         page.text(882, 364 + 36 * n, 150, 26, (name, 10, INK, False))
@@ -433,7 +433,7 @@ def revenue_page() -> Page:
     page.advice(882, 566, 172, ["Growth came from reaching more people in many categories, not from bigger orders or one popular product."],
                 ("How many of them buy again?", 271), title="What this means")
     page.footnote("Delivered orders, January 2017 to August 2018. First order = a customer's first day of buying in this data. "
-                  f"R$ = Brazilian reais. The headings describe all states together. {CREDIT}")
+                  f"R$ = Brazilian reais. The headings describe all of Brazil, even when one state is selected. {CREDIT}")
     return page
 
 
